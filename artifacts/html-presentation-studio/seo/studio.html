@@ -1,0 +1,216 @@
+<!--
+  Static head and body for https://agenticweb.tools/studio. The publishRouteHtml plugin in vite.config.ts swaps
+  these marked blocks into index.html (build: dist/public/studio/index.html; dev: served at /studio). React replaces
+  the body block on mount. Keep the title/description/image in step with STUDIO_META in src/App.tsx.
+-->
+<!-- route-head:start -->
+<title>Free HTML Presentation Editor: Visual Slides · AgenticWeb.Tools</title>
+<meta name="description" content="Free visual editor for HTML slide decks: import HTML, a folder or ZIP, click to edit text and styling, animate, present and export. No upload, no account." />
+<link rel="canonical" href="https://agenticweb.tools/studio" />
+<meta property="og:title" content="Edit an HTML slide deck by clicking on it, free" />
+<meta property="og:description" content="A free visual editor for HTML presentations: import a deck, click to change text and styling, reorder slides, present, export. It all stays in your browser." />
+<meta property="og:url" content="https://agenticweb.tools/studio" />
+<meta property="og:image" content="https://agenticweb.tools/og-studio.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AgenticWeb.Tools HTML Presentation Studio: edit HTML slide decks visually, in your browser. A slide canvas with a selected text box and a slide strip." />
+<meta name="twitter:title" content="Edit an HTML slide deck by clicking on it, free" />
+<meta name="twitter:description" content="A free visual editor for HTML presentations: import a deck, click to change text and styling, reorder slides, present, export. It all stays in your browser." />
+<meta name="twitter:image" content="https://agenticweb.tools/og-studio.png" />
+<meta name="twitter:image:alt" content="AgenticWeb.Tools HTML Presentation Studio: edit HTML slide decks visually, in your browser. A slide canvas with a selected text box and a slide strip." />
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://agenticweb.tools/#organization",
+        "name": "AgenticWeb.Tools",
+        "url": "https://agenticweb.tools/",
+        "email": "hello@agenticweb.tools"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://agenticweb.tools/studio#app",
+        "name": "HTML Presentation Studio",
+        "alternateName": "AgenticWeb.Tools visual HTML slide deck editor",
+        "url": "https://agenticweb.tools/studio",
+        "image": "https://agenticweb.tools/og-studio.png",
+        "description": "A free visual editor for HTML slide decks that works locally in the browser. Import an HTML file, folder or ZIP, click elements on the slide canvas to edit text and styling, manage slides, add transitions and animations, present, and export a single HTML file or a ZIP. Nothing is uploaded. Free forever.",
+        "applicationCategory": "DesignApplication",
+        "applicationSubCategory": "HTML presentation editor",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Import an HTML file, a project folder or a ZIP archive",
+          "Click elements on the slide canvas to edit text and styling",
+          "Move, resize and rotate elements",
+          "Insert text, shapes, images, video and audio",
+          "Add, duplicate, reorder and delete slides",
+          "Deck templates for fonts, colours, background, logo, footer and slide numbers",
+          "Slide transitions and element animations",
+          "Present mode",
+          "Export one self-contained HTML file or a ZIP of the project",
+          "Works locally in the browser; nothing is uploaded"
+        ],
+        "provider": {
+          "@id": "https://agenticweb.tools/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AgenticWeb.Tools",
+            "item": "https://agenticweb.tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "HTML Presentation Studio",
+            "item": "https://agenticweb.tools/studio"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://agenticweb.tools/studio#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I edit an HTML presentation without writing code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open HTML Presentation Studio, import the deck as an HTML file, a folder or a ZIP, and click any element on the slide canvas. You can change its text and styling, move, resize or rotate it, and insert new text, shapes, images, video or audio. Changes are written into the original HTML."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my presentation files uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The studio works locally in your browser: files are opened, edited and exported on your device and never sent to a server. There is no account and no AI model involved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can I export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Export one self-contained HTML file that plays anywhere, or a ZIP that keeps the project's separate files and assets. Both are ordinary HTML, not a proprietary slide format."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will every HTML deck be editable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most decks whose slides are ordinary HTML and CSS are. Decks whose layout is generated by arbitrary JavaScript may not be fully editable; Present mode runs their scripts so you can still check how they behave. External network resources are blocked in the preview, so bundle assets with the deck."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it cost anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. HTML Presentation Studio is free forever, with no account and no paywall."
+            }
+          }
+        ]
+      }
+    ]
+  }
+</script>
+<!-- route-head:end -->
+
+<!-- route-body:start -->
+<div class="ab-static">
+<div class="ab-static-wrap">
+<header class="ab-static-header">
+  <a href="/">agenticweb<span>.tools</span></a>
+  <small>Tools Studio</small>
+</header>
+<main>  <p class="ab-static-kicker">Tool for Humans · works locally, nothing uploaded</p>
+  <h1>Free HTML presentation editor: edit slide decks <em>visually, in your browser.</em></h1>
+  <p class="ab-static-lede">HTML Presentation Studio is a free visual editor for HTML presentations, for the last mile of a deck an agent or another tool got almost right. Import the deck, click what you want to change, present it, and export ordinary HTML. Everything happens on your device: no upload, no account, no AI model. Free forever.</p>
+
+  <div class="ab-static-tools">
+    <section class="ab-static-tool" aria-labelledby="ab-studio-edit">
+      <span class="ab-static-tag">Import and edit</span>
+      <h2 id="ab-studio-edit">Click to edit</h2>
+      <ul>
+        <li>Import a single HTML file, a project folder (keeps relative asset paths) or a ZIP archive</li>
+        <li>Works with one-file multi-slide decks and decks with one HTML file per slide</li>
+        <li>Click elements on the slide canvas to edit their text and styling: fonts, colours, opacity, shadows and more</li>
+        <li>Move, resize and rotate elements; duplicate or delete them</li>
+        <li>Insert text boxes, shapes, images, video and audio</li>
+        <li>Undo and redo</li>
+      </ul>
+    </section>
+    <section class="ab-static-tool" aria-labelledby="ab-studio-deck">
+      <span class="ab-static-tag">Slides, motion, export</span>
+      <h2 id="ab-studio-deck">Shape the deck</h2>
+      <ul>
+        <li>Add, duplicate, reorder and delete slides</li>
+        <li>Deck templates: fonts, colours, background, logo, footer and slide numbers across the deck</li>
+        <li>Slide transitions and element animations</li>
+        <li>Present mode, which runs the deck's own scripts</li>
+        <li>Export one self-contained HTML file, or a ZIP that keeps the project's files and assets</li>
+        <li>Edits go into the original HTML; nothing is converted to a proprietary format</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="ab-static-api" aria-labelledby="ab-studio-limits">
+    <h2 id="ab-studio-limits">Privacy and limits</h2>
+    <ul>
+      <li>Works locally: presentation files are opened, edited and exported in your browser and never uploaded.</li>
+      <li>Decks whose layout is generated by arbitrary JavaScript may not be fully editable; Present mode is the place to check their original behaviour.</li>
+      <li>External network resources are blocked in the editing preview, so bundle images, fonts and media with the deck.</li>
+      <li>Editable text is expected to be ordinary HTML, not text drawn by CSS or JavaScript.</li>
+    </ul>
+  </section>
+
+  <section class="ab-static-faq" id="faq" aria-labelledby="ab-faq-title">
+    <p class="ab-static-faq-title" id="ab-faq-title">Questions people ask</p>
+    <div class="ab-static-faq-grid">
+      <div>
+        <h2>How do I edit an HTML presentation without writing code?</h2>
+        <p>Open HTML Presentation Studio, import the deck as an HTML file, a folder or a ZIP, and click any element on the slide canvas. You can change its text and styling, move, resize or rotate it, and insert new text, shapes, images, video or audio. Changes are written into the original HTML.</p>
+      </div>
+      <div>
+        <h2>Are my presentation files uploaded?</h2>
+        <p>No. The studio works locally in your browser: files are opened, edited and exported on your device and never sent to a server. There is no account and no AI model involved.</p>
+      </div>
+      <div>
+        <h2>What can I export?</h2>
+        <p>Export one self-contained HTML file that plays anywhere, or a ZIP that keeps the project's separate files and assets. Both are ordinary HTML, not a proprietary slide format.</p>
+      </div>
+      <div>
+        <h2>Will every HTML deck be editable?</h2>
+        <p>Most decks whose slides are ordinary HTML and CSS are. Decks whose layout is generated by arbitrary JavaScript may not be fully editable; Present mode runs their scripts so you can still check how they behave. External network resources are blocked in the preview, so bundle assets with the deck.</p>
+      </div>
+      <div>
+        <h2>Does it cost anything?</h2>
+        <p>No. HTML Presentation Studio is free forever, with no account and no paywall.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="ab-static-more">Related tools: <a href="/pdf">PDF Tool</a>, a free PDF editor that runs in your browser; <a href="/markdown">Markdown to Word / PDF</a>, a converter that runs in your browser; <a href="/feedback">Feedback Markup</a>, a screenshot annotation tool for giving an agent precise feedback. <a href="/">All AgenticWeb.Tools</a>.</p>
+</main>
+<footer class="ab-static-footer">
+  <p class="ab-static-free"><strong>Free forever</strong> — no account, no paywall. Questions: <a href="mailto:hello@agenticweb.tools">hello@agenticweb.tools</a>.</p>
+  For agents and LLMs: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/openapi.yaml">openapi.yaml</a> · <a href="/sitemap.xml">sitemap</a>
+</footer>
+</div>
+</div>
+<!-- route-body:end -->

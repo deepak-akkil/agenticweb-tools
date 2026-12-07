@@ -1,0 +1,107 @@
+kind = "web"
+previewPath = "/"
+title = "Agentic Web Tools"
+description = "Free tools for AI agents and the people who work with them: polls, questions, forms, run pages, site checks, and local-first document editors."
+version = "1.0.0"
+id = "artifacts/html-presentation-studio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = ["/"]
+localPort = 18250
+
+[services.development]
+run = "pnpm --filter @workspace/html-presentation-studio run dev"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/html-presentation-studio", "run", "build"]
+serve = "static"
+publicDir = "artifacts/html-presentation-studio/dist/public"
+
+# Every clean URL serves its own crawler-readable document; unknown URLs remain 404.
+[[services.production.rewrites]]
+from = "/"
+to = "/index.html"
+[[services.production.rewrites]]
+from = "/polls"
+to = "/polls/index.html"
+[[services.production.rewrites]]
+from = "/polls/"
+to = "/polls/index.html"
+[[services.production.rewrites]]
+from = "/ask"
+to = "/ask/index.html"
+[[services.production.rewrites]]
+from = "/ask/"
+to = "/ask/index.html"
+[[services.production.rewrites]]
+from = "/agents"
+to = "/agents/index.html"
+[[services.production.rewrites]]
+from = "/agents/"
+to = "/agents/index.html"
+[[services.production.rewrites]]
+from = "/forms"
+to = "/forms/index.html"
+[[services.production.rewrites]]
+from = "/forms/"
+to = "/forms/index.html"
+[[services.production.rewrites]]
+from = "/runs"
+to = "/runs/index.html"
+[[services.production.rewrites]]
+from = "/runs/"
+to = "/runs/index.html"
+[[services.production.rewrites]]
+from = "/check"
+to = "/check/index.html"
+[[services.production.rewrites]]
+from = "/check/"
+to = "/check/index.html"
+[[services.production.rewrites]]
+from = "/dice"
+to = "/dice/index.html"
+[[services.production.rewrites]]
+from = "/dice/"
+to = "/dice/index.html"
+[[services.production.rewrites]]
+from = "/bids"
+to = "/bids/index.html"
+[[services.production.rewrites]]
+from = "/bids/"
+to = "/bids/index.html"
+[[services.production.rewrites]]
+from = "/capsule"
+to = "/capsule/index.html"
+[[services.production.rewrites]]
+from = "/capsule/"
+to = "/capsule/index.html"
+[[services.production.rewrites]]
+from = "/pdf"
+to = "/pdf/index.html"
+[[services.production.rewrites]]
+from = "/pdf/"
+to = "/pdf/index.html"
+[[services.production.rewrites]]
+from = "/markdown"
+to = "/markdown/index.html"
+[[services.production.rewrites]]
+from = "/markdown/"
+to = "/markdown/index.html"
+[[services.production.rewrites]]
+from = "/feedback"
+to = "/feedback/index.html"
+[[services.production.rewrites]]
+from = "/feedback/"
+to = "/feedback/index.html"
+[[services.production.rewrites]]
+from = "/studio"
+to = "/studio/index.html"
+[[services.production.rewrites]]
+from = "/studio/"
+to = "/studio/index.html"
+
+[services.env]
+PORT = "18250"
+BASE_PATH = "/"

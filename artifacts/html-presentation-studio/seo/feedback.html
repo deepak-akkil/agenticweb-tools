@@ -1,0 +1,323 @@
+<!--
+  Static head and body for https://agenticweb.tools/feedback. The publishRouteHtml plugin in vite.config.ts swaps
+  these marked blocks into index.html (build: dist/public/feedback/index.html; dev: served at /feedback). React
+  replaces the body block on mount. Keep the title/description/image in step with useDocumentMeta in
+  src/feedback/FeedbackTool.tsx, and the export format in step with FeedbackDocs there and src/feedback/feedbackExport.ts.
+-->
+<!-- route-head:start -->
+<title>Free Screenshot Annotation for AI Feedback · AgenticWeb.Tools</title>
+<meta name="description" content="Free screenshot annotation tool: mark up an image with numbered pins, boxes and arrows, then export an annotated PNG and instructions an AI agent can follow." />
+<link rel="canonical" href="https://agenticweb.tools/feedback" />
+<meta property="og:title" content="Mark up a screenshot free so your AI agent knows exactly what to change" />
+<meta property="og:description" content="Pin numbered comments, boxes and arrows on an image, then export an annotated PNG plus instructions an agent can follow. Free, in your browser, no upload." />
+<meta property="og:url" content="https://agenticweb.tools/feedback" />
+<meta property="og:image" content="https://agenticweb.tools/og-feedback.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AgenticWeb.Tools Feedback Markup: a screenshot with three numbered marks, and the comments exported as feedback.md, annotated.png and feedback.json." />
+<meta name="twitter:title" content="Mark up a screenshot free so your AI agent knows exactly what to change" />
+<meta name="twitter:description" content="Pin numbered comments, boxes and arrows on an image, then export an annotated PNG plus instructions an agent can follow. Free, in your browser, no upload." />
+<meta name="twitter:image" content="https://agenticweb.tools/og-feedback.png" />
+<meta name="twitter:image:alt" content="AgenticWeb.Tools Feedback Markup: a screenshot with three numbered marks, and the comments exported as feedback.md, annotated.png and feedback.json." />
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://agenticweb.tools/#organization",
+        "name": "AgenticWeb.Tools",
+        "url": "https://agenticweb.tools/",
+        "email": "hello@agenticweb.tools"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://agenticweb.tools/feedback#app",
+        "name": "Feedback Markup",
+        "alternateName": "AgenticWeb.Tools screenshot annotation tool for AI agent feedback",
+        "url": "https://agenticweb.tools/feedback",
+        "image": "https://agenticweb.tools/og-feedback.png",
+        "description": "A free screenshot markup tool that runs entirely in the browser: no upload, no account. Put numbered pins, boxes, arrows, freehand lines and text notes on a screenshot or image an AI agent produced, give each one a comment and a type (fix, question, remove, keep), and export an annotated PNG, a feedback.json with pixel and normalised coordinates, and a prompt-ready feedback.md the agent can follow. No language model is involved.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Screenshot annotation",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "No upload: images are opened, marked up and exported inside the browser tab",
+          "Paste a screenshot from the clipboard, or drop or open PNG, JPEG, WebP and GIF images",
+          "Several images become separate pages of one feedback bundle",
+          "Numbered marks: pin, box, circle, arrow, freehand line and text note",
+          "Every mark has a comment and a type: fix, question, remove or keep",
+          "Types are told apart by badge shape, line pattern and written label, never by colour alone",
+          "Select, move, resize, delete and reorder marks; reordering renumbers them",
+          "Undo and redo, zoom and pan",
+          "Works with mouse, touch and pen, and from the keyboard",
+          "Annotated PNG at the image's own resolution, with numbers sized to stay readable",
+          "feedback.json with pixel boxes, 0-1 normalised boxes, simplified points and a position in words",
+          "feedback.md: prompt-ready instructions with a header that explains the coordinate convention",
+          "One ZIP with the annotated images, JSON, Markdown and the original images",
+          "Copy the instructions or the annotated image to the clipboard",
+          "The PDF Tool exports its comments in the same format"
+        ],
+        "provider": {
+          "@id": "https://agenticweb.tools/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AgenticWeb.Tools",
+            "item": "https://agenticweb.tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Feedback Markup",
+            "item": "https://agenticweb.tools/feedback"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://agenticweb.tools/feedback#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I give an AI agent precise feedback on a screenshot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Feedback Markup at https://agenticweb.tools/feedback, paste the screenshot with Ctrl+V, and put a numbered mark on each thing you want changed: a pin, a box, an arrow, a freehand line or a text note. Give each mark a comment and a type (fix, question, remove or keep). Then copy the instructions and the annotated image into the agent's chat, or download one ZIP. The agent gets a numbered list that says where each mark is and what to do there."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my screenshot uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Feedback Markup makes no network requests with your image. It is opened, marked up and exported inside your browser tab, and closing the tab discards it. There is no account and no language model involved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the exported feedback.json contain?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A version number, the source (name, kind and a list of pages with their pixel size), a general comment, and one entry per mark: its number n, page, kind (pin, rect, ellipse, arrow, stroke or text), type (fix, question, remove or keep), comment, an anchor such as \"upper left\", its box in pixels, the same box as 0-1 fractions of the page (boxNormalized), and for arrows and freehand lines the points. Coordinates start at the top-left corner; x runs right and y runs down."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do the coordinates in feedback.md mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They are percentages of the page measured from its top-left corner: \"across\" runs left to right and \"down\" runs top to bottom. A line such as \"1. [fix] Upper left, box at 12%-34% across, 8%-15% down (page 1): The title is misspelled.\" means mark 1 is a box spanning 12% to 34% of the width and 8% to 15% of the height on page 1."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I mark up a PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Feedback Markup is for screenshots and images. PDFs are commented in the AgenticWeb.Tools PDF Tool at https://agenticweb.tools/pdf, which exports its comments in the same feedback format."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work without a mouse, or on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Marks are drawn with pointer events, so a finger or a stylus works, and the page still scrolls normally when the Select tool is chosen. From the keyboard, every mark is in the list; its number button selects it on the image, the arrow keys move it, Delete removes it and Enter edits its comment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Feedback Markup free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Feedback Markup is free, with no account and no sign-up. It runs in your browser, so there is nothing to upload."
+            }
+          }
+        ]
+      }
+    ]
+  }
+</script>
+<!-- route-head:end -->
+
+<!-- route-body:start -->
+<div class="ab-static">
+<div class="ab-static-wrap">
+<header class="ab-static-header">
+  <a href="/">agenticweb<span>.tools</span></a>
+  <small>Tools Studio</small>
+</header>
+<main>  <p class="ab-static-kicker">Tool for Humans · browser-only · no upload</p>
+  <h1>Feedback Markup: a free screenshot annotation tool <em>for AI feedback.</em></h1>
+  <p class="ab-static-lede">Feedback Markup is a free screenshot annotation tool for giving an AI agent precise feedback. Paste a screenshot or an image your agent produced. Put numbered marks on it, say what you want at each one, and export an annotated image with instructions the agent can follow precisely: where each mark is, and what to do there. Everything happens in your browser. Nothing is uploaded, there is no account, and no language model is involved.</p>
+
+  <div class="ab-static-tools">
+    <section class="ab-static-tool" aria-labelledby="ab-feedback-mark">
+      <span class="ab-static-tag">Mark it up</span>
+      <h2 id="ab-feedback-mark">Numbered marks with a comment and a type</h2>
+      <ul>
+        <li>Paste a screenshot with Ctrl+V (⌘V on a Mac), or drop or open PNG, JPEG, WebP and GIF images</li>
+        <li>Several images become separate pages of one bundle</li>
+        <li>Six marks: pin, box, circle, arrow, freehand line and a text note written on the image</li>
+        <li>Every mark gets the next number, a comment (the instruction to the agent) and a type</li>
+        <li>Select, move, resize and delete marks; reorder the list to renumber them</li>
+        <li>Undo and redo, zoom and pan</li>
+        <li>Mouse, touch and pen; every mark is also reachable and movable from the keyboard</li>
+      </ul>
+    </section>
+    <section class="ab-static-tool" aria-labelledby="ab-feedback-export">
+      <span class="ab-static-tag">Hand it over</span>
+      <h2 id="ab-feedback-export">An annotated image plus instructions</h2>
+      <ul>
+        <li><code>page-N-annotated.png</code>: each page at its own resolution with the numbered marks drawn on it</li>
+        <li><code>feedback.md</code>: prompt-ready instructions, one line per mark</li>
+        <li><code>feedback.json</code>: every mark with pixel and normalised coordinates</li>
+        <li>One ZIP with all of the above and the original images under <code>original/</code></li>
+        <li>Copy the instructions or the annotated image straight to the clipboard</li>
+      </ul>
+      <p class="ab-static-links"><a href="/feedback">Open Feedback Markup</a></p>
+    </section>
+  </div>
+
+  <section class="ab-static-api" id="types" aria-labelledby="ab-feedback-types">
+    <h2 id="ab-feedback-types">Mark types</h2>
+    <p>Each type has its own badge shape, line pattern and written label, so it never depends on colour alone.</p>
+    <div class="ab-static-api-table">
+      <table>
+        <thead><tr><th>Type</th><th>What it asks the agent to do</th><th>How it is drawn</th></tr></thead>
+        <tbody>
+          <tr><td><code>fix</code></td><td>Change this as described.</td><td>Solid line, round badge</td></tr>
+          <tr><td><code>question</code></td><td>Answer this before changing anything.</td><td>Dashed line, diamond badge</td></tr>
+          <tr><td><code>remove</code></td><td>Delete this.</td><td>Dotted line, square badge</td></tr>
+          <tr><td><code>keep</code></td><td>Leave this exactly as it is.</td><td>Dash-dot line, hexagon badge</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ab-static-api" id="format" aria-labelledby="ab-feedback-format">
+    <h2 id="ab-feedback-format">Export format, for agents</h2>
+    <div class="ab-static-api-grid">
+      <div>
+        <h3>feedback.md: prompt-ready instructions</h3>
+        <p>One line per mark in number order, under a short header that explains the conventions. Percentages are measured from the top-left corner of the page: “across” is left to right, “down” is top to bottom. Each number matches the badge with the same number on the annotated image.</p>
+<pre><code># Feedback on homepage.png
+
+2 numbered marks on 1 page. Each number matches the badge
+with the same number drawn on the annotated image
+(page-1-annotated.png).
+
+## Marks
+1. [fix] Upper left, box at 12%-34% across, 8%-15% down (page 1): The title is misspelled.
+2. [keep] Lower right, point at 81% across, 77% down (page 1): This chart is right, leave it.</code></pre>
+        <h3>page-N-annotated.png</h3>
+        <p>Each page at its own resolution with the numbered marks drawn on it. Marks are sized to the image, so the numbers stay readable when a large screenshot is scaled down. Images above 16 megapixels are scaled to fit that limit.</p>
+        <h3>The ZIP</h3>
+        <p><code>feedback.md</code>, <code>feedback.json</code>, one <code>page-N-annotated.png</code> per page, and the untouched originals under <code>original/</code>.</p>
+      </div>
+      <div>
+        <h3>feedback.json: schema version 1</h3>
+<pre><code>{
+  "version": 1,
+  "source": {
+    "name": "homepage.png",
+    "kind": "image",
+    "pages": [{
+      "index": 1,
+      "width": 1440, "height": 900,
+      "name": "homepage.png",
+      "annotated": "page-1-annotated.png"
+    }]
+  },
+  "generalComment": "Overall the layout works.",
+  "marks": [{
+    "n": 1,
+    "page": 1,
+    "kind": "rect",
+    "type": "fix",
+    "comment": "The title is misspelled.",
+    "anchor": "upper left",
+    "box": { "x": 173, "y": 72, "width": 317, "height": 63 },
+    "boxNormalized": { "x": 0.12, "y": 0.08, "width": 0.22, "height": 0.07 }
+  }]
+}</code></pre>
+        <div class="ab-static-api-table">
+          <table>
+            <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>version</code></td><td>Schema version, currently <code>1</code>. Fields may be added; none is renamed or removed without a new version.</td></tr>
+              <tr><td><code>source.name</code>, <code>source.kind</code></td><td>What the feedback is about. <code>kind</code> is <code>"image"</code> from this tool and <code>"pdf"</code> from the PDF Tool.</td></tr>
+              <tr><td><code>source.pages[]</code></td><td><code>index</code> (page number, from 1), <code>width</code> and <code>height</code> in pixels, and optionally <code>name</code> (the file the page came from), <code>annotated</code> (file name of its annotated PNG) and <code>unit</code> (<code>"pt"</code> when a PDF page is measured in points instead of pixels).</td></tr>
+              <tr><td><code>generalComment</code></td><td>A comment about the whole thing. May be empty.</td></tr>
+              <tr><td><code>marks[].n</code></td><td>The number on the mark's badge. Marks are listed in this order.</td></tr>
+              <tr><td><code>marks[].page</code></td><td>The <code>index</code> of the page the mark is on.</td></tr>
+              <tr><td><code>marks[].kind</code></td><td><code>pin</code>, <code>rect</code>, <code>arrow</code>, <code>stroke</code> (freehand) or <code>text</code> (a note written on the image).</td></tr>
+              <tr><td><code>marks[].type</code></td><td><code>fix</code>, <code>question</code>, <code>remove</code> or <code>keep</code>.</td></tr>
+              <tr><td><code>marks[].comment</code></td><td>The instruction to the agent. For a <code>text</code> mark it is also the text written on the image.</td></tr>
+              <tr><td><code>marks[].anchor</code></td><td>The position in words: a cell of a 3 × 3 grid (“upper left”, “centre”, “lower right”…), a band or side when the mark spans most of the page (“upper band, full width”), or “most of the page”. An arrow is described by its head.</td></tr>
+              <tr><td><code>marks[].box</code></td><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code> in whole pixels of the page. The origin is the top-left corner; x runs right, y runs down. A pin is a zero-size box at its point.</td></tr>
+              <tr><td><code>marks[].boxNormalized</code></td><td>The same box as 0–1 fractions of the page's width and height, so it still holds if the image is resized.</td></tr>
+              <tr><td><code>marks[].points</code>, <code>marks[].pointsNormalized</code></td><td>Only for <code>arrow</code> (two points, tail then head: it points at the last one) and <code>stroke</code> (the freehand line, simplified to at most 48 points).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-static-faq" id="faq" aria-labelledby="ab-faq-title">
+    <p class="ab-static-faq-title" id="ab-faq-title">Questions people ask</p>
+    <div class="ab-static-faq-grid">
+      <div>
+        <h2>How do I give an AI agent precise feedback on a screenshot?</h2>
+        <p>Open Feedback Markup at <a href="/feedback">https://agenticweb.tools/feedback</a>, paste the screenshot with Ctrl+V, and put a numbered mark on each thing you want changed: a pin, a box, an arrow, a freehand line or a text note. Give each mark a comment and a type (fix, question, remove or keep). Then copy the instructions and the annotated image into the agent's chat, or download one ZIP. The agent gets a numbered list that says where each mark is and what to do there.</p>
+      </div>
+      <div>
+        <h2>Is my screenshot uploaded anywhere?</h2>
+        <p>No. Feedback Markup makes no network requests with your image. It is opened, marked up and exported inside your browser tab, and closing the tab discards it. There is no account and no language model involved.</p>
+      </div>
+      <div>
+        <h2>What does the exported feedback.json contain?</h2>
+        <p>A version number, the source (name, kind and a list of pages with their pixel size), a general comment, and one entry per mark: its number <code>n</code>, page, kind (pin, rect, ellipse, arrow, stroke or text), type (fix, question, remove or keep), comment, an anchor such as “upper left”, its box in pixels, the same box as 0–1 fractions of the page (<code>boxNormalized</code>), and for arrows and freehand lines the points. Coordinates start at the top-left corner; x runs right and y runs down.</p>
+      </div>
+      <div>
+        <h2>What do the coordinates in feedback.md mean?</h2>
+        <p>They are percentages of the page measured from its top-left corner: “across” runs left to right and “down” runs top to bottom. A line such as “1. [fix] Upper left, box at 12%-34% across, 8%-15% down (page 1): The title is misspelled.” means mark 1 is a box spanning 12% to 34% of the width and 8% to 15% of the height on page 1.</p>
+      </div>
+      <div>
+        <h2>Can I mark up a PDF?</h2>
+        <p>Feedback Markup is for screenshots and images. PDFs are commented in the <a href="/pdf">PDF Tool</a>, which exports its comments in the same feedback format.</p>
+      </div>
+      <div>
+        <h2>Does it work without a mouse, or on a phone?</h2>
+        <p>Yes. Marks are drawn with pointer events, so a finger or a stylus works, and the page still scrolls normally when the Select tool is chosen. From the keyboard, every mark is in the list; its number button selects it on the image, the arrow keys move it, Delete removes it and Enter edits its comment.</p>
+      </div>
+      <div>
+        <h2>Is Feedback Markup free?</h2>
+        <p>Yes. Feedback Markup is free, with no account and no sign-up. It runs in your browser, so there is nothing to upload.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="ab-static-more">Related tools: <a href="/pdf">PDF Tool</a>, a free PDF editor that runs in your browser; <a href="/markdown">Markdown to Word / PDF</a>, a converter that runs in your browser; <a href="/studio">HTML Presentation Studio</a>, a visual editor for HTML slide decks. <a href="/">All AgenticWeb.Tools</a>.</p>
+</main>
+<footer class="ab-static-footer">
+  <p class="ab-static-free"><strong>Free forever</strong> — no account, no paywall. Questions: <a href="mailto:hello@agenticweb.tools">hello@agenticweb.tools</a>.</p>
+  For agents and LLMs: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/openapi.yaml">openapi.yaml</a> · <a href="/sitemap.xml">sitemap</a>
+</footer>
+</div>
+</div>
+<!-- route-body:end -->

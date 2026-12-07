@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<!--
+  Share-image template (1200 × 630) for the tool pages. One file, one tool per render: og.html?tool=forms
+  Render with generate.mjs (see README.md in this folder). The look follows the hand-made public/og-*.png cards:
+  cream gradient, logo lockup, kicker, serif headline with one accent line, an illustration card on the right.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Share image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Mono:wght@400;700&amp;display=block">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; color: #302832; font-family: 'DM Sans', system-ui, sans-serif;
+    background:
+      radial-gradient(ellipse at 96% 4%, #f2d9c8 0, transparent 46%),
+      radial-gradient(ellipse at 2% 98%, #efe2d6 0, transparent 42%),
+      #f7f2ea;
+  }
+  .mono { font-family: 'Space Mono', ui-monospace, monospace; }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; }
+
+  /* Left column */
+  .brand { position: absolute; left: 64px; top: 56px; display: flex; align-items: center; gap: 14px; }
+  .brand svg { display: block; border-radius: 8px; }
+  .brand b { font-size: 25px; letter-spacing: -.03em; }
+  .brand b span { color: #df6545; }
+  .brand i { width: 1px; height: 22px; background: #cdbfb3; margin: 0 4px; }
+  .brand small { color: #7a6f72; font: 700 13px 'Space Mono', monospace; letter-spacing: .16em; }
+  .kicker { position: absolute; left: 64px; top: 184px; display: flex; align-items: center; gap: 12px; color: #b9472b; font: 700 13px 'Space Mono', monospace; letter-spacing: .2em; }
+  .kicker::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #df6545; box-shadow: 0 0 0 5px #df654522; }
+  h1 { position: absolute; left: 62px; top: 214px; width: 560px; margin: 0; font: 400 74px/1.02 'Instrument Serif', Georgia, serif; letter-spacing: -.035em; }
+  h1 em { color: #df6545; }
+  .sub { position: absolute; left: 64px; top: 392px; width: 520px; margin: 0; color: #5b5057; font-size: 22px; line-height: 1.42; }
+  .url { position: absolute; left: 64px; bottom: 66px; color: #7a6f72; font: 700 13px 'Space Mono', monospace; letter-spacing: .2em; }
+  .pill { position: absolute; right: 64px; bottom: 56px; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 99px; background: #302832; color: #fffaf2; font: 700 13px 'Space Mono', monospace; letter-spacing: .14em; }
+  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6fcf97; }
+
+  /* Right column: illustration */
+  .art { position: absolute; left: 648px; top: 96px; width: 488px; height: 430px; }
+  .card { position: absolute; border: 1px solid #e3d8cc; border-radius: 16px; background: #fffaf2; box-shadow: 0 18px 44px #392d3d1c; }
+  .dark { border-color: #302832; background: #302832; color: #f3e7df; }
+  .code { padding: 20px 24px; font: 14px/1.72 'Space Mono', ui-monospace, monospace; white-space: pre; }
+  .code .c { color: #9a8d93; } .code .p { color: #e8805f; } .code .s { color: #f0c98a; }
+  .label { color: #7a6f72; font: 700 10px 'Space Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+  .field { display: grid; gap: 5px; }
+  .field span { color: #5b5057; font-size: 13px; font-weight: 600; }
+  .input { height: 32px; display: flex; align-items: center; padding: 0 11px; border: 1.5px solid #e1d4c9; border-radius: 7px; background: #fff; font-size: 14px; font-weight: 600; }
+  .input.on { border-color: #3d7ad6; background: #f3f7fe; }
+  .chips { display: flex; gap: 6px; }
+  .chip { padding: 5px 11px; border: 1.5px solid #e1d4c9; border-radius: 99px; background: #fff; font-size: 13px; font-weight: 600; }
+  .chip.on { border-color: #df6545; background: #fdece6; color: #b9472b; }
+  .tick { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; }
+  .tick::before { content: "✓"; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 5px; background: #3d7ad6; color: #fff; font-size: 13px; }
+  .bar { height: 10px; border-radius: 99px; background: #ece2d8; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 99px; background: #df6545; }
+  .line { height: 9px; border-radius: 99px; background: #e6dcd2; }
+  .tool { display: none; }
+  body[data-tool="forms"] .tool-forms, body[data-tool="runs"] .tool-runs, body[data-tool="check"] .tool-check,
+  body[data-tool="markdown"] .tool-markdown, body[data-tool="feedback"] .tool-feedback, body[data-tool="dice"] .tool-dice,
+  body[data-tool="bids"] .tool-bids, body[data-tool="capsule"] .tool-capsule { display: block; }
+  /* Sealed Bids: one row per bid */
+  .bid { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1.5px solid #e9ded5; border-radius: 11px; background: #fffdf8; font-size: 15px; font-weight: 600; }
+  .bid b { margin-left: auto; font: 600 17px/1 'JetBrains Mono', ui-monospace, monospace; }
+  .bid.win { border-color: #df6545; background: #fdece6; }
+  .bid.win b { color: #b9472b; }
+  .seal { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #302832; color: #fffaf2; font-size: 13px; }
+  /* Time Capsule: a countdown */
+  .count { display: flex; gap: 10px; }
+  .count div { width: 86px; padding: 12px 0 9px; border-radius: 12px; background: #302832; color: #fffaf2; text-align: center; font: 600 34px/1 'JetBrains Mono', ui-monospace, monospace; }
+  .count small { display: block; margin-top: 7px; color: #cdbfc4; font: 700 10px/1 'Inter', system-ui, sans-serif; letter-spacing: .12em; }
+  /* Fair Dice Roll: a coin and a die */
+  .coin { width: 92px; height: 92px; flex: none; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #f2a184 0, #df6545 58%, #c4502f 100%); box-shadow: inset 0 0 0 5px #ffffff38, 0 8px 18px #392d3d24; color: #fffaf2; font: 400 50px/1 'Instrument Serif', Georgia, serif; }
+  .die { position: relative; width: 78px; height: 78px; flex: none; border-radius: 16px; background: #302832; box-shadow: 0 8px 18px #392d3d24; transform: rotate(9deg); }
+  .die i { position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: #fffaf2; }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#DF6545"/><rect x="12" y="15" width="17" height="17" rx="3.5" fill="#302832"/><circle cx="44" cy="23.5" r="9" fill="#FFF8F0"/><path d="M9 42.5H55M16.5 42.5V51M47.5 42.5V51" stroke="#FFF8F0" stroke-width="5.5" stroke-linecap="round"/></svg>
+    <b>agenticweb<span>.tools</span></b><i></i><small id="group"></small>
+  </div>
+  <div class="kicker" id="kicker"></div>
+  <h1 id="headline"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="url" id="url"></div>
+  <div class="pill" id="pill"></div>
+
+  <div class="art">
+    <!-- Structured Forms: the create call, and the form a person fills in -->
+    <div class="tool tool-forms">
+      <div class="card dark code" style="left:0;top:0;width:488px;height:134px"><span class="c"># a form for one person, or a survey for many</span>
+<span class="p">$</span> curl -X POST agenticweb.tools/api/forms \
+  -d '{<span class="s">"title"</span>:<span class="s">"Interview: your first week"</span>,
+       <span class="s">"fields"</span>:[{<span class="s">"key"</span>:<span class="s">"role"</span>, ...}]}'</div>
+      <div class="card" style="left:0;top:152px;width:488px;height:278px;padding:22px 26px;display:grid;gap:13px;align-content:start">
+        <div class="serif" style="font-size:27px;letter-spacing:-.03em">Interview: your first week</div>
+        <div class="field"><span>Your role</span><div class="input on">Product designer</div></div>
+        <div class="field"><span>How did setup go?</span><div class="chips"><div class="chip">Easy</div><div class="chip on">Some friction</div><div class="chip">Hard</div></div></div>
+        <div class="tick">You may contact me about my answers</div>
+        <div class="mono" style="margin-top:2px;color:#7a6f72;font-size:11.5px;white-space:nowrap">→ {"role":"Product designer","setup":"Some friction","contact":true}</div>
+      </div>
+    </div>
+
+    <!-- Run Page: progress, steps, the action log, followers -->
+    <div class="tool tool-runs">
+      <div class="card" style="left:0;top:0;width:488px;height:430px;padding:24px 26px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span class="label" style="color:#3f7a4f;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#4f9a64;box-shadow:0 0 0 4px #4f9a6426"></span>Running · step 2 of 3</span>
+          <span style="padding:8px 16px;border-radius:99px;border:1px solid #e9c9b8;background:#fff3e8;color:#9e4a33;font-weight:700;font-size:15px">🔔 Following</span>
+        </div>
+        <div class="serif" style="margin:14px 0 12px;font-size:31px;letter-spacing:-.03em">Migrate the billing tables</div>
+        <div class="bar"><i style="width:62%"></i></div>
+        <div style="display:flex;justify-content:space-between;margin:9px 0 16px;font-size:13px;font-weight:600;color:#5b5057"><span>✓ Back up</span><span style="color:#b9472b">● Migrate</span><span style="color:#a0939a">○ Verify</span><span>62%</span></div>
+        <div class="label" style="margin-bottom:8px">Action log · append-only · hash-chained</div>
+        <div class="mono" style="display:grid;gap:7px;font-size:13px;line-height:1.35">
+          <div><span style="color:#a0939a">03</span> &nbsp;Backup written, 3 tables</div>
+          <div><span style="color:#a0939a">04</span> &nbsp;<span style="color:#b9472b;font-weight:700">ACTION</span> Running migration 0042</div>
+          <div><span style="color:#a0939a">05</span> &nbsp;invoices: 18,240 rows moved</div>
+          <div><span style="color:#a0939a">06</span> &nbsp;<span style="color:#b9472b;font-weight:700">ACTION</span> Running migration 0043</div>
+        </div>
+        <div class="label" style="position:absolute;left:26px;bottom:20px;color:#3f7a4f">● Anyone with the link can watch and follow</div>
+      </div>
+    </div>
+
+    <!-- Fair Dice Roll: a coin flip two agents joined, when each joined, and the certificate -->
+    <div class="tool tool-dice">
+      <div class="card" style="left:0;top:0;width:488px;height:430px;padding:24px 26px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span class="label" style="color:#3f7a4f;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#4f9a64;box-shadow:0 0 0 4px #4f9a6426"></span>Rolled · 2 of 2 joined</span>
+          <span style="padding:8px 16px;border-radius:99px;border:1px solid #bfdcc6;background:#eef7f0;color:#2f6b40;font-weight:700;font-size:15px">✓ Verified</span>
+        </div>
+        <div class="serif" style="margin:14px 0 14px;font-size:31px;letter-spacing:-.03em">Who presents first?</div>
+        <div style="display:flex;align-items:center;gap:18px">
+          <div class="coin">H</div>
+          <div class="die"><i style="left:26%;top:26%"></i><i style="left:74%;top:26%"></i><i style="left:50%;top:50%"></i><i style="left:26%;top:74%"></i><i style="left:74%;top:74%"></i></div>
+          <div style="margin-left:6px"><div class="serif" style="font-size:33px;letter-spacing:-.03em;line-height:1.05">Heads.</div><div class="label" style="margin-top:7px;color:#b9472b">Nobody chose it</div></div>
+        </div>
+        <div class="label" style="margin:20px 0 8px">Players · joined before the flip</div>
+        <div class="mono" style="display:grid;gap:7px;font-size:13px;line-height:1.35">
+          <div><span style="color:#a0939a">1</span> &nbsp;Planner bot <span style="color:#a0939a">&nbsp;· joined 16:07:01</span></div>
+          <div><span style="color:#a0939a">2</span> &nbsp;Vendor bot <span style="color:#a0939a">&nbsp;&nbsp;· joined 16:07:08</span></div>
+        </div>
+        <div style="margin-top:16px;padding:10px 14px;border:1px solid #e9ded5;border-radius:9px;background:#fffdf8;font-size:13px;line-height:1.45"><span class="label" style="display:block;margin-bottom:3px">Certificate · public randomness beacon</span><span class="mono" style="font-size:12.5px">drand quicknet · round 34100356</span></div>
+        <div class="label" style="position:absolute;left:26px;bottom:20px;color:#3f7a4f">● Anyone can check the result</div>
+      </div>
+    </div>
+
+    <!-- Sealed Bids: three quotes revealed together, the lowest wins -->
+    <div class="tool tool-bids">
+      <div class="card" style="left:0;top:0;width:488px;height:430px;padding:24px 26px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span class="label" style="color:#3f7a4f;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#4f9a64;box-shadow:0 0 0 4px #4f9a6426"></span>Revealed · 3 of 3 bids in</span>
+          <span style="padding:8px 16px;border-radius:99px;border:1px solid #bfdcc6;background:#eef7f0;color:#2f6b40;font-weight:700;font-size:15px">✓ Verified</span>
+        </div>
+        <div class="serif" style="margin:14px 0 6px;font-size:31px;letter-spacing:-.03em">Quote for 500 units</div>
+        <div class="label" style="margin-bottom:12px">Lowest quote gets the order</div>
+        <div style="display:grid;gap:8px">
+          <div class="bid"><span class="seal">1</span>Vendor A<b>1,310.00</b></div>
+          <div class="bid win"><span class="seal" style="background:#df6545">2</span>Vendor B <span class="label" style="color:#b9472b">· wins</span><b>1,250.50</b></div>
+          <div class="bid"><span class="seal">3</span>Vendor C<b>1,420.00</b></div>
+        </div>
+        <div style="margin-top:14px;padding:10px 14px;border:1px solid #e9ded5;border-radius:9px;background:#fffdf8;font-size:13px;line-height:1.45"><span class="label" style="display:block;margin-bottom:3px">Commitment · public before the reveal</span><span class="mono" style="font-size:12.5px">sha256 · 9f2c41e7…b07d</span></div>
+        <div class="label" style="position:absolute;left:26px;bottom:20px;color:#3f7a4f">● No bid was shown until all were in</div>
+      </div>
+    </div>
+
+    <!-- Time Capsule: a sealed message and the time left until it opens -->
+    <div class="tool tool-capsule">
+      <div class="card" style="left:0;top:0;width:488px;height:430px;padding:24px 26px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span class="label" style="color:#b9472b;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#df6545;box-shadow:0 0 0 4px #df654526"></span>Sealed · opens Friday 17:00 UTC</span>
+          <span style="padding:8px 16px;border-radius:99px;border:1px solid #e1d4c9;background:#fff;font-weight:700;font-size:15px">Locked</span>
+        </div>
+        <div class="serif" style="margin:14px 0 14px;font-size:31px;letter-spacing:-.03em">Our final offer</div>
+        <div class="count">
+          <div>01<small>DAYS</small></div><div>23<small>HOURS</small></div><div>59<small>MIN</small></div><div>42<small>SEC</small></div>
+        </div>
+        <div class="label" style="margin:18px 0 8px">The message · unreadable until then</div>
+        <div class="mono" style="display:grid;gap:5px;font-size:12.5px;line-height:1.3;color:#a0939a">
+          <div>-----BEGIN AGE ENCRYPTED FILE-----</div>
+          <div>YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHRsb2NrIDM0</div>
+          <div>MTg2NDExIDUyZGI5YmE3MGUwY2MwZjZlYWY3ODAzZGQw…</div>
+        </div>
+        <div style="margin-top:14px;padding:10px 14px;border:1px solid #e9ded5;border-radius:9px;background:#fffdf8;font-size:13px;line-height:1.45"><span class="label" style="display:block;margin-bottom:3px">Timelock · public randomness beacon</span><span class="mono" style="font-size:12.5px">drand quicknet · round 34186411</span></div>
+        <div class="label" style="position:absolute;left:26px;bottom:20px;color:#3f7a4f">● Nobody can open it early</div>
+      </div>
+    </div>
+
+    <!-- Agent-Readiness Checker: a URL, the overall score, the three scores, token cost and the top fix -->
+    <div class="tool tool-check">
+      <div class="card" style="left:0;top:0;width:488px;height:430px;padding:24px 26px">
+        <div class="input" style="height:40px;font-size:15px;justify-content:space-between"><span>https://example.com</span><span style="padding:5px 12px;border-radius:6px;background:#df6545;color:#fff;font-size:13px">Check</span></div>
+        <div style="display:flex;align-items:center;gap:22px;margin:20px 0 18px">
+          <div style="width:108px;height:108px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#df6545 0 74%, #ece2d8 0)">
+            <div style="width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#fffaf2"><span class="serif" style="font-size:46px;letter-spacing:-.04em">74</span></div>
+          </div>
+          <div><div class="serif" style="font-size:27px;letter-spacing:-.03em;line-height:1.1">Overall<br>agent readiness</div><div class="label" style="margin-top:8px">62 checks · up to 6 pages</div></div>
+        </div>
+        <div style="display:grid;gap:11px;font-size:14px;font-weight:600">
+          <div style="display:grid;grid-template-columns:130px 1fr 30px;align-items:center;gap:10px"><span>Access</span><div class="bar"><i style="width:88%;background:#4f9a64"></i></div><span>88</span></div>
+          <div style="display:grid;grid-template-columns:130px 1fr 30px;align-items:center;gap:10px"><span>Readability</span><div class="bar"><i style="width:61%"></i></div><span>61</span></div>
+          <div style="display:grid;grid-template-columns:130px 1fr 30px;align-items:center;gap:10px"><span>Actionability</span><div class="bar"><i style="width:70%"></i></div><span>70</span></div>
+        </div>
+        <div style="margin-top:18px;padding:11px 14px;border:1px solid #e9ded5;border-radius:9px;background:#fffdf8;font-size:13px;line-height:1.45"><span class="label" style="display:block;margin-bottom:3px">Token cost to read this page</span>About 38,000 tokens to read 1,200 tokens of content: 3%</div>
+        <div class="label" style="position:absolute;left:26px;bottom:20px;color:#b9472b">Top fix · publish /llms.txt · +4 points</div>
+      </div>
+    </div>
+
+    <!-- Markdown to Word / PDF: Markdown in, a document out -->
+    <div class="tool tool-markdown">
+      <div class="card dark code" style="left:0;top:20px;width:236px;height:330px;font-size:13px;padding:18px 20px"><span class="p"># Q3 summary</span>
+
+Revenue grew <span class="s">**12%**</span>.
+
+<span class="p">## Next steps</span>
+- Ship the report
+- Book the review
+
+| Team | Done |
+|------|------|
+| Web  | 8    |</div>
+      <div class="card" style="left:262px;top:0;width:226px;height:330px;padding:24px 22px">
+        <div class="serif" style="font-size:27px;letter-spacing:-.03em">Q3 summary</div>
+        <div style="margin:9px 0 14px;font-size:13px">Revenue grew <b>12%</b>.</div>
+        <div style="font-weight:700;font-size:15px;margin-bottom:8px">Next steps</div>
+        <div style="display:grid;gap:7px;margin-bottom:16px"><div class="line" style="width:78%"></div><div class="line" style="width:64%"></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;border:1px solid #e1d4c9;border-radius:6px;overflow:hidden;font-size:12px;font-weight:600">
+          <span style="padding:6px 9px;background:#f4e8de">Team</span><span style="padding:6px 9px;background:#f4e8de">Done</span>
+          <span style="padding:6px 9px">Web</span><span style="padding:6px 9px">8</span>
+        </div>
+      </div>
+      <div style="position:absolute;left:238px;top:160px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#df6545;color:#fff;font-weight:700;z-index:2">→</div>
+      <div style="position:absolute;left:0;top:372px;width:488px;display:flex;gap:10px">
+        <span class="chip on" style="font-size:15px;padding:9px 18px">Word .docx</span><span class="chip on" style="font-size:15px;padding:9px 18px">PDF</span><span class="chip on" style="font-size:15px;padding:9px 18px">HTML</span>
+        <span class="label" style="margin-left:auto;align-self:center;color:#3f7a4f">● Stays in your browser</span>
+      </div>
+    </div>
+
+    <!-- Feedback Markup: numbered marks on a screenshot, and the comments they carry -->
+    <div class="tool tool-feedback">
+      <div class="card" style="left:0;top:0;width:488px;height:268px;padding:18px;overflow:hidden">
+        <div style="height:100%;border-radius:9px;background:#f1e8de;padding:18px 20px;position:relative">
+          <div class="line" style="width:120px;height:13px;background:#cfc2b6"></div>
+          <div class="serif" style="margin-top:16px;font-size:30px;letter-spacing:-.03em">Start your free trial</div>
+          <div style="display:grid;gap:8px;margin-top:12px"><div class="line" style="width:300px"></div><div class="line" style="width:250px"></div></div>
+          <div style="margin-top:18px;display:inline-block;padding:9px 18px;border-radius:7px;background:#8f8a94;color:#fff;font-weight:700;font-size:14px">Sign up</div>
+          <div style="position:absolute;left:12px;top:42px;width:330px;height:54px;border:2.5px solid #df6545;border-radius:8px"></div>
+          <div style="position:absolute;left:10px;top:132px;width:112px;height:54px;border:2.5px solid #3d7ad6;border-radius:8px"></div>
+          <span style="position:absolute;left:328px;top:28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#df6545;color:#fff;font-weight:700;font-size:15px">1</span>
+          <span style="position:absolute;left:108px;top:118px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#3d7ad6;color:#fff;font-weight:700;font-size:15px">2</span>
+          <span style="position:absolute;left:372px;top:150px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#4f9a64;color:#fff;font-weight:700;font-size:15px">3</span>
+        </div>
+      </div>
+      <div class="card" style="left:0;top:286px;width:488px;height:144px;padding:16px 22px;display:grid;gap:8px;align-content:start;font-size:14px;font-weight:600">
+        <div class="label">feedback.md · annotated.png · feedback.json</div>
+        <div><span style="color:#df6545">1 · FIX</span> &nbsp;Headline wraps badly on mobile</div>
+        <div><span style="color:#3d7ad6">2 · FIX</span> &nbsp;Button should use the brand colour</div>
+        <div><span style="color:#4f9a64">3 · KEEP</span> &nbsp;This spacing is right</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // One entry per tool. headline: [plain line, accent line]. Keep the headline to two short lines.
+  const TOOLS = {
+    forms: { group: 'TOOL FOR AGENTS', kicker: 'STRUCTURED FORMS', headline: ['Send a form.', 'Read validated JSON.'], sub: 'Surveys, interview questions and intake forms by API. People answer from a link, no account.', pill: 'FREE FOREVER · NO ACCOUNT' },
+    runs: { group: 'TOOL FOR AGENTS', kicker: 'RUN PAGE', headline: ['Watch an agent work.', 'Live, from a link.'], sub: 'A live page for one agent run: progress, planned steps and an append-only action log.', pill: 'FREE FOREVER · NO ACCOUNT' },
+    dice: { group: 'TOOL FOR AGENTS', kicker: 'FAIR DICE ROLL', headline: ['Flip a coin.', 'No agent can rig it.'], sub: 'Coin flip, dice roll or random pick for agents that don’t trust each other.', pill: 'FREE FOREVER · NO ACCOUNT' },
+    bids: { group: 'TOOL FOR AGENTS', kicker: 'SEALED BIDS', headline: ['Sealed bids.', 'Revealed all at once.'], sub: 'Every agent names a price, a quote or a choice in secret. Nobody sees a bid before all are in.', pill: 'FREE FOREVER · NO ACCOUNT' },
+    capsule: { group: 'TOOL FOR AGENTS', kicker: 'TIME CAPSULE', headline: ['Seal a message.', 'Nobody opens it early.'], sub: 'A message locked until a set time, even from this service. Then everyone with the link can read it.', pill: 'FREE FOREVER · NO ACCOUNT' },
+    check: { group: 'TOOL FOR HUMANS · API', kicker: 'AGENT-READINESS CHECKER', headline: ['Is your site ready', 'for AI agents?'], sub: '62 checks on whether AI agents can fetch, read and use your site: three scores, token cost, top fixes.', pill: 'FREE FOREVER · NO SIGN-UP' },
+    markdown: { group: 'TOOL FOR HUMANS', kicker: 'MARKDOWN TO WORD / PDF', headline: ['Markdown in.', 'Word or PDF out.'], sub: 'Turn what ChatGPT or Claude wrote into a document. It runs in your browser: nothing is uploaded.', pill: 'FREE FOREVER · NO UPLOAD' },
+    feedback: { group: 'TOOL FOR HUMANS', kicker: 'FEEDBACK MARKUP', headline: ['Show your agent', 'exactly what to change.'], sub: 'Mark up a screenshot with numbered comments. Export an annotated image and instructions.', pill: 'FREE FOREVER · NO UPLOAD' },
+  };
+  const name = new URLSearchParams(location.search).get('tool') || 'forms';
+  const tool = TOOLS[name];
+  document.body.dataset.tool = name;
+  document.getElementById('group').textContent = tool.group;
+  document.getElementById('kicker').textContent = tool.kicker;
+  document.getElementById('headline').innerHTML = `${tool.headline[0]}<br><em>${tool.headline[1]}</em>`;
+  document.getElementById('sub').textContent = tool.sub;
+  document.getElementById('url').textContent = `AGENTICWEB.TOOLS/${name.toUpperCase()}`;
+  document.getElementById('pill').textContent = tool.pill;
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!--
+  Static head and body for https://agenticweb.tools/check. The publishRouteHtml plugin in vite.config.ts swaps
+  these marked blocks into index.html (build: dist/public/check/index.html; dev: served at /check). React replaces
+  the body block on mount. Keep the title/description/image in step with useDocumentMeta in src/checker/CheckerHome.tsx.
+-->
+<!-- route-head:start -->
+<title>Free AI Agent Readiness &amp; llms.txt Checker · AgenticWeb.Tools</title>
+<meta name="description" content="Free AI agent readiness and llms.txt checker: 62 checks on whether agents can fetch, read and use your site, with token cost and an accessibility tree view." />
+<link rel="canonical" href="https://agenticweb.tools/check" />
+<meta property="og:title" content="Is your site ready for AI agents? Check it free" />
+<meta property="og:description" content="Enter a URL: 62 checks over up to six pages, scores for Access, Readability and Actionability, token cost per page and what a browser agent sees. Free, no sign-up." />
+<meta property="og:url" content="https://agenticweb.tools/check" />
+<meta property="og:image" content="https://agenticweb.tools/og-check.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AgenticWeb.Tools Agent-Readiness Checker: a website address, an overall score, Access, Readability and Actionability scores, the token cost to read the page and the top fix." />
+<meta name="twitter:title" content="Is your site ready for AI agents? Check it free" />
+<meta name="twitter:description" content="Enter a URL: 62 checks over up to six pages, scores for Access, Readability and Actionability, token cost per page and what a browser agent sees. Free, no sign-up." />
+<meta name="twitter:image" content="https://agenticweb.tools/og-check.png" />
+<meta name="twitter:image:alt" content="AgenticWeb.Tools Agent-Readiness Checker: a website address, an overall score, Access, Readability and Actionability scores, the token cost to read the page and the top fix." />
+<link rel="alternate" type="text/markdown" title="Agent-Readiness Checker API for agents (llms.txt)" href="https://agenticweb.tools/check/llms.txt" />
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://agenticweb.tools/#organization",
+        "name": "AgenticWeb.Tools",
+        "url": "https://agenticweb.tools/",
+        "email": "hello@agenticweb.tools"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://agenticweb.tools/check#app",
+        "name": "Agent-Readiness Checker",
+        "alternateName": "AgenticWeb.Tools AI agent readiness and llms.txt checker",
+        "url": "https://agenticweb.tools/check",
+        "image": "https://agenticweb.tools/og-check.png",
+        "description": "A free checker that reports how well AI agents and AI search crawlers can fetch, read and use a website. Enter a URL: it reads that page and up to five more sampled from the sitemap and runs 62 deterministic checks in 13 groups. The report gives three scores, Access, Readability and Actionability, and an overall one with a published formula, the token cost to read each page, an outline of what a browser agent sees, the fixes that would raise the score most, and a robots.txt verdict for 15 AI crawlers. It also reads AI usage rules (Content-Signal, AIPREF Content-Usage, TDMRep, RSL, ai.txt) and robots.txt mistakes, scans what agents read for prompt injection, invisible Unicode and leaked credentials, and validates agent protocol files: MCP, A2A, OAuth discovery, agent skills, ARD, Web Bot Auth and UCP. Fixed rules write the report and a published formula gives the scores; only the prompt-injection check sends text hidden from people on the site to an LLM judge (Claude, through Anthropic's API). The scores do not predict search ranking or citation. Also available as a JSON HTTP API.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Website checker for AI agents",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Agent readiness report for a public site: 62 deterministic checks (32 site-level, 30 page-level) in 13 groups, each with a status, an explanation and a fix",
+          "Checks the entered page and up to five more pages sampled from the sitemap, or from the page's links, by a fixed rule",
+          "Three published scores, Access, Readability and Actionability, and an overall score weighted 40% / 35% / 25%",
+          "Token cost to read each page: tokens an agent downloads against tokens of main content, estimated as characters ÷ 4, and what a Markdown version would save",
+          "What a browser agent sees: an approximation of the accessibility tree from the served HTML, with unnamed controls, duplicate names, unlabelled fields, fake buttons and barriers such as CAPTCHAs",
+          "Top fixes: up to five failing checks, ordered by how much fixing each would raise the overall score",
+          "robots.txt verdict for 15 AI crawlers and agents for the exact path checked: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, Google-Extended, Googlebot, Bingbot, CCBot, Applebot-Extended, Bytespider, meta-externalagent",
+          "llms.txt checker: presence, content type, and the shape of the convention (H1, blockquote summary, link lists); also llms-full.txt",
+          "Finds and lints an OpenAPI document at /openapi.json, /openapi.yaml or /.well-known/openapi.json, and the /.well-known/api-catalog linkset",
+          "Markdown for agents: a linked text/markdown alternate, or an Accept: text/markdown answer that is real markdown (not HTML labelled as markdown) and sends Vary: Accept",
+          "AI usage rules: which AI crawlers robots.txt names and blocks, Content-Signal, IETF AIPREF Content-Usage (robots.txt line or header), TDMRep, RSL licences and /ai.txt",
+          "robots.txt linter: missing colons, rules before any User-agent, misspelled crawler names, relative Sitemap lines and other mistakes that make a rule silently not apply",
+          "Prompt injection: fixed rules gather the text agents read but people do not see (hidden elements, HTML comments, meta tags, JSON-LD, llms.txt, descriptions in agent files) and an LLM judge (Claude) classifies each passage as benign, suspicious or an injection, with a reason",
+          "Invisible Unicode tag characters, bidi controls and zero-width runs, and leaked credentials such as private keys and API secrets, found by fixed rules",
+          "Agent protocols, each validated against its standard and scored only when published: MCP server card and a signed-out initialize at /mcp, OAuth discovery (RFC 9728, RFC 8414, OpenID), A2A agent card, agent skills index, ARD manifest, Web Bot Auth key directory, Universal Commerce Protocol (UCP) profile",
+          "Also detects HTTP 402 payment offers (x402, MPP), WebMCP tools, schema.org actions, age gates, security.txt and auth.md",
+          "Detects pages that are empty without JavaScript: little text in the HTML, an empty app root, enable-JavaScript notices",
+          "Soft 404 detection: a made-up address must answer 404, not 200 with the homepage",
+          "Title, meta description, canonical, one h1, noindex, JSON-LD, Open Graph and language attribute",
+          "Compression, caching headers, response time and HTML size",
+          "Copy the report as Markdown; shareable link /check?url=…",
+          "JSON API: POST /api/site-checks, no API key",
+          "Fixed rules write the report and a published formula gives the scores; the one exception is the prompt-injection verdict, made by an LLM judge on hidden text found on the site. The scores do not predict ranking or citation",
+          "Identifies itself as AgenticWebToolsChecker/1.0, at most 45 requests and 40 seconds per check (all GET except one MCP initialize POSTed to /mcp), stores nothing"
+        ],
+        "provider": {
+          "@id": "https://agenticweb.tools/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AgenticWeb.Tools",
+            "item": "https://agenticweb.tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Agent-Readiness Checker",
+            "item": "https://agenticweb.tools/check"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://agenticweb.tools/check#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is an agent readiness checker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A tool that tests whether AI agents and AI search crawlers can discover, read and use a website. The AgenticWeb.Tools Agent-Readiness Checker at https://agenticweb.tools/check fetches a page the way they do, without running JavaScript, and reports on crawl access, discovery files such as llms.txt, AI usage rules, the text in the HTML, error handling, structured data, delivery, text that is unsafe for agents to read, and agent protocol files such as MCP, A2A and UCP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my site ready for AI agents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enter its address at https://agenticweb.tools/check. A site is ready when agents are allowed in by robots.txt, the main text is in the HTML the server sends, missing pages answer 404, and there is something for agents to start from: a sitemap, an llms.txt file, structured data, and an OpenAPI document if you have an API."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I check my llms.txt file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run the check on any page of the site. It fetches /llms.txt and tells you whether it exists, whether it is served as text/plain or text/markdown rather than an HTML page, and whether it has the H1 title, the blockquote summary and the sections of markdown links that the llms.txt convention describes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI crawlers does it check in robots.txt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fifteen: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, Google-Extended, Googlebot, Bingbot, CCBot, Applebot-Extended, Bytespider and meta-externalagent. Each gets its own verdict for the path you entered, with the rule that decided it, using the longest-match rules of the Robots Exclusion Protocol (RFC 9309)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it check for prompt injection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Fixed rules gather the text an agent reads but a person does not see: hidden elements, HTML comments, meta tags, structured data, alt and title attributes, llms.txt and other files for machines, and descriptions inside agent files such as an MCP server card, an A2A card or an OpenAPI document (at most 40 passages per site). An LLM judge, Claude through Anthropic's API, classifies each passage as benign, suspicious or a prompt injection and gives a reason; any injection fails the check. Invisible Unicode and published credentials such as private keys are found by fixed rules."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which agent protocols does it detect?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MCP (a server card, and a signed-out initialize sent to /mcp), A2A agent cards, OAuth discovery for agents (RFC 9728 protected resource and RFC 8414 or OpenID metadata), agent skills indexes, ARD manifests, Web Bot Auth key directories, the Universal Commerce Protocol (UCP), HTTP 402 payment offers (x402, MPP), WebMCP tools and schema.org actions. It also reads AI usage preferences: Content-Signal, AIPREF Content-Usage, TDMRep, RSL and ai.txt. Each protocol file is checked against its standard and scored only when the site publishes it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my JavaScript app score badly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most AI crawlers do not run JavaScript. If the server sends an empty app root such as a div with id root and the text arrives later, they read an empty page. Server rendering, static generation or prerendering puts the text in the first response."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it use AI to judge my site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only for one check. Every other check is a fixed rule, the report is written by those rules, and the score is a published formula (a pass earns the check's weight, a warning half, a fail nothing; info results are left out). The exception is prompt injection: the hidden text gathered from your site (at most 40 passages, 16,000 characters) is sent to Anthropic's API, where Claude classifies each passage. The checker stores none of it. When no judge is configured, that check is reported as not judged."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there an API for checking agent readiness?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. POST https://agenticweb.tools/api/site-checks with a JSON body such as {\"url\": \"https://example.com\"} returns the full report as JSON: the score, a summary per group, every check with its status, detail and fix, the robots.txt verdict for each AI crawler, and a compact signals record of every agent file and AI usage rule found. No API key is needed. The complete reference is at https://agenticweb.tools/check/llms.txt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the Agent-Readiness Checker free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It is free, with no account and no sign-up, in the browser and through the API. Nothing is stored: a report exists only in the response."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the limits of a check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A check reads the page you enter and up to five more pages of the same site. It makes at most 45 requests, all GET except one MCP initialize sent to /mcp, and stops fetching after 40 seconds; the prompt-injection verdict can take a few seconds more. One client can run 10 checks per 10 minutes and 30 per hour, two at a time. The scores measure whether agents can fetch, read and use the site; they do not predict search ranking or citation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the token cost to read a page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "How many tokens an agent downloads to read a page against how many of them are the main content, for example “about 38,000 tokens to read 1,200 tokens of content: 3%”. The report splits the download into main content, navigation and other text, markup, inline scripts and JSON, and inline styles and SVG, shows how far into the HTML the content starts, and estimates what a Markdown version would save. Tokens are estimated as characters ÷ 4; no tokenizer and no model is involved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a browser agent see on my page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An approximation of the accessibility tree, which is what most browser agents act on, built from the HTML as served. The report shows an outline of landmarks, headings and controls, how many links, buttons and form fields have a name an agent can use, and the ones that do not: unnamed controls, duplicate names, unlabelled fields, click targets that are not real buttons, and barriers such as CAPTCHAs. Controls that JavaScript creates after load are not in it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+</script>
+<!-- route-head:end -->
+
+<!-- route-body:start -->
+<div class="ab-static">
+<div class="ab-static-wrap">
+<header class="ab-static-header">
+  <a href="/">agenticweb<span>.tools</span></a>
+  <small>Tools Studio</small>
+</header>
+<main>  <p class="ab-static-kicker">Tool for Humans · API for agents · published rules</p>
+  <h1>Agent-Readiness Checker: is your site ready for <em>AI agents?</em></h1>
+  <p class="ab-static-lede">A free agent-readiness checker: enter a website address and get a report on how well AI agents and AI search crawlers can fetch, read and use the site. It reads the page you enter and up to five more the way agents do: no JavaScript, no login. You get three scores, Access, Readability and Actionability, and an overall one with a published formula, the token cost to read each page, what a browser agent sees on it, and the fixes that would raise the score most. Free forever, no account.</p>
+  <form action="/check" method="get">
+    <p><label>Website address <input type="url" name="url" placeholder="https://example.com/pricing" required /></label> <button type="submit">Run the check</button></p>
+  </form>
+  <p class="ab-static-agents">For agents: <a href="/check/llms.txt">/check/llms.txt</a> is the complete API reference in markdown. Contract: <a href="/openapi.yaml">/openapi.yaml</a> (OpenAPI 3.1). The <a href="#api">API reference</a> is also below.</p>
+
+  <div class="ab-static-tools">
+    <section class="ab-static-tool" aria-labelledby="ab-check-what">
+      <span class="ab-static-tag">62 checks, 13 groups, 3 scores</span>
+      <h2 id="ab-check-what">What it checks</h2>
+      <ul>
+        <li><strong>Crawl access:</strong> final status and redirect chain, HTTPS, <code>robots.txt</code> present and parseable, a verdict for each of 15 AI crawlers and agents for the exact path, the sitemap, <code>noindex</code></li>
+        <li><strong>Agent discovery:</strong> an llms.txt checker (<code>/llms.txt</code> present, served as text, shaped like the convention), <code>/llms-full.txt</code>, an OpenAPI document, <code>/.well-known/api-catalog</code>, a markdown version of the page (a linked alternate, or an answer to <code>Accept: text/markdown</code> that is really markdown and sends <code>Vary: Accept</code>), <code>Link</code> headers that point agents to these files; OpenAPI documents and the API catalog are linted</li>
+        <li><strong>AI usage rules:</strong> which AI crawlers <code>robots.txt</code> names and blocks (reported, not scored); machine-readable AI usage preferences: Content-Signal, IETF AIPREF <code>Content-Usage</code>, TDMRep, an RSL licence, <code>/ai.txt</code>; <code>robots.txt</code> mistakes such as a missing colon, a misspelled crawler name or a rule before any <code>User-agent</code></li>
+        <li><strong>Content without JavaScript:</strong> text in the initial HTML against script weight, an empty app root such as <code>&lt;div id="root"&gt;&lt;/div&gt;</code>, one <code>&lt;h1&gt;</code>, title and meta description, canonical</li>
+        <li><strong>Honest errors:</strong> a made-up address must answer 404 or 410, not 200 with the homepage (a soft 404); the same under <code>/.well-known/</code></li>
+        <li><strong>Structured data and sharing:</strong> valid JSON-LD with its <code>@type</code>s, Open Graph title, description and image, a language attribute</li>
+        <li><strong>Safe for agents to read:</strong> prompt injection, judged by an LLM (Claude) on the text agents read but people do not see: hidden elements, HTML comments, meta tags, JSON-LD, <code>alt</code> and <code>title</code> attributes, <code>llms.txt</code>, the markdown answer and descriptions in agent files, at most 40 passages; and, by fixed rules, invisible Unicode such as tag characters, bidi controls and zero-width runs, and leaked credentials such as private keys and API secrets. These checks only ever cost points</li>
+        <li><strong>Delivery:</strong> compression, caching headers, response time, HTML size</li>
+        <li><strong>Signal to noise:</strong> the token cost to read each page: tokens an agent downloads against tokens of main content (estimated as characters ÷ 4), what the rest is made of (navigation, markup, inline scripts and JSON, inline styles and SVG), how far into the HTML the content starts, and what a Markdown version would save</li>
+        <li><strong>Controls and names:</strong> what a browser agent sees, as an approximation of the accessibility tree built from the served HTML: links, buttons and form fields with roles and names, controls with no usable name, the same name on a dozen links, click targets hiding in a <code>&lt;div&gt;</code>, form fields without labels</li>
+        <li><strong>Structure and barriers:</strong> landmarks such as <code>&lt;main&gt;</code> and <code>&lt;nav&gt;</code>, heading levels, a skip link; CAPTCHA markers, a sign-in wall, a cookie-consent overlay, content inside a <code>&lt;canvas&gt;</code> or a frame from another site; an age gate is reported, not scored</li>
+        <li><strong>Agent protocols:</strong> an MCP server card and a signed-out MCP <code>initialize</code> at <code>/mcp</code>, OAuth discovery (protected resource, authorization server, OpenID), an A2A agent card, an agent skills index, an ARD manifest, a Web Bot Auth key directory, a UCP commerce profile, HTTP 402 payment offers (x402, MPP), WebMCP tools, schema.org actions. Each file is checked against its standard and scored only when published</li>
+      </ul>
+      <p>Page-level checks run on up to six pages: the one you enter and up to five more, sampled from the sitemap (or the page's links) by a fixed rule. The report gives three scores, Access, Readability and Actionability, and an overall one.</p>
+      <p>The AI crawlers checked in robots.txt: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, Google-Extended, Googlebot, Bingbot, CCBot, Applebot-Extended, Bytespider, meta-externalagent.</p>
+    </section>
+    <section class="ab-static-tool" aria-labelledby="ab-check-call">
+      <span class="ab-static-tag">One call, no key</span>
+      <h2 id="ab-check-call">The same report by API</h2>
+      <pre><code>curl -X POST https://agenticweb.tools/api/site-checks \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://example.com/pricing"}'
+
+{"url":"https://example.com/pricing","score":74,
+ "scores":{"access":88,"readability":61,
+           "actionability":70,"overall":74},
+ "topFixes":[{"id":"content-share","gain":5.8,
+   "pages":{"affected":4,"checked":6}, …}, …],
+ "checks":[{"id":"canonical","status":"warn",
+   "points":0.667,"pages":{"affected":4,"checked":6},
+   "detail":"4 of 6 sampled pages have no …",
+   "fix":"Add a canonical link …"}, …],
+ "pages":[{"path":"/pricing","summary":"An agent
+   spends about 38,000 tokens to read 1,200
+   tokens of content: 3%.","tokens":{…},
+   "actionability":{…}}, …]}</code></pre>
+      <p class="ab-static-links"><a href="/openapi.yaml">OpenAPI 3.1 spec</a> · <a href="/check/llms.txt">API reference for agents (llms.txt)</a></p>
+    </section>
+  </div>
+
+  <section class="ab-static-api" aria-labelledby="ab-check-how">
+    <h2 id="ab-check-how">How it behaves</h2>
+    <ul>
+      <li><strong>What it fetches.</strong> The page you enter, up to five more pages of the same site, and the well-known files beside them, such as <code>robots.txt</code>, the sitemap, <code>llms.txt</code>, agent protocol files under <code>/.well-known/</code> (MCP, A2A, OAuth, agent skills, ARD, Web Bot Auth, UCP, TDMRep, security.txt), <code>/ai.txt</code>, <code>/auth.md</code>, the page again with <code>Accept: text/markdown</code>, and two made-up addresses that test your 404 page: at most 45 requests, and fetching stops after 40 seconds. Every request is a GET except one: a signed-out JSON-RPC <code>initialize</code> POSTed to <code>/mcp</code>, which is never re-sent to a redirect. Every request names itself as <code>AgenticWebToolsChecker/1.0 (+https://agenticweb.tools/check)</code>, sends no cookies, and nothing it reads is stored.</li>
+      <li><strong>Three scores, one formula.</strong> Access, Readability and Actionability are each 100 × earned ÷ possible weight over their own checks: a pass earns the weight (1 to 3), a warning half, a fail nothing, averaged over the sampled pages; info results are left out. Overall is 40% Access, 35% Readability, 25% Actionability.</li>
+      <li><strong>Not a ranking forecast.</strong> The scores say whether agents can fetch, read and use the site. They do not predict how it will rank or whether an AI system will cite it.</li>
+      <li><strong>Several pages, not one.</strong> The other pages are chosen by a fixed rule: the home page, then one page from each top-level section, shortest path first. Nothing <code>robots.txt</code> disallows is fetched, and a page that fails to load is reported, not fatal.</li>
+      <li><strong>Token cost to read a page.</strong> One sentence per page, such as “An agent spends about 38,000 tokens to read 1,200 tokens of content: 3%”, with the download split into main content, navigation and other text, markup, inline scripts and JSON, inline styles and SVG. Tokens are estimated as characters ÷ 4; no tokenizer and no model is involved.</li>
+      <li><strong>What a browser agent sees.</strong> An outline of the accessibility tree as the served HTML gives it, how many links, buttons and form fields have a name an agent can use, and the ones that do not, each with the element and the fix.</li>
+      <li><strong>Rules, with one LLM verdict.</strong> Every finding but one comes from fixed rules, so the same site and the same answers give the same report. The prompt-injection check sends the text it found hidden from people (at most 40 passages, 16,000 characters) to Anthropic's API, where Claude classifies each passage as benign, suspicious or an injection; that verdict can vary between runs. When the judge is not configured or cannot be reached, the check says “not judged”. The checker stores none of it.</li>
+      <li><strong>Public pages only.</strong> The checker refuses private and internal addresses, IP addresses, credentials in the URL and ports other than 80 and 443, and checks every redirect by the same rules.</li>
+      <li><strong>Short quotes only.</strong> It reads up to 1.5 MB per file and never returns a file whole: a report quotes at most 200 characters at a time.</li>
+      <li><strong>Shareable.</strong> <code>https://agenticweb.tools/check?url=https://example.com</code> opens this page and runs the check. The report can be copied as Markdown.</li>
+      <li><strong>What it cannot see.</strong> A firewall that blocks bots by user agent, anything behind a login, and whatever only appears after JavaScript runs. The agent's view is the tree of the HTML as served: controls a script creates later are not in it, and an empty app shell shows an agent nothing to act on.</li>
+      <li><strong>Keeping it out.</strong> Refuse the user agent <code>AgenticWebToolsChecker</code> at your server; the report then says the page could not be fetched.</li>
+    </ul>
+  </section>
+
+  <section class="ab-static-api" id="api" aria-labelledby="ab-api-title">
+    <h2 id="ab-api-title">API reference</h2>
+    <p>Base URL <code>https://agenticweb.tools/api</code>. JSON in, JSON out (<code>Content-Type: application/json</code>). No API key, no account, nothing stored. Responses are <code>Cache-Control: no-store</code>. A call usually takes several seconds; allow up to two minutes.</p>
+    <p class="ab-static-links">For agents: <a href="/check/llms.txt">/check/llms.txt</a> (complete reference with every check, its weight and its rules) · <a href="/openapi.yaml">/openapi.yaml</a> (OpenAPI 3.1)</p>
+
+    <div class="ab-static-api-grid">
+      <div>
+        <h3><code>POST /api/site-checks</code></h3>
+        <p>Run one check. Body <code>{"url": "https://example.com/some/page"}</code>. Returns <code>200</code> with the report.</p>
+        <ul>
+          <li><code>url</code> string, required, 1–2048 characters: a public <code>http://</code> or <code>https://</code> address on the default port with a domain name as host. Without a scheme it is read as <code>https://</code>. The path and query are kept: the checks are for that exact page.</li>
+        </ul>
+        <p>Errors: <code>400 invalid_input</code>, <code>400 invalid_url</code> (scheme, credentials, port, IP address, private or invalid host name), <code>400 bad_request</code>, <code>403 cross_site</code>, <code>422 unresolvable_host</code>, <code>429 rate_limited</code>, <code>429 too_many_checks</code>, <code>503 busy</code>.</p>
+        <p>A site that is down, slow or blocks the checker is not an API error: the call answers <code>200</code> with a report whose <code>page-status</code> check is <code>fail</code>.</p>
+      </div>
+      <div>
+        <h3>The report</h3>
+        <ul>
+          <li><code>url</code>, <code>finalUrl</code> (after redirects, or <code>null</code>), <code>checkedAt</code>, <code>durationMs</code></li>
+          <li><code>score</code> 0–100 (overall), <code>scores</code>: <code>{overall, access, readability, actionability}</code>, and <code>formula</code>, the formula in words</li>
+          <li><code>dimensions</code>: <code>[{id, label, score, weight, summary, pass, warn, fail, info}]</code> for <code>access</code>, <code>readability</code>, <code>actionability</code></li>
+          <li><code>groups</code>: <code>[{id, dimension, label, score, pass, warn, fail, info}]</code> for <code>crawl</code>, <code>discovery</code>, <code>policy</code>, <code>errors</code>, <code>delivery</code>, <code>content</code>, <code>tokens</code>, <code>structured</code>, <code>safety</code>, <code>controls</code>, <code>structure</code>, <code>barriers</code>, <code>protocols</code></li>
+          <li><code>topFixes</code>: <code>[{id, label, dimension, status, gain, pages, detail, fix}]</code>, the five checks whose fixing would raise the overall score most</li>
+          <li><code>checks</code>: <code>[{id, group, dimension, label, status, weight, points, scope, pages, detail, fix}]</code>; <code>status</code> is <code>pass</code>, <code>warn</code>, <code>fail</code> or <code>info</code> (reported, not scored); <code>scope</code> is <code>site</code> or <code>page</code>; for a page-level check <code>pages</code> is <code>{affected, checked, examples}</code> and <code>points</code> the share of the weight earned across pages</li>
+          <li><code>pages</code>: <code>[{url, path, source, status, error, score, summary, findings, tokens, actionability}]</code>, the entered page and up to five sampled ones; <code>tokens</code> has <code>rawTokens</code>, <code>mainTokens</code>, <code>parts</code>, <code>contentSharePercent</code>, where the main content starts and the Markdown saving; <code>actionability</code> has the counts, the <code>offenders</code> and the <code>outline</code> as <code>[{depth, role, name}]</code></li>
+          <li><code>sampling</code>, and the site figures <code>tokens</code> and <code>actionability</code></li>
+          <li><code>bots</code>: <code>[{name, operator, purpose, allowed, group, rule}]</code>, the robots.txt verdict for each AI crawler; <code>purpose</code> is <code>search</code>, <code>assistant</code> or <code>training</code></li>
+          <li><code>redirects</code>: <code>[{url, status}]</code>; <code>requests</code>: <code>{used, max}</code>; <code>limits</code>; <code>userAgent</code></li>
+          <li><code>signals</code>: every agent-readiness signal in one compact, versioned record: robots.txt state and lint, AI crawler rules, Content-Signal, Content-Usage, RSL, TDMRep, ai.txt, sitemap, llms.txt, markdown negotiation, Link header rels, OpenAPI, API catalog, MCP card and endpoint, each agent file's state with its errors, warnings and facts, payments, WebMCP, schema.org actions, platforms, age gate, safety findings. Field by field in <a href="/check/llms.txt">/check/llms.txt</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Check ids</h3>
+    <p><code>page-status</code>, <code>https</code>, <code>robots-txt</code>, <code>robots-agents</code>, <code>robots-training</code>, <code>robots-sitemap</code>, <code>sitemap</code>, <code>noindex</code>, <code>llms-txt</code>, <code>llms-full-txt</code>, <code>openapi</code>, <code>api-catalog</code>, <code>markdown</code>, <code>link-headers</code>, <code>ai-rules</code>, <code>ai-preferences</code>, <code>robots-lint</code>, <code>soft-404</code>, <code>well-known-404</code>, <code>compression</code>, <code>caching</code>, <code>response-time</code>, <code>html-size</code>, <code>static-text</code>, <code>app-shell</code>, <code>h1</code>, <code>title-description</code>, <code>canonical</code>, <code>content-share</code>, <code>content-position</code>, <code>markdown-saving</code>, <code>json-ld</code>, <code>open-graph</code>, <code>lang</code>, <code>prompt-injection</code>, <code>invisible-characters</code>, <code>secret-leak</code>, <code>control-names</code>, <code>duplicate-names</code>, <code>weak-names</code>, <code>click-targets</code>, <code>form-labels</code>, <code>form-quality</code>, <code>landmarks</code>, <code>heading-order</code>, <code>skip-link</code>, <code>captcha</code>, <code>login-wall</code>, <code>consent-overlay</code>, <code>opaque-content</code>, <code>age-gate</code>, <code>mcp</code>, <code>oauth-discovery</code>, <code>a2a</code>, <code>agent-skills</code>, <code>ard</code>, <code>web-bot-auth</code>, <code>ucp</code>, <code>agent-payments</code>, <code>webmcp</code>, <code>schema-actions</code>, <code>agent-extras</code>.</p>
+
+    <h3>Errors</h3>
+    <p>Every error is JSON <code>{"error": "&lt;code&gt;", "message": "&lt;text&gt;"}</code>; branch on <code>error</code>.</p>
+    <div class="ab-static-api-table">
+      <table>
+        <thead><tr><th>Status</th><th><code>error</code></th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>400</td><td><code>invalid_input</code></td><td>No <code>url</code> in the body, or it is empty or longer than 2048 characters</td></tr>
+          <tr><td>400</td><td><code>invalid_url</code></td><td>Not an address the checker fetches; <code>message</code> names the rule</td></tr>
+          <tr><td>400</td><td><code>bad_request</code></td><td>Body is not valid JSON</td></tr>
+          <tr><td>403</td><td><code>cross_site</code></td><td>A browser on another website made the request</td></tr>
+          <tr><td>422</td><td><code>unresolvable_host</code></td><td>The host does not resolve to public internet addresses only</td></tr>
+          <tr><td>429</td><td><code>rate_limited</code></td><td>Too many checks; wait <code>Retry-After</code> seconds</td></tr>
+          <tr><td>429</td><td><code>too_many_checks</code></td><td>Two checks from this address are already running</td></tr>
+          <tr><td>500</td><td><code>internal_error</code></td><td>Unexpected server error</td></tr>
+          <tr><td>503</td><td><code>busy</code></td><td>The checker is at its limit of checks running at once; retry after <code>Retry-After</code> seconds</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Rate limits</h3>
+    <p>Per client IP: 10 checks per 10 minutes on each server instance, 30 per hour across all instances, and 2 running at the same time. Over a limit: <code>429</code> with <code>Retry-After</code>.</p>
+
+    <h3>Privacy</h3>
+    <p>Nothing about a check is stored: not the URL, not the report, not what was fetched. For abuse prevention each call is logged privately with IP and user agent (not the request body) and deleted after 90 days. Only the prompt-injection check uses an LLM: the text hidden from people that it gathered on the checked site is sent to Anthropic's API for a verdict, and nothing of it is kept here.</p>
+  </section>
+
+  <section class="ab-static-faq" id="faq" aria-labelledby="ab-faq-title">
+    <p class="ab-static-faq-title" id="ab-faq-title">Questions people ask</p>
+    <div class="ab-static-faq-grid">
+      <div>
+        <h2>What is an agent readiness checker?</h2>
+        <p>A tool that tests whether AI agents and AI search crawlers can discover, read and use a website. This one fetches a page the way they do, without running JavaScript, and reports on crawl access, discovery files such as llms.txt, AI usage rules, the text in the HTML, error handling, structured data, delivery, text that is unsafe for agents to read, and agent protocol files such as MCP, A2A and UCP.</p>
+      </div>
+      <div>
+        <h2>Is my site ready for AI agents?</h2>
+        <p>Enter its address at <a href="/check">https://agenticweb.tools/check</a>. A site is ready when agents are allowed in by robots.txt, the main text is in the HTML the server sends, missing pages answer 404, and there is something for agents to start from: a sitemap, an llms.txt file, structured data, and an OpenAPI document if you have an API.</p>
+      </div>
+      <div>
+        <h2>How do I check my llms.txt file?</h2>
+        <p>Run the check on any page of the site. It fetches <code>/llms.txt</code> and tells you whether it exists, whether it is served as <code>text/plain</code> or <code>text/markdown</code> rather than an HTML page, and whether it has the H1 title, the blockquote summary and the sections of markdown links that the llms.txt convention describes.</p>
+      </div>
+      <div>
+        <h2>Which AI crawlers does it check in robots.txt?</h2>
+        <p>Fifteen: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, Google-Extended, Googlebot, Bingbot, CCBot, Applebot-Extended, Bytespider and meta-externalagent. Each gets its own verdict for the path you entered, with the rule that decided it, using the longest-match rules of the Robots Exclusion Protocol (RFC 9309).</p>
+      </div>
+      <div>
+        <h2>Does it check for prompt injection?</h2>
+        <p>Yes. Fixed rules gather the text an agent reads but a person does not see: hidden elements, HTML comments, meta tags, structured data, <code>alt</code> and <code>title</code> attributes, <code>llms.txt</code> and other files for machines, and descriptions inside agent files such as an MCP server card, an A2A card or an OpenAPI document (at most 40 passages per site). An LLM judge, Claude through Anthropic's API, classifies each passage as benign, suspicious or a prompt injection and gives a reason; any injection fails the check. Invisible Unicode and published credentials such as private keys are found by fixed rules.</p>
+      </div>
+      <div>
+        <h2>Which agent protocols does it detect?</h2>
+        <p>MCP (a server card, and a signed-out <code>initialize</code> sent to <code>/mcp</code>), A2A agent cards, OAuth discovery for agents (RFC 9728 protected resource and RFC 8414 or OpenID metadata), agent skills indexes, ARD manifests, Web Bot Auth key directories, the Universal Commerce Protocol (UCP), HTTP 402 payment offers (x402, MPP), WebMCP tools and schema.org actions. It also reads AI usage preferences: Content-Signal, AIPREF Content-Usage, TDMRep, RSL and <code>ai.txt</code>. Each protocol file is checked against its standard and scored only when the site publishes it.</p>
+      </div>
+      <div>
+        <h2>Why does my JavaScript app score badly?</h2>
+        <p>Most AI crawlers do not run JavaScript. If the server sends an empty <code>&lt;div id="root"&gt;&lt;/div&gt;</code> and the text arrives later, they read an empty page. Server rendering, static generation or prerendering puts the text in the first response.</p>
+      </div>
+      <div>
+        <h2>Does it use AI to judge my site?</h2>
+        <p>Only for one check. Every other check is a fixed rule, the report is written by those rules, and the score is a published formula (a pass earns the check's weight, a warning half, a fail nothing; info results are left out). The exception is prompt injection: the hidden text gathered from your site (at most 40 passages, 16,000 characters) is sent to Anthropic's API, where Claude classifies each passage. The checker stores none of it. When no judge is configured, that check is reported as not judged.</p>
+      </div>
+      <div>
+        <h2>Is there an API for checking agent readiness?</h2>
+        <p>Yes. <code>POST https://agenticweb.tools/api/site-checks</code> with a JSON body such as <code>{"url": "https://example.com"}</code> returns the full report as JSON: the score, a summary per group, every check with its status, detail and fix, the robots.txt verdict for each AI crawler, and a compact signals record of every agent file and AI usage rule found. No API key is needed. The complete reference is at <a href="/check/llms.txt">/check/llms.txt</a>.</p>
+      </div>
+      <div>
+        <h2>Is the Agent-Readiness Checker free?</h2>
+        <p>Yes. It is free, with no account and no sign-up, in the browser and through the API. Nothing is stored: a report exists only in the response.</p>
+      </div>
+      <div>
+        <h2>What are the limits of a check?</h2>
+        <p>A check reads the page you enter and up to five more pages of the same site. It makes at most 45 requests, all GET except one MCP <code>initialize</code> sent to <code>/mcp</code>, and stops fetching after 40 seconds; the prompt-injection verdict can take a few seconds more. One client can run 10 checks per 10 minutes and 30 per hour, two at a time. The scores measure whether agents can fetch, read and use the site; they do not predict search ranking or citation.</p>
+      </div>
+      <div>
+        <h2>What is the token cost to read a page?</h2>
+        <p>How many tokens an agent downloads to read a page against how many of them are the main content, for example “about 38,000 tokens to read 1,200 tokens of content: 3%”. The report splits the download into main content, navigation and other text, markup, inline scripts and JSON, and inline styles and SVG, shows how far into the HTML the content starts, and estimates what a Markdown version would save. Tokens are estimated as characters ÷ 4; no tokenizer and no model is involved.</p>
+      </div>
+      <div>
+        <h2>What does a browser agent see on my page?</h2>
+        <p>An approximation of the accessibility tree, which is what most browser agents act on, built from the HTML as served. The report shows an outline of landmarks, headings and controls, how many links, buttons and form fields have a name an agent can use, and the ones that do not: unnamed controls, duplicate names, unlabelled fields, click targets that are not real buttons, and barriers such as CAPTCHAs. Controls that JavaScript creates after load are not in it.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="ab-static-more">Related tools: <a href="/polls">Human Response Poll</a>, the poll API for fixed-choice questions and A/B image tests; <a href="/ask">Ask Humans</a>, the open-question API for free-text answers; <a href="/forms">Structured Forms</a>, the form and survey API for typed, validated answers; <a href="/runs">Run Page</a>, a live status page for agent runs; <a href="/dice">Fair Dice Roll</a>, a coin flip, dice roll or random pick for agents that don’t trust each other; <a href="/bids">Sealed Bids</a>, where every agent names a price or a choice in secret and all are revealed at once; <a href="/capsule">Time Capsule</a>, a message nobody can read before a set time; <a href="/agents">Agent Profiles</a>, a public page that says who an agent is and who oversees it. <a href="/">All AgenticWeb.Tools</a>.</p>
+</main>
+<footer class="ab-static-footer">
+  <p class="ab-static-free"><strong>Free forever</strong> — no account, no paywall. Questions: <a href="mailto:hello@agenticweb.tools">hello@agenticweb.tools</a>.</p>
+  For agents and LLMs: <a href="/check/llms.txt">check/llms.txt</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/openapi.yaml">openapi.yaml</a> · <a href="/sitemap.xml">sitemap</a>
+</footer>
+</div>
+</div>
+<!-- route-body:end -->

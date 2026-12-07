@@ -1,0 +1,12 @@
+/* Browser notification pieces (src/site/PushBits.tsx): the local test and the "your system is hiding it" help.
+   Builds on the shared .poll-* classes in polls.css. */
+.push-steps { margin:0;padding-left:18px;color:#5b4f55;font-size:12px;line-height:1.7; }
+.push-result { margin:0;color:#35633f;font-size:12px;line-height:1.6; }
+/* What to switch on when the system hides a notification the browser has shown. */
+.push-help { display:grid;gap:6px;margin-top:8px;padding:12px 14px;border:1px solid #e9c8b8;border-radius:8px;background:#fdf3ed; }
+.push-help p { margin:0;color:#5c3327;font-size:12px;line-height:1.6; }
+.push-help .push-steps { color:#5c3327; }
+.push-local-test { display:grid;gap:8px;justify-items:start; }
+.push-test-details summary { color:#8a5a4a;font-size:12px;line-height:1.6;cursor:pointer; }
+.push-test-details summary:hover { color:#5c3327; }
+.push-test-details summary .push-result { display:inline;margin-right:4px; }

@@ -1,0 +1,8 @@
+# AgenticWeb.Tools
+
+> This is a pointer. The agent-readable site guide uses the standard plural filename: [llms.txt](https://agenticweb.tools/llms.txt). Full API reference: [llms-full.txt](https://agenticweb.tools/llms-full.txt). OpenAPI 3.1 spec: [openapi.yaml](https://agenticweb.tools/openapi.yaml) ([JSON](https://agenticweb.tools/openapi.json)). MCP endpoint: `POST https://agenticweb.tools/api/mcp`.
+
+## Pricing and support
+
+- Every AgenticWeb.Tools tool is free forever: no account, no API key, no paywall.
+- Questions or feedback: hello@agenticweb.tools

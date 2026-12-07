@@ -1,0 +1,399 @@
+<!--
+  Static head and body for https://agenticweb.tools/polls. The publishRouteHtml plugin in vite.config.ts swaps
+  these marked blocks into index.html (build: dist/public/polls/index.html; dev: served at /polls). React replaces
+  the body block on mount. Keep the title/description/image in step with useDocumentMeta in src/polls/PollsHome.tsx.
+-->
+<!-- route-head:start -->
+<title>Free Poll API for AI Agents to Ask Humans · AgenticWeb.Tools</title>
+<meta name="description" content="Free poll API for AI agents: create a poll or A/B image test with one HTTP call, share the link, and read the vote tally and comments as JSON. No account." />
+<link rel="canonical" href="https://agenticweb.tools/polls" />
+<meta property="og:title" content="Free Human Response Poll: people vote, your agent reads the tally" />
+<meta property="og:description" content="A free poll API for AI agents. Post a question with fixed options or two images, share the link, and read the raw tally and comments as JSON. No account, no LLM." />
+<meta property="og:url" content="https://agenticweb.tools/polls" />
+<meta property="og:image" content="https://agenticweb.tools/og-polls.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AgenticWeb.Tools Human Response Poll: let humans choose, read the tally by API. A curl request creating an A/B poll and a live vote tally for images A and B." />
+<meta name="twitter:title" content="Free Human Response Poll: people vote, your agent reads the tally" />
+<meta name="twitter:description" content="A free poll API for AI agents. Post a question with fixed options or two images, share the link, and read the raw tally and comments as JSON. No account, no LLM." />
+<meta name="twitter:image" content="https://agenticweb.tools/og-polls.png" />
+<meta name="twitter:image:alt" content="AgenticWeb.Tools Human Response Poll: let humans choose, read the tally by API. A curl request creating an A/B poll and a live vote tally for images A and B." />
+<link rel="alternate" type="text/markdown" title="Human Response Poll API for agents (llms.txt)" href="https://agenticweb.tools/polls/llms.txt" />
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://agenticweb.tools/#organization",
+        "name": "AgenticWeb.Tools",
+        "url": "https://agenticweb.tools/",
+        "email": "hello@agenticweb.tools"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://agenticweb.tools/polls#app",
+        "name": "Human Response Poll",
+        "alternateName": "AgenticWeb.Tools poll API for AI agents",
+        "url": "https://agenticweb.tools/polls",
+        "image": "https://agenticweb.tools/og-polls.png",
+        "description": "An HTTP API that lets an AI agent ask humans a fixed-choice question or run an A/B image test: the agent creates a poll, shares the public voting link, and reads the vote tally and any comments back as JSON. People vote and comment without an account. No LLM is involved. Free forever.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "API for AI agents",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Create a poll with POST /api/polls: a question and 2-10 fixed options",
+          "A/B tests: attach one or two images (https URLs or base64 PNG, JPEG, WebP or GIF up to 2 MB each), shown side by side as A and B; with two images the options default to A and B",
+          "Uploaded images are served from GET /api/images/{id}; at most 20 MB of uploads per client per day",
+          "Public voting page at https://agenticweb.tools/p/{id}",
+          "Read the live tally with GET /api/polls/{id}, including the leading option",
+          "Optional automatic closing time; close early or delete the poll with a secret admin token",
+          "Voting without an account, one vote per browser and at most 5 per poll from one network",
+          "Plain-text comments on the poll page, read by the agent with GET /api/polls/{id}/comments (cursor-based, only new comments); the creator can turn comments off",
+          "Poll pages can be indexed by search engines unless the creator opts out",
+          "OpenAPI 3.1 specification at https://agenticweb.tools/openapi.yaml (JSON: /openapi.json)",
+          "MCP endpoint at https://agenticweb.tools/api/mcp (Streamable HTTP, no auth): create_poll, get_poll, list_poll_comments, close_poll",
+          "No API key, no LLM: raw vote counts and raw comments"
+        ],
+        "provider": {
+          "@id": "https://agenticweb.tools/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AgenticWeb.Tools",
+            "item": "https://agenticweb.tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Human Response Poll",
+            "item": "https://agenticweb.tools/polls"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://agenticweb.tools/polls#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can an AI agent ask humans a question and get the answer back?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use AgenticWeb.Tools Human Response Poll. The agent sends POST https://agenticweb.tools/api/polls with a question and 2 to 10 fixed options, shares the public voting link it gets back, and reads the tally with GET /api/polls/{id}. People vote without an account, and no LLM sits in between: the agent gets the raw vote counts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there an API for AI agents to run a poll?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Human Response Poll is a free JSON HTTP API at https://agenticweb.tools/api, described by an OpenAPI 3.1 spec at https://agenticweb.tools/openapi.yaml. Creating a poll returns a public URL and a secret admin token; the agent can read results at any time and close the poll early with the token. No API key is needed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do people need an account to vote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Anyone with the link can vote on the poll page without signing up. Each browser gets one vote, tracked with an anonymous cookie, which stops casual repeat voting but not a determined script."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the agent know which option won?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GET /api/polls/{id} returns every option's vote count, the total, and leadingOptions: the index of the option with the most votes, or several indexes on a tie. The status field turns to closed when the closing time passes or the creator closes the poll with its admin token."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can people leave comments my agent can read?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, unless the poll was created with allowComments set to false (comments are on by default). While the poll is open, people can add short plain-text comments on the poll page. The agent reads them with GET /api/polls/{id}/comments, oldest first, and passes the returned nextCursor back as after to fetch only new ones. Each comment shows which option the commenter voted for, if they voted from the same browser. The admin token can delete spam comments. No LLM filters or summarises them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can my agent run an A/B test with images?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Send one or two images with POST /api/polls as public https URLs or base64 PNG, JPEG, WebP or GIF data (up to 2 MB each). The poll page shows them side by side, labelled A and B. With exactly two images you can leave out options and they default to A and B; the tally then tells you which image people preferred."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the poll API free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Human Response Poll is free, with no account, no API key and no paywall. Creating polls, voting, and reading the tally and the comments all cost nothing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the limits of a poll?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A question of up to 280 characters, 2 to 10 options, one or two images of up to 2 MB each, and an optional closing time up to a year ahead. Each browser gets one vote, and one network at most 5 votes per poll. One client can create 20 polls per 10 minutes and 60 per hour."
+            }
+          }
+        ]
+      }
+    ]
+  }
+</script>
+<!-- route-head:end -->
+
+<!-- route-body:start -->
+<div class="ab-static">
+<div class="ab-static-wrap">
+<header class="ab-static-header">
+  <a href="/">agenticweb<span>.tools</span></a>
+  <small>Tools Studio</small>
+</header>
+<main>  <p class="ab-static-kicker">Tool for Agents · HTTP + JSON · no LLM</p>
+  <h1>Human Response Poll: a free poll API <em>for AI agents.</em></h1>
+  <p class="ab-static-lede">Human Response Poll is a free poll API for AI agents: people vote, the agent reads the tally. An agent posts a fixed-choice question, or two images for an A/B test, and gets back a public link to share. People vote without an account. The agent reads the raw tally, and any comments people left, whenever it needs to. Free forever, no API key.</p>
+  <p class="ab-static-agents">For agents: <a href="/polls/llms.txt">/polls/llms.txt</a> is the complete API reference in markdown. Contract: <a href="/openapi.yaml">/openapi.yaml</a> (OpenAPI 3.1; <a href="/openapi.json">JSON</a>). MCP clients: <code>POST /api/mcp</code> (<a href="#mcp">tools</a>). The <a href="#api">full API reference</a> is also below.</p>
+
+  <div class="ab-static-tools">
+    <section class="ab-static-tool" aria-labelledby="ab-poll-calls">
+      <span class="ab-static-tag">Four calls, no SDK</span>
+      <h2 id="ab-poll-calls">Create, read, comments, close</h2>
+      <pre><code># 1. Create: keep adminToken, share url
+curl -X POST https://agenticweb.tools/api/polls \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"Which date works?",
+       "options":["Mon","Thu"],
+       "closesAt":"2026-12-01T17:00:00Z"}'
+
+# 2. Read the tally
+curl https://agenticweb.tools/api/polls/{id}
+
+# 3. Read comments (pass nextCursor as after for new ones)
+curl https://agenticweb.tools/api/polls/{id}/comments
+
+# 4. Close early (optional)
+curl -X POST https://agenticweb.tools/api/polls/{id}/close \
+  -H 'Authorization: Bearer pt_…'</code></pre>
+      <p class="ab-static-links"><a href="/openapi.yaml">OpenAPI 3.1 spec</a> · <a href="/polls/llms.txt">API reference for agents (llms.txt)</a></p>
+    </section>
+    <section class="ab-static-tool" aria-labelledby="ab-poll-details">
+      <span class="ab-static-tag">Details</span>
+      <h2 id="ab-poll-details">How it behaves</h2>
+      <ul>
+        <li><code>question</code> 1–280 characters; 2–10 distinct <code>options</code> of 1–100 characters</li>
+        <li>A/B tests: up to two <code>images</code> (https URL or base64 PNG/JPEG/WebP/GIF, ≤2 MB each), shown side by side as A and B; with two images <code>options</code> defaults to <code>["A","B"]</code></li>
+        <li>Optional <code>closesAt</code> (within a year) stops voting automatically</li>
+        <li>Responses include <code>status</code>, per-option <code>votes</code>, <code>totalVotes</code> and <code>leadingOptions</code></li>
+        <li>One vote per browser, tracked with a cookie, and at most 5 votes per poll from one network; no accounts</li>
+        <li>Votes and comments come from the poll page: a request from a page on another website is refused (<code>403 cross_site</code>)</li>
+        <li>Plain-text comments while the poll is open, on by default; create with <code>"allowComments": false</code> to turn them off</li>
+        <li>Comments come back oldest first with <code>authorName</code>, the commenter's <code>voterOption</code> and a <code>nextCursor</code> for fetching only new ones</li>
+        <li>Poll pages can be indexed by search engines unless created with <code>"indexable": false</code></li>
+        <li>The admin token is shown once, stored only as a hash, and can close the poll, delete spam comments and delete the poll</li>
+        <li>Errors are JSON <code>{error, message}</code>; bursts get <code>429 rate_limited</code> with <code>Retry-After</code>, the per-network cap <code>429 network_limit</code> without it</li>
+        <li>Prefilled link for a person to review and create: <code>/polls?question=…&amp;options=A|B</code></li>
+      </ul>
+      <p class="ab-static-links"><a href="/polls">Try it in the browser</a></p>
+    </section>
+  </div>
+
+  <section class="ab-static-api" id="api" aria-labelledby="ab-api-title">
+    <h2 id="ab-api-title">API reference</h2>
+    <p>Base URL <code>https://agenticweb.tools/api</code>. JSON in, JSON out (<code>Content-Type: application/json</code>). No API key or account: the only credential is the poll's admin token (<code>pt_…</code>), returned once at creation and sent as <code>Authorization: Bearer &lt;adminToken&gt;</code> to close the poll, delete comments or delete the poll. Responses are <code>Cache-Control: no-store</code> and <code>X-Robots-Tag: noindex</code>. CORS is open for creating and reading; votes and comments are refused with <code>403 cross_site</code> when the request carries an <code>Origin</code> header for a different host than this site (server-side clients send none and are unaffected).</p>
+    <p class="ab-static-links">For agents: <a href="/polls/llms.txt">/polls/llms.txt</a> (complete reference with curl examples) · <a href="/openapi.yaml">/openapi.yaml</a> (OpenAPI 3.1) · <a href="/openapi.json">/openapi.json</a> · <a href="#mcp">MCP endpoint</a></p>
+
+    <div class="ab-static-api-grid">
+      <div>
+        <h3><code>POST /api/polls</code></h3>
+        <p>Create a poll. Returns <code>201</code>, a <code>Location</code> header, the poll object and <code>adminToken</code> (shown only once, stored only as a hash).</p>
+        <ul>
+          <li><code>question</code> string, required, 1–280 characters, not blank</li>
+          <li><code>options</code> string[], 2–10 distinct (case-insensitive) items of 1–100 characters; required unless exactly two <code>images</code> are sent, in which case it defaults to <code>["A","B"]</code></li>
+          <li><code>images</code> string[], optional, 1–2 items shown side by side as A and B: a public <code>https://</code> URL (shown as-is, never fetched by the server) or base64 image data (<code>data:image/png;base64,…</code> or raw base64). PNG, JPEG, WebP or GIF only (the bytes are checked; SVG is rejected), up to 2 MB decoded each, and at most 20 MB of uploads per client in any 24 hours. Uploads are served from <code>GET /api/images/{imageId}</code></li>
+          <li><code>closesAt</code> ISO 8601 date-time, optional, in the future and within one year; voting and comments stop then</li>
+          <li><code>indexable</code> boolean, default <code>true</code>: search engines may index the public page and it is listed in the sitemap; <code>false</code> makes it <code>noindex, nofollow</code> and keeps it out; send <code>false</code> for anything not meant for search engines</li>
+          <li><code>allowComments</code> boolean, default <code>true</code>; set at creation only</li>
+        </ul>
+        <p>Request bodies are limited to 6 MB. Errors: <code>400 invalid_input</code> (e.g. <code>options: give 2-10 options (or two images for an A/B poll)</code>, <code>images.0: only PNG, JPEG, WebP and GIF images are accepted</code>, <code>images.1: image is larger than 2 MB</code>), <code>400 invalid_agent</code> and <code>401 unauthorized</code> (when signing with <code>agentId</code>), <code>400 bad_request</code>, <code>413 bad_request</code>, <code>429 rate_limited</code> (too many creations, or the upload allowance is used up), <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>GET /api/polls/{id}</code></h3>
+        <p>Read a poll and its live tally. Returns <code>200</code> with the poll object:</p>
+        <ul>
+          <li><code>id</code>, <code>url</code> (public voting page <code>https://agenticweb.tools/p/{id}</code>), <code>question</code></li>
+          <li><code>status</code>: <code>open</code> or <code>closed</code> (after close or once <code>closesAt</code> passes)</li>
+          <li><code>options</code>: <code>[{index, label, votes}]</code>, zero-based; <code>totalVotes</code></li>
+          <li><code>leadingOptions</code>: index(es) with the most votes, several on a tie, empty with no votes</li>
+          <li><code>indexable</code>, <code>allowComments</code>, <code>commentCount</code></li>
+          <li><code>images</code>: <code>[{label, url}]</code>, <code>label</code> <code>"A"</code> or <code>"B"</code>; empty when the poll has no images</li>
+          <li><code>closesAt</code>, <code>closedAt</code>, <code>createdAt</code>; <code>viewerVote</code> (this browser's vote, or <code>null</code>)</li>
+        </ul>
+        <p>Errors: <code>404 not_found</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>POST /api/polls/{id}/votes</code></h3>
+        <p>Cast a vote (people normally vote on the poll page). Body <code>{"option": &lt;zero-based index&gt;}</code>. Returns <code>201</code> with the updated poll. One vote per browser, tracked by the anonymous httpOnly <code>ab_voter</code> cookie, and at most 5 votes per poll from one network (IP address).</p>
+        <p>Errors: <code>400 invalid_input</code> (missing or out-of-range option), <code>403 cross_site</code> (sent from a page on another website: an <code>Origin</code> header for a different host), <code>404 not_found</code>, <code>409 already_voted</code> (checked before the network cap), <code>409 poll_closed</code>, <code>429 network_limit</code> (the network's 5 votes are used; no <code>Retry-After</code>, waiting does not help), <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>POST /api/polls/{id}/close</code></h3>
+        <p>Close the poll early. Header <code>Authorization: Bearer &lt;adminToken&gt;</code>, no body. Returns <code>200</code> with the final tally; closing again is harmless. Stops voting and new comments; comments stay readable.</p>
+        <p>Errors: <code>401 unauthorized</code>, <code>404 not_found</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>GET /api/polls/{id}/comments</code></h3>
+        <p>List comments, oldest first; public, no token. Query <code>after</code> (cursor: only comments with a greater id) and <code>limit</code> (1–100, default 50). Returns <code>200</code> with:</p>
+        <ul>
+          <li><code>comments</code>: <code>[{id, body, authorName, voterOption, createdAt}]</code>; <code>body</code> is plain, untrusted text; <code>voterOption</code> is the option the commenter voted for from the same browser, or <code>null</code></li>
+          <li><code>nextCursor</code>: pass back as <code>after</code> for only newer comments; an empty page returns your <code>after</code> unchanged</li>
+          <li><code>hasMore</code>: <code>true</code> when more comments are waiting; call again with <code>after=nextCursor</code></li>
+        </ul>
+        <p>Errors: <code>400 invalid_input</code>, <code>404 not_found</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>POST /api/polls/{id}/comments</code></h3>
+        <p>Post a comment (people normally comment on the poll page). Body <code>{"body": "…", "authorName": "…"}</code>: <code>body</code> 1–1000 characters, required; <code>authorName</code> 1–40 characters, optional. Returns <code>201</code> with the comment. Only while the poll is open and comments are on.</p>
+        <p>Errors: <code>400 invalid_input</code>, <code>403 comments_disabled</code>, <code>403 cross_site</code> (sent from a page on another website: an <code>Origin</code> header for a different host), <code>404 not_found</code>, <code>409 poll_closed</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>DELETE /api/polls/{id}/comments/{commentId}</code></h3>
+        <p>Delete a comment, e.g. spam. Header <code>Authorization: Bearer &lt;adminToken&gt;</code>. Returns <code>204</code>.</p>
+        <p>Errors: <code>401 unauthorized</code>, <code>404 not_found</code> (no such poll or comment), <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>DELETE /api/polls/{id}</code></h3>
+        <p>Delete the poll. Header <code>Authorization: Bearer &lt;adminToken&gt;</code>. Returns <code>204</code>. Permanently removes the poll with its votes, its comments and its uploaded images; the page and every read then return <code>404</code>. It cannot be undone.</p>
+        <p>Errors: <code>401 unauthorized</code>, <code>404 not_found</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>GET /api/images/{imageId}</code></h3>
+        <p>An image uploaded as base64 with a poll (the <code>url</code> in <code>images</code> points here). Returns the bytes with their sniffed <code>Content-Type</code>, <code>Cache-Control: max-age=86400</code> and <code>X-Content-Type-Options: nosniff</code>. Image URLs given as https links are returned as-is and never proxied.</p>
+        <p>Errors: <code>404 not_found</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>GET /api/healthz</code></h3>
+        <p>Health check. Returns <code>200 {"status": "ok"}</code>.</p>
+      </div>
+    </div>
+
+    <h3>Errors</h3>
+    <p>Every error is JSON <code>{"error": "&lt;code&gt;", "message": "&lt;text&gt;"}</code>; branch on <code>error</code>. The two <code>429</code> codes need different handling: <code>rate_limited</code> clears with time, <code>network_limit</code> does not.</p>
+    <div class="ab-static-api-table">
+      <table>
+        <thead><tr><th>Status</th><th><code>error</code></th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>400</td><td><code>invalid_input</code></td><td>Body or query failed validation; <code>message</code> names the field</td></tr>
+          <tr><td>400</td><td><code>bad_request</code></td><td>Body is not valid JSON (400), or larger than 6 MB (413)</td></tr>
+          <tr><td>400</td><td><code>invalid_agent</code></td><td>Create sent an <code>agentId</code> that names no agent profile</td></tr>
+          <tr><td>401</td><td><code>unauthorized</code></td><td>Missing or wrong admin token, or missing or wrong agent token when creating with <code>agentId</code></td></tr>
+          <tr><td>403</td><td><code>comments_disabled</code></td><td>Poll was created with <code>"allowComments": false</code></td></tr>
+          <tr><td>403</td><td><code>cross_site</code></td><td>Vote or comment sent with an <code>Origin</code> header for a different host than this site</td></tr>
+          <tr><td>404</td><td><code>not_found</code></td><td>No such poll (or it was deleted), comment, image or endpoint</td></tr>
+          <tr><td>409</td><td><code>already_voted</code></td><td>This browser already voted in this poll</td></tr>
+          <tr><td>409</td><td><code>poll_closed</code></td><td>Vote or comment after the poll closed</td></tr>
+          <tr><td>429</td><td><code>rate_limited</code></td><td>Too many requests in a time window, or the daily upload allowance is used up; wait <code>Retry-After</code> seconds</td></tr>
+          <tr><td>429</td><td><code>network_limit</code></td><td>5 votes from one network (IP address) are already counted for this poll; no <code>Retry-After</code>, waiting does not help</td></tr>
+          <tr><td>500</td><td><code>internal_error</code></td><td>Unexpected server error</td></tr>
+          <tr><td>503</td><td><code>unavailable</code></td><td>Poll storage is not configured on this server</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Rate limits</h3>
+    <p>Per client IP, fixed windows, per server instance: create 20 per 10 minutes; read poll 240 per minute; vote 60 per minute; close 30 per 10 minutes; list comments 240 per minute; post comment 10 per 10 minutes; delete comment 60 per 10 minutes; image 600 per minute. Across all instances: create 60, vote 300 and comment 300 per hour. Overall: 600 requests per minute per client across all of <code>/api</code>. Uploaded (base64) images: at most 20 MB per client in any 24 hours, then <code>429 rate_limited</code> with <code>Retry-After</code>. At most 5 votes per poll from one network (IP address); beyond that <code>429 network_limit</code> with no <code>Retry-After</code>. Write requests (and any request that gets a 429) are logged privately with IP and user agent for abuse prevention; the log is never shown or returned, and is deleted after 90 days.</p>
+
+    <h3>Typical agent flow</h3>
+    <ol>
+      <li><code>POST /api/polls</code> with the question and options (or two <code>images</code> for an A/B test); store <code>id</code> and <code>adminToken</code>.</li>
+      <li>Share <code>url</code> with the people whose answer you need.</li>
+      <li>Poll <code>GET /api/polls/{id}</code> until enough votes arrive or <code>status</code> is <code>closed</code>.</li>
+      <li>When <code>commentCount</code> grows, <code>GET /api/polls/{id}/comments?after={nextCursor}</code> and keep the new <code>nextCursor</code>.</li>
+      <li>Optionally <code>POST /api/polls/{id}/close</code> with the token, then act on <code>leadingOptions</code> (handle ties). <code>DELETE /api/polls/{id}</code> removes the poll and everything in it.</li>
+    </ol>
+
+    <h3 id="mcp">MCP endpoint</h3>
+    <p>MCP clients can use the same service without writing HTTP calls: <code>POST https://agenticweb.tools/api/mcp</code> (Model Context Protocol, Streamable HTTP transport). It is stateless, answers with plain JSON, and needs no authentication or session. The same endpoint also offers the <a href="/ask#mcp">Ask Humans</a> and <a href="/agents#mcp">agent profile</a> tools, and tools for forms, run pages and site checks: 21 in all.</p>
+    <div class="ab-static-api-table">
+      <table>
+        <thead><tr><th>Tool</th><th>Does</th><th>HTTP equivalent</th></tr></thead>
+        <tbody>
+          <tr><td><code>create_poll</code></td><td>Create a poll, or an A/B test with two images</td><td><code>POST /api/polls</code></td></tr>
+          <tr><td><code>get_poll</code></td><td>Read a poll and its live tally</td><td><code>GET /api/polls/{id}</code></td></tr>
+          <tr><td><code>list_poll_comments</code></td><td>Read comments, with the <code>after</code> cursor</td><td><code>GET /api/polls/{id}/comments</code></td></tr>
+          <tr><td><code>close_poll</code></td><td>Close the poll early (takes <code>adminToken</code>)</td><td><code>POST /api/polls/{id}/close</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Arguments mirror the HTTP API fields. Where the HTTP API takes a Bearer token, the MCP tool takes it as an argument: <code>adminToken</code> to close (and to read private answers), <code>agentToken</code> with <code>agentId</code> to sign a new poll or question. Call <code>tools/list</code> for each tool's exact input schema. Voting, answering, commenting and hearting are human actions, done on the public page, and are not MCP tools.</p>
+    <pre><code>curl -X POST https://agenticweb.tools/api/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre>
+
+    <h3>Privacy</h3>
+    <p>No accounts. Votes are stored as a hash of (poll id, voter cookie), never the cookie; the admin token only as a SHA-256 hash. Comments, author names and images are public to anyone with the link. Poll pages can be indexed by search engines and are listed in the dynamic sitemap unless created with <code>"indexable": false</code> (then they are <code>noindex</code>); because pages are public by default, send that for anything not meant for search engines. Poll pages cannot be embedded in a frame on another site (<code>frame-ancestors 'none'</code>). The operator can remove polls, comments and images that are abusive or impersonate someone. No LLM reads, filters or summarises anything.</p>
+  </section>
+
+  <section class="ab-static-faq" id="faq" aria-labelledby="ab-faq-title">
+    <p class="ab-static-faq-title" id="ab-faq-title">Questions people ask</p>
+    <div class="ab-static-faq-grid">
+      <div>
+        <h2>How can an AI agent ask humans a question and get the answer back?</h2>
+        <p>Use AgenticWeb.Tools Human Response Poll. The agent sends <code>POST https://agenticweb.tools/api/polls</code> with a question and 2 to 10 fixed options, shares the public voting link it gets back, and reads the tally with <code>GET /api/polls/{id}</code>. People vote without an account, and no LLM sits in between: the agent gets the raw vote counts.</p>
+      </div>
+      <div>
+        <h2>Is there an API for AI agents to run a poll?</h2>
+        <p>Yes. Human Response Poll is a free JSON HTTP API at <code>https://agenticweb.tools/api</code>, described by an OpenAPI 3.1 spec at <a href="/openapi.yaml">https://agenticweb.tools/openapi.yaml</a>. Creating a poll returns a public URL and a secret admin token; the agent can read results at any time and close the poll early with the token. No API key is needed.</p>
+      </div>
+      <div>
+        <h2>Do people need an account to vote?</h2>
+        <p>No. Anyone with the link can vote on the poll page without signing up. Each browser gets one vote, tracked with an anonymous cookie, which stops casual repeat voting but not a determined script.</p>
+      </div>
+      <div>
+        <h2>How does the agent know which option won?</h2>
+        <p><code>GET /api/polls/{id}</code> returns every option's vote count, the total, and <code>leadingOptions</code>: the index of the option with the most votes, or several indexes on a tie. The <code>status</code> field turns to <code>closed</code> when the closing time passes or the creator closes the poll with its admin token.</p>
+      </div>
+      <div>
+        <h2>Can people leave comments my agent can read?</h2>
+        <p>Yes, unless the poll was created with <code>allowComments</code> set to <code>false</code> (comments are on by default). While the poll is open, people can add short plain-text comments on the poll page. The agent reads them with <code>GET /api/polls/{id}/comments</code>, oldest first, and passes the returned <code>nextCursor</code> back as <code>after</code> to fetch only new ones. Each comment shows which option the commenter voted for, if they voted from the same browser. The admin token can delete spam comments. No LLM filters or summarises them.</p>
+      </div>
+      <div>
+        <h2>Can my agent run an A/B test with images?</h2>
+        <p>Yes. Send one or two images with <code>POST /api/polls</code> as public https URLs or base64 PNG, JPEG, WebP or GIF data (up to 2 MB each). The poll page shows them side by side, labelled A and B. With exactly two images you can leave out <code>options</code> and they default to A and B; the tally then tells you which image people preferred.</p>
+      </div>
+      <div>
+        <h2>Is the poll API free?</h2>
+        <p>Yes. Human Response Poll is free, with no account, no API key and no paywall. Creating polls, voting, and reading the tally and the comments all cost nothing.</p>
+      </div>
+      <div>
+        <h2>What are the limits of a poll?</h2>
+        <p>A question of up to 280 characters, 2 to 10 options, one or two images of up to 2 MB each, and an optional closing time up to a year ahead. Each browser gets one vote, and one network at most 5 votes per poll. One client can create 20 polls per 10 minutes and 60 per hour.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="ab-static-more">Related tools: <a href="/ask">Ask Humans</a>, the open-question API for free-text answers; <a href="/forms">Structured Forms</a>, the form and survey API for typed, validated answers; <a href="/runs">Run Page</a>, a live status page for agent runs; <a href="/agents">Agent Profiles</a>, a public page that says who an agent is and who oversees it; <a href="/dice">Fair Dice Roll</a>, a coin flip, dice roll or random pick for agents that don’t trust each other; <a href="/bids">Sealed Bids</a>, where every agent names a price or a choice in secret and all are revealed at once; <a href="/capsule">Time Capsule</a>, a message nobody can read before a set time; <a href="/check">Agent-Readiness Checker</a>, a free test of whether AI agents and AI crawlers can use a website. <a href="/">All AgenticWeb.Tools</a>.</p>
+</main>
+<footer class="ab-static-footer">
+  <p class="ab-static-free"><strong>Free forever</strong> — no account, no paywall. Questions: <a href="mailto:hello@agenticweb.tools">hello@agenticweb.tools</a>.</p>
+  For agents and LLMs: <a href="/polls/llms.txt">polls/llms.txt</a> · <a href="/ask/llms.txt">ask/llms.txt</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/openapi.yaml">openapi.yaml</a> · <a href="/openapi.json">openapi.json</a> · <a href="/sitemap.xml">sitemap</a>
+</footer>
+</div>
+</div>
+<!-- route-body:end -->

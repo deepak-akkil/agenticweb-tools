@@ -1,0 +1,226 @@
+/* PDF Tool. Reuses the studio's topbar, sidebar, toolbar and inspector classes; these rules cover what is PDF-specific. */
+.pdf-tool { height:100dvh; display:flex; flex-direction:column; overflow:hidden; background:#f2eee7; color:#2f2933; }
+.pdf-brand { text-decoration:none; color:inherit; }
+.pdf-brand-symbol { display:grid; place-items:center; color:#fff9f1; }
+.pdf-more-files { color:#bdadbb; font:10px 'Space Mono',monospace; }
+.pdf-workspace { flex:1; min-height:0; display:grid; grid-template-columns:236px minmax(0,1fr) 292px; }
+.pdf-workspace > * { min-height:0; }
+
+/* Page list */
+.pdf-page-list { padding:0 10px; display:grid; gap:4px; }
+.pdf-page-row { position:relative; display:flex; align-items:center; gap:2px; padding-left:4px; border:1px solid transparent; border-radius:7px; cursor:grab; }
+.pdf-page-row:active { cursor:grabbing; }
+.pdf-page-grip { flex-shrink:0; display:flex; color:#a899aa; opacity:.65; }
+.pdf-page-row .pdf-thumb { pointer-events:none; }
+.pdf-page-row:hover:not(.active) { background:#3b3343; }
+.pdf-page-row.active { background:#4b3a43; border-color:#a85c4e; }
+.pdf-page-row.active .page-number { color:#ee967f; }
+.pdf-page-row.is-dragging { opacity:.4; }
+.pdf-page-row.drop-before::before,.pdf-page-row.drop-after::after { content:""; position:absolute; left:0; right:0; height:3px; border-radius:3px; background:#ef8b6c; box-shadow:0 0 0 1px #302a38; z-index:3; pointer-events:none; }
+.pdf-page-row.drop-before::before { top:-3px; }
+.pdf-page-row.drop-after::after { bottom:-3px; }
+.pdf-page-select { flex:1; min-width:0; display:flex; align-items:center; gap:10px; padding:8px 8px 8px 4px; border:0; background:none; color:inherit; text-align:left; cursor:grab; }
+.pdf-page-select:focus-visible { outline:2px solid #ee967f; outline-offset:1px; border-radius:6px; }
+.pdf-thumb { position:relative; flex:none; display:block; }
+.pdf-thumb-page { position:absolute; left:50%; top:50%; background:#fffefa; box-shadow:0 2px 6px #120d1755; overflow:hidden; }
+.pdf-thumb-page canvas { display:block; width:100%; height:100%; }
+.pdf-page-row.active .pdf-thumb-page { outline:2px solid #e47a5c; outline-offset:1px; }
+.pdf-page-meta { min-width:0; display:flex; flex-direction:column; gap:3px; }
+.pdf-page-meta .page-title { max-width:110px; }
+.pdf-page-actions { display:flex; justify-content:center; gap:5px; padding:12px 17px 0; }
+.pdf-icon { width:31px; height:31px; display:grid; place-items:center; border:1px solid #574c5c; border-radius:6px; background:#3a3341; color:#e7d9e0; }
+.pdf-icon:hover:not(:disabled) { border-color:#e88368; background:#463944; }
+
+/* Toolbar + stage */
+.pdf-main { display:flex; flex-direction:column; min-width:0; background:#f2eee7; }
+.pdf-toolbar-rule { width:1px; height:20px; background:#ddd5cb; margin:0 3px; }
+.pdf-page-indicator { min-width:58px; text-align:center; color:#6f6670; font:700 11px 'Space Mono',monospace; }
+.pdf-zoom-label { min-width:52px; justify-content:center; font-family:'Space Mono',monospace; }
+.pdf-stage {
+  position:relative; flex:1; min-height:0; overflow:auto; display:flex; padding:36px;
+  background-color:#eeeae2; background-image:radial-gradient(#d5cdc3 .8px,transparent .8px); background-size:18px 18px;
+}
+.pdf-stage-inner { position:relative; flex:none; margin:auto; }
+.pdf-page { position:absolute; left:50%; top:50%; background:#fff; box-shadow:0 3px 6px #2c222a14,0 18px 44px #2c222a2b; user-select:none; }
+/* Touch: in Select mode a finger on the page scrolls and pinch-zooms as usual, and only what was added is dragged.
+   The other tools draw or place with the pointer, so there the page takes the gesture itself. */
+.pdf-stage:not(.tool-select) .pdf-page,.pdf-note { touch-action:none; }
+.pdf-page-canvas { display:block; width:100%; height:100%; }
+.pdf-stage.tool-text .pdf-page { cursor:text; }
+.pdf-stage.tool-highlight .pdf-page { cursor:crosshair; }
+.pdf-notes { position:absolute; inset:0; z-index:2; pointer-events:none; }
+.pdf-note { position:absolute; pointer-events:auto; }
+
+/* pdf.js text layer (rules adapted from pdfjs-dist/web/pdf_viewer.css): invisible text over the canvas. It only takes
+   the pointer in Highlight mode, where selecting text creates highlights. */
+.pdf-page .textLayer {
+  position:absolute; inset:0; z-index:1; overflow:clip; opacity:1; line-height:1; text-align:initial;
+  -webkit-text-size-adjust:none; text-size-adjust:none; forced-color-adjust:none; transform-origin:0 0;
+  --min-font-size:1;
+  --text-scale-factor:calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv:calc(1 / var(--min-font-size));
+  pointer-events:none; user-select:none;
+}
+/* A page with its own /Rotate: pdf.js lays the layer out unrotated and marks it for these turns (from pdf_viewer.css). */
+.pdf-page .textLayer[data-main-rotation="90"] { transform:rotate(90deg) translateY(-100%); }
+.pdf-page .textLayer[data-main-rotation="180"] { transform:rotate(180deg) translate(-100%,-100%); }
+.pdf-page .textLayer[data-main-rotation="270"] { transform:rotate(270deg) translateX(-100%); }
+.pdf-page .textLayer :is(span,br) { color:transparent; position:absolute; white-space:pre; cursor:text; transform-origin:0% 0%; }
+.pdf-page .textLayer > :not(.markedContent),.pdf-page .textLayer .markedContent span:not(.markedContent) {
+  z-index:1; --font-height:0; font-size:calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x:1; --rotate:0deg; transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.pdf-page .textLayer .markedContent { display:contents; }
+.pdf-page .textLayer span[role="img"] { user-select:none; cursor:default; }
+/* Explicit transparent colour: otherwise some browsers paint selected text in the system highlight colour, which shows
+   up as a second, slightly offset copy over the page's own glyphs. */
+.pdf-page .textLayer ::selection { background:rgb(230 96 62 / .28); color:transparent; }
+.pdf-page .textLayer br::selection { background:transparent; }
+.pdf-page .textLayer .endOfContent { display:block; position:absolute; inset:100% 0 0; z-index:0; cursor:default; user-select:none; }
+.pdf-page .textLayer.selecting .endOfContent { top:0; }
+.pdf-stage.tool-highlight .pdf-page .textLayer,.pdf-stage.tool-select .pdf-page .textLayer,.pdf-stage.tool-edit .pdf-page .textLayer { pointer-events:auto; user-select:text; }
+.pdf-stage.tool-edit .pdf-page .textLayer span { cursor:text; }
+.pdf-stage.tool-highlight .pdf-page .textLayer { cursor:crosshair; }
+.pdf-stage.tool-sign .pdf-page { cursor:copy; }
+
+/* Signatures and word edits */
+.pdf-image-note img { display:block; width:100%; height:100%; pointer-events:none; user-select:none; }
+.pdf-image-note.is-selected { outline:1.5px dashed #2453c9; outline-offset:3px; }
+.pdf-image-note .pdf-resize { background:#2453c9; }
+.pdf-edit-note { box-sizing:content-box; padding:1px; margin:-1px 0 0 -1px; overflow:visible; }
+.pdf-edit-note svg { display:block; overflow:visible; pointer-events:none; }
+.pdf-edit-note.is-selected { outline:1.5px dashed #bd4c31; outline-offset:2px; }
+.pdf-stage.tool-select .pdf-edit-note { cursor:text; }
+.pdf-edit-original { margin:0 0 12px; color:#6f6670; font-size:11px; }
+.pdf-edit-original q { color:#2f2933; font-weight:700; }
+.pdf-signature-preview { display:grid; place-items:center; min-height:84px; margin-bottom:12px; padding:12px; border:1px dashed #d8cec5; border-radius:8px; background:#fff; }
+.pdf-signature-preview img { max-width:100%; max-height:72px; }
+
+.pdf-sign-step { display:flex; align-items:flex-start; gap:7px; margin:0 0 12px; color:#2f2933; font-size:12px; line-height:1.55; }
+.pdf-sign-step svg { flex:none; margin-top:2px; color:#2453c9; }
+.pdf-sign-panel .field-label { margin-bottom:8px; }
+
+/* Actions above a text selection (Select mode) */
+.pdf-selection-bar { position:fixed; z-index:30; transform:translate(-50%,calc(-100% - 8px)); display:flex; gap:2px; padding:4px; border-radius:8px; background:#302a38; box-shadow:0 8px 24px #1d152340; }
+.pdf-selection-bar::after { content:""; position:absolute; left:50%; bottom:-5px; width:10px; height:10px; background:#302a38; transform:translateX(-50%) rotate(45deg); }
+.pdf-selection-bar button { position:relative; z-index:1; display:inline-flex; align-items:center; gap:5px; min-height:28px; padding:0 9px; border:0; border-radius:5px; background:transparent; color:#f5eee9; font-size:11px; font-weight:700; white-space:nowrap; }
+.pdf-selection-bar button:hover { background:#463944; }
+.pdf-selection-bar button svg { color:#ee967f; }
+
+/* Signature dialog */
+.pdf-sign-dialog { width:min(100%,600px); }
+.pdf-sign-dialog .dialog-head { margin-bottom:14px; }
+.pdf-sign-tabs { width:max-content; margin-bottom:14px; }
+.pdf-sign-pad { position:relative; border:1px solid #ddd3c9; border-radius:10px; background:#fff; overflow:hidden; }
+.pdf-sign-pad canvas { display:block; width:100%; touch-action:none; cursor:crosshair; }
+.pdf-sign-line { position:absolute; left:28px; right:28px; bottom:52px; border-bottom:1.5px solid #d9cfc6; pointer-events:none; }
+.pdf-sign-placeholder { position:absolute; left:30px; bottom:58px; color:#c2b6ae; font-size:12px; pointer-events:none; }
+.pdf-sign-pad-actions { position:absolute; right:10px; bottom:10px; display:flex; gap:6px; }
+.pdf-sign-type { display:grid; gap:12px; }
+.pdf-sign-preview { min-height:120px; display:grid; place-items:center; padding:10px 18px; border:1px solid #ddd3c9; border-radius:10px; background:#fff; font-size:56px; line-height:1.2; overflow:hidden; white-space:nowrap; transition:opacity .2s; }
+.pdf-sign-note { display:flex; align-items:center; gap:6px; margin:14px 0 16px !important; color:#8a7f86 !important; font-size:11px !important; }
+.pdf-stage.tool-select .pdf-note { cursor:move; }
+.pdf-highlight { opacity:.38; mix-blend-mode:multiply; }
+.pdf-highlight.is-selected { opacity:.55; outline:1.5px solid #bd4c31; outline-offset:1px; }
+.pdf-text-note { font-family:Helvetica,Arial,sans-serif; white-space:pre; padding:0; }
+.pdf-text-note.is-selected { outline:1.5px dashed #bd4c31; outline-offset:2px; }
+.pdf-resize { position:absolute; right:-6px; bottom:-6px; width:11px; height:11px; border:2px solid #fff; border-radius:50%; background:#bd4c31; cursor:nwse-resize; opacity:1; box-shadow:0 1px 3px #0005; }
+.pdf-hint { padding:9px 16px; border-top:1px solid #ddd5cb; background:#fbf8f1; color:#8a7f86; font-size:11px; text-align:center; }
+
+/* Inspector */
+.pdf-inspector { display:flex; flex-direction:column; min-width:0; }
+.pdf-close { width:26px; height:26px; display:grid; place-items:center; border:0; border-radius:5px; background:none; color:#8f8389; }
+.pdf-close:hover { background:#f0e4dc; color:#bd4c31; }
+.pdf-unit { color:#8f8389; font-size:11px; }
+.pdf-swatches { display:flex; gap:7px; }
+.pdf-swatches button { width:26px; height:26px; border:2px solid #fff; border-radius:50%; box-shadow:0 0 0 1px #d8cec5; }
+.pdf-swatches button.on { box-shadow:0 0 0 2px #bd4c31; }
+.pdf-danger { margin-top:6px; display:inline-flex; align-items:center; gap:6px; padding:7px 10px; border:1px solid #efc6b8; border-radius:6px; background:#fdf2ed; color:#a8402a; font-size:11px; font-weight:700; }
+.pdf-danger:hover { background:#fbe5dc; }
+.pdf-page-info dl { margin:0 0 14px; display:grid; gap:9px; }
+.pdf-page-info dl div { display:grid; grid-template-columns:70px minmax(0,1fr); gap:8px; font-size:11px; }
+.pdf-page-info dt { color:#93868b; }
+.pdf-page-info dd { margin:0; color:#2f2933; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pdf-inline-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.pdf-section-title { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.pdf-section-title strong { font-size:12px; }
+.pdf-muted { margin:10px 0 0; color:#93868b; font-size:11px; line-height:1.55; }
+.pdf-field-group + .pdf-field-group { margin-top:16px; padding-top:14px; border-top:1px dashed #e3d9cf; }
+.pdf-field-doc { display:block; margin-bottom:10px; color:#bd4c31; font:700 9px 'Space Mono',monospace; letter-spacing:.06em; text-transform:uppercase; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pdf-readonly { color:#a39898; font-weight:500; font-style:normal; }
+.pdf-check { display:flex; align-items:flex-start; gap:8px; margin-bottom:12px; font-size:11px; color:#4a424c; cursor:pointer; }
+.pdf-check input { margin:1px 0 0; width:14px; height:14px; accent-color:#e6603e; }
+.pdf-check small { display:block; margin-top:3px; color:#93868b; font-size:10px; line-height:1.45; }
+.pdf-flatten { margin:16px 0 0; padding-top:14px; border-top:1px solid #ece3da; font-weight:700; }
+.field-select[multiple] { min-height:84px; }
+
+/* Comments for an agent: the type of a note, the numbered list, and the numbers on the page */
+.pdf-mark-ref { color:#93868b; font-weight:500; }
+.pdf-comment-list { list-style:none; margin:0 0 12px; padding:0; display:grid; gap:3px; max-height:230px; overflow:auto; }
+.pdf-comment-list button { width:100%; display:flex; align-items:flex-start; gap:8px; padding:6px 7px; border:1px solid transparent; border-radius:6px; background:none; color:#2f2933; font-size:11px; line-height:1.5; text-align:left; }
+.pdf-comment-list button:hover { background:#f5ede6; }
+.pdf-comment-list button.on { border-color:#e5b9aa; background:#fdf2ed; }
+.pdf-comment-number,.pdf-mark-number { flex:none; min-width:18px; height:18px; padding:0 4px; display:grid; place-items:center; border-radius:9px; background:#302a38; color:#fff; font:700 10px 'Space Mono',monospace; }
+.pdf-comment-text { min-width:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+.pdf-comment-text b { margin-right:3px; color:#a8402a; }
+.pdf-comment-text em { color:#93868b; }
+.pdf-mark-number { position:absolute; z-index:3; transform-origin:100% 100%; box-shadow:0 0 0 1.5px #fff; pointer-events:none; }
+.pdf-copy-dialog { width:min(100%,620px); }
+.pdf-copy-text { width:100%; min-height:220px; margin:12px 0 16px; font:11px/1.5 'Space Mono',monospace; }
+
+/* Empty state */
+.pdf-empty { flex:1; display:grid; place-items:center; padding:30px; overflow:auto; background-color:#eeeae2; background-image:radial-gradient(#d5cdc3 .8px,transparent .8px); background-size:18px 18px; }
+.pdf-empty-card { width:min(100%,560px); padding:34px 36px 30px; border:1px solid #e1d7cd; border-radius:12px; background:#fffcf6; box-shadow:0 22px 60px #392d3d17; text-align:center; display:flex; flex-direction:column; align-items:center; }
+.pdf-empty-icon { width:46px; height:46px; display:grid; place-items:center; margin-bottom:16px; border-radius:10px; background:#f7e1d7; color:#bd4c31; }
+.pdf-empty-card .eyebrow { color:#bd4c31; }
+.pdf-empty-card h1 { margin:10px 0 10px; font:400 clamp(30px,4vw,40px)/1.05 'Instrument Serif',Georgia,serif; letter-spacing:-.04em; }
+.pdf-empty-card h1 em { color:#cb6246; }
+.pdf-empty-card p { max-width:430px; margin:0 0 22px; color:#776c72; font-size:13px; line-height:1.65; }
+.pdf-empty-open { height:42px; padding:0 18px; font-size:12px; }
+.pdf-empty-hint { margin-top:10px; color:#9a8e94; font-size:11px; }
+.pdf-empty-list { list-style:none; margin:24px 0 0; padding:18px 0 0; width:100%; border-top:1px solid #eee4da; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 12px; }
+.pdf-empty-list li { display:flex; align-items:center; justify-content:center; gap:6px; color:#5e5560; font-size:11px; font-weight:600; }
+.pdf-empty-list svg { color:#cd6d53; flex:none; }
+
+/* Overlays */
+.pdf-drop-overlay { position:fixed; inset:0; z-index:40; display:grid; place-items:center; background:#241e2bcc; pointer-events:none; }
+.pdf-drop-overlay div { display:flex; flex-direction:column; align-items:center; gap:7px; padding:30px 44px; border:2px dashed #ee967f; border-radius:14px; background:#302a38; color:#f5eee9; }
+.pdf-drop-overlay span { color:#bdadbb; font-size:11px; }
+.pdf-busy,.pdf-notice { position:fixed; left:50%; bottom:22px; z-index:35; transform:translateX(-50%); max-width:min(560px,calc(100vw - 32px)); display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:8px; font-size:12px; box-shadow:0 12px 32px #1d15233d; }
+.pdf-busy { background:#302a38; color:#f5eee9; }
+.pdf-notice { background:#fffcf6; color:#2f2933; border:1px solid #e1d7cd; }
+.pdf-notice.error { background:#fdf0eb; border-color:#efc2b5; color:#8f3320; }
+.pdf-notice button { flex:none; width:22px; height:22px; display:grid; place-items:center; border:0; border-radius:4px; background:none; color:inherit; opacity:.7; }
+.pdf-spinner { width:14px; height:14px; border:2px solid #ffffff40; border-top-color:#ee967f; border-radius:50%; animation:pdf-spin .8s linear infinite; }
+@keyframes pdf-spin { to { transform:rotate(360deg); } }
+.pdf-dialog-actions { display:flex; justify-content:flex-end; gap:8px; }
+.pdf-danger-button { background:#c84a2e; border-color:#c84a2e; }
+
+@media (max-width:1100px) {
+  .pdf-workspace { grid-template-columns:200px minmax(0,1fr) 260px; }
+}
+/* Narrow screens stack pages, canvas and inspector. The studio's responsive rules in index.css target the same
+   shared classes (.sidebar, .main, .inspector, .side-scroll), so these are scoped under .pdf-tool to win. */
+@media (max-width:900px) {
+  .pdf-tool { height:auto; min-height:100dvh; overflow:visible; }
+  .pdf-tool .pdf-workspace { grid-template-columns:minmax(0,1fr); grid-template-rows:none; }
+  .pdf-tool .pdf-workspace > * { grid-column:1; grid-row:auto; height:auto; max-height:none; min-height:0; }
+  .pdf-tool .pdf-sidebar { border-right:0; border-bottom:1px solid #4b4350; }
+  .pdf-tool .pdf-sidebar .side-scroll { display:block; max-height:250px; overflow:auto; padding:0 0 12px; }
+  .pdf-tool .pdf-sidebar .side-foot { display:none; }
+  .pdf-tool .pdf-main { height:72dvh; min-height:420px; overflow:hidden; }
+  .pdf-tool .pdf-stage { padding:20px 12px; }
+  .pdf-tool .toolbar { overflow-x:auto; padding:0 10px; gap:14px; }
+  .pdf-tool .pdf-inspector { border-left:0; border-top:1px solid #ded6cd; }
+  .pdf-tool .pdf-inspector .inspector-scroll { display:block; overflow:visible; }
+  .pdf-tool .top-local,.pdf-tool .pdf-more-files { display:none; }
+  .pdf-empty-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:650px) {
+  .pdf-tool .segmented button { padding:6px 8px; }
+  .pdf-tool .pdf-toolbar-rule,.pdf-tool .pdf-zoom-label { display:none; }
+  .pdf-empty-card { padding:26px 20px 22px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pdf-spinner { animation:none; }
+}

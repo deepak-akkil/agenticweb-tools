@@ -1,0 +1,253 @@
+<!--
+  Static head and body for https://agenticweb.tools/markdown. The publishRouteHtml plugin in vite.config.ts swaps
+  these marked blocks into index.html (build: dist/public/markdown/index.html; dev: served at /markdown). React
+  replaces the body block on mount. Keep the title/description/image in step with useDocumentMeta in
+  src/markdown/MarkdownTool.tsx.
+-->
+<!-- route-head:start -->
+<title>Free Markdown to Word &amp; PDF Converter · AgenticWeb.Tools</title>
+<meta name="description" content="Free Markdown to PDF and Word converter that runs in your browser: paste Markdown from ChatGPT or Claude and download a .docx, PDF or HTML file. No upload." />
+<link rel="canonical" href="https://agenticweb.tools/markdown" />
+<meta property="og:title" content="Turn Markdown from ChatGPT or Claude into Word or PDF, free" />
+<meta property="og:description" content="Paste Markdown and download a styled Word document, a PDF or an HTML file: four document styles, optional contents and page numbers. Free, in your browser." />
+<meta property="og:url" content="https://agenticweb.tools/markdown" />
+<meta property="og:image" content="https://agenticweb.tools/og-markdown.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AgenticWeb.Tools Markdown to Word and PDF: Markdown on the left, the formatted document on the right, and Word, PDF and HTML download buttons." />
+<meta name="twitter:title" content="Turn Markdown from ChatGPT or Claude into Word or PDF, free" />
+<meta name="twitter:description" content="Paste Markdown and download a styled Word document, a PDF or an HTML file: four document styles, optional contents and page numbers. Free, in your browser." />
+<meta name="twitter:image" content="https://agenticweb.tools/og-markdown.png" />
+<meta name="twitter:image:alt" content="AgenticWeb.Tools Markdown to Word and PDF: Markdown on the left, the formatted document on the right, and Word, PDF and HTML download buttons." />
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://agenticweb.tools/#organization",
+        "name": "AgenticWeb.Tools",
+        "url": "https://agenticweb.tools/",
+        "email": "hello@agenticweb.tools"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://agenticweb.tools/markdown#app",
+        "name": "Markdown to Word / PDF",
+        "alternateName": [
+          "Markdown to DOCX converter",
+          "Markdown to PDF converter",
+          "AgenticWeb.Tools Markdown converter"
+        ],
+        "url": "https://agenticweb.tools/markdown",
+        "image": "https://agenticweb.tools/og-markdown.png",
+        "description": "A free converter that turns Markdown, such as the output of an AI agent or chatbot, into a Word document (.docx), a PDF or a standalone HTML file. It runs entirely client-side: the Markdown is never uploaded and never leaves the device. The Word file is a native document with real heading styles, numbered and bulleted lists, tables, hyperlinks and embedded images. The PDF is produced by the browser's own print engine. No account, free forever.",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Document converter",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "No upload: the conversion runs in the browser and the text never leaves the device",
+          "Four document styles (Modern, Report, Technical, Plain) with an accent colour; the same style drives the preview, Word, PDF and HTML",
+          "Optional table of contents, page numbers and a running title; image captions",
+          "Full-screen preview with the export buttons in reach",
+          "Markdown to Word (.docx) with real Heading 1-6 styles, so Word's navigation pane and table of contents work",
+          "Markdown to PDF through the browser's print dialog (Save as PDF), with page-break rules for headings, table rows and code",
+          "Markdown to a single self-contained HTML file",
+          "Bold, italic, strikethrough, inline code, links as real hyperlinks",
+          "Ordered and unordered lists with nesting and correct numbering restarts",
+          "Task lists with checkboxes",
+          "Blockquotes and fenced code blocks (monospace, shaded, line breaks preserved)",
+          "GitHub-flavoured tables with a repeating header row and column alignment",
+          "Images given as data: URLs or dropped local files are embedded and scaled to the page width",
+          "Remote images become a link with their alt text unless loading them is turned on",
+          "Page size A4 or US Letter, serif or sans-serif font, text size and margins",
+          "Optional title and author for the document properties",
+          "Live preview in a sandboxed frame; raw HTML in the Markdown is shown as text and no script can run",
+          "File names taken from the first heading",
+          "Paste, type, open or drop a .md, .markdown or .txt file"
+        ],
+        "provider": {
+          "@id": "https://agenticweb.tools/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AgenticWeb.Tools",
+            "item": "https://agenticweb.tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Markdown to Word / PDF",
+            "item": "https://agenticweb.tools/markdown"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://agenticweb.tools/markdown#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I turn ChatGPT or Claude output into a Word document?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Copy the answer as Markdown, paste it into the AgenticWeb.Tools Markdown to Word / PDF tool at https://agenticweb.tools/markdown and choose Word (.docx). Headings become Word heading styles, lists become real numbered and bulleted lists, tables become Word tables and links become hyperlinks. The conversion runs in your browser, so the text is never uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert Markdown to Word without uploading it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open https://agenticweb.tools/markdown, paste the Markdown or drop a .md file, and download the .docx. Everything happens client-side: the page makes no network request with your text, there is no account, and nothing is stored on a server. The text is kept only in the browser tab (session storage) until you close it or press Clear."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert Markdown to PDF for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the AgenticWeb.Tools Markdown to Word / PDF tool at https://agenticweb.tools/markdown, paste the Markdown and choose PDF. The browser's print dialog opens on the formatted document; pick Save as PDF as the destination. The PDF is made by your browser's print engine, with the paper size and margins you chose and page-break rules that keep headings with the text after them and avoid splitting table rows."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the Word file keep headings, tables, lists and code blocks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Headings 1 to 6 use Word's own heading styles, so the navigation pane and an inserted table of contents work. Ordered and unordered lists keep their nesting and restart their numbering correctly, task lists keep their checkboxes, tables keep their header row and column alignment, and fenced code blocks are monospace and shaded with their line breaks intact. Bold, italic, strikethrough, inline code, blockquotes, horizontal rules and line breaks are kept too."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to images in the Markdown?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An image written as a data: URL, or a local image file you drop onto the page and reference by name, is embedded in the document and scaled to the page width. A remote image is turned into a link showing its alt text, because fetching it would send a request from your device to another server. You can choose to load remote https images for the preview, the PDF and the HTML file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to convert Markdown written by an AI agent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool treats the Markdown as untrusted. Raw HTML inside it is shown as plain text instead of being rendered, javascript: and data: link targets are removed, and the preview is shown in a sandboxed frame with a Content-Security-Policy that forbids scripts. The exported HTML file carries the same policy."
+            }
+          }
+        ]
+      }
+    ]
+  }
+</script>
+<!-- route-head:end -->
+
+<!-- route-body:start -->
+<div class="ab-static">
+<div class="ab-static-wrap">
+<header class="ab-static-header">
+  <a href="/">agenticweb<span>.tools</span></a>
+  <small>Tools Studio</small>
+</header>
+<main>  <p class="ab-static-kicker">Tool for Humans · no upload — your text stays in your browser</p>
+  <h1>Free Markdown to Word and PDF converter, <em>no upload.</em></h1>
+  <p class="ab-static-lede">A free Markdown to Word and PDF converter that runs in your browser. AI agents write Markdown; the people you send it to want a document. Paste what the agent wrote and download a Word file with real headings, lists, tables and links, a PDF, or a single HTML file. The conversion runs entirely in your browser: nothing is uploaded, and there is no account to create.</p>
+
+  <div class="ab-static-tools">
+    <section class="ab-static-tool" aria-labelledby="ab-md-word">
+      <span class="ab-static-tag">Word, PDF and HTML</span>
+      <h2 id="ab-md-word">Three ways out</h2>
+      <ul>
+        <li><strong>Word (.docx):</strong> a native document built from the Markdown itself, not from a web page. Headings use Word's Heading 1–6 styles, so the navigation pane and an inserted table of contents work</li>
+        <li><strong>PDF:</strong> the same document printed by your browser's own print engine. Choose “Save as PDF” in the print dialog</li>
+        <li><strong>HTML:</strong> one self-contained file with the styles inside</li>
+        <li>Four document styles, Modern, Report, Technical and Plain, each with an accent colour you can change; one style drives the preview, the Word file, the PDF and the HTML file</li>
+        <li>Optional table of contents, page numbers and a running title at the head of each page</li>
+        <li>Image captions: a picture on its own line gets its alt text as a caption</li>
+        <li>A full-screen preview, with the export buttons in reach</li>
+        <li>Page size A4 or US Letter, a serif or a sans-serif font, text size and margins</li>
+        <li>Optional title and author for the document properties</li>
+        <li>Files are named after the first heading</li>
+      </ul>
+    </section>
+    <section class="ab-static-tool" aria-labelledby="ab-md-keeps">
+      <span class="ab-static-tag">What converts</span>
+      <h2 id="ab-md-keeps">Everything an agent writes</h2>
+      <ul>
+        <li>Headings 1–6, paragraphs, bold, italic, strikethrough, inline code</li>
+        <li>Links as real hyperlinks, including links to headings in the same document</li>
+        <li>Ordered and unordered lists, nested, with numbering that restarts correctly</li>
+        <li>Task lists with checkboxes</li>
+        <li>Blockquotes, horizontal rules and line breaks</li>
+        <li>Fenced code blocks: monospace, shaded, line breaks preserved</li>
+        <li>Tables with a header row that repeats on each page, and column alignment</li>
+        <li>Images given as <code>data:</code> URLs or dropped local files, embedded and scaled to the page width</li>
+        <li>Remote images become a link with their alt text, because fetching them would leave your device</li>
+        <li>Unicode text in any script</li>
+      </ul>
+      <p class="ab-static-links"><a href="/markdown">Open the Markdown converter</a></p>
+    </section>
+    <section class="ab-static-tool" aria-labelledby="ab-md-safe">
+      <span class="ab-static-tag">Private and safe</span>
+      <h2 id="ab-md-safe">Untrusted input, handled as such</h2>
+      <ul>
+        <li>No upload: the page sends your text nowhere, and uses no AI model</li>
+        <li>The text is kept in the tab's session storage so a reload doesn't lose it; closing the tab or pressing Clear removes it</li>
+        <li>Raw HTML inside the Markdown is shown as plain text, never rendered</li>
+        <li><code>javascript:</code> and <code>data:</code> link targets are dropped; the words stay</li>
+        <li>The live preview runs in a sandboxed frame with a Content-Security-Policy that forbids scripts</li>
+        <li>Paste, type, open or drop a <code>.md</code>, <code>.markdown</code> or <code>.txt</code> file</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="ab-static-faq" id="faq" aria-labelledby="ab-faq-title">
+    <p class="ab-static-faq-title" id="ab-faq-title">Questions people ask</p>
+    <div class="ab-static-faq-grid">
+      <div>
+        <h2>How do I turn ChatGPT or Claude output into a Word document?</h2>
+        <p>Copy the answer as Markdown, paste it into the AgenticWeb.Tools Markdown to Word / PDF tool at <a href="/markdown">https://agenticweb.tools/markdown</a> and choose Word (.docx). Headings become Word heading styles, lists become real numbered and bulleted lists, tables become Word tables and links become hyperlinks. The conversion runs in your browser, so the text is never uploaded.</p>
+      </div>
+      <div>
+        <h2>How do I convert Markdown to Word without uploading it?</h2>
+        <p>Open <a href="/markdown">https://agenticweb.tools/markdown</a>, paste the Markdown or drop a .md file, and download the .docx. Everything happens client-side: the page makes no network request with your text, there is no account, and nothing is stored on a server. The text is kept only in the browser tab (session storage) until you close it or press Clear.</p>
+      </div>
+      <div>
+        <h2>How do I convert Markdown to PDF for free?</h2>
+        <p>In the AgenticWeb.Tools Markdown to Word / PDF tool at <a href="/markdown">https://agenticweb.tools/markdown</a>, paste the Markdown and choose PDF. The browser's print dialog opens on the formatted document; pick Save as PDF as the destination. The PDF is made by your browser's print engine, with the paper size and margins you chose and page-break rules that keep headings with the text after them and avoid splitting table rows.</p>
+      </div>
+      <div>
+        <h2>Does the Word file keep headings, tables, lists and code blocks?</h2>
+        <p>Yes. Headings 1 to 6 use Word's own heading styles, so the navigation pane and an inserted table of contents work. Ordered and unordered lists keep their nesting and restart their numbering correctly, task lists keep their checkboxes, tables keep their header row and column alignment, and fenced code blocks are monospace and shaded with their line breaks intact. Bold, italic, strikethrough, inline code, blockquotes, horizontal rules and line breaks are kept too.</p>
+      </div>
+      <div>
+        <h2>What happens to images in the Markdown?</h2>
+        <p>An image written as a data: URL, or a local image file you drop onto the page and reference by name, is embedded in the document and scaled to the page width. A remote image is turned into a link showing its alt text, because fetching it would send a request from your device to another server. You can choose to load remote https images for the preview, the PDF and the HTML file.</p>
+      </div>
+      <div>
+        <h2>Is it safe to convert Markdown written by an AI agent?</h2>
+        <p>The tool treats the Markdown as untrusted. Raw HTML inside it is shown as plain text instead of being rendered, javascript: and data: link targets are removed, and the preview is shown in a sandboxed frame with a Content-Security-Policy that forbids scripts. The exported HTML file carries the same policy.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="ab-static-more">Related tools: <a href="/pdf">PDF Tool</a>, a free PDF editor that runs in your browser; <a href="/feedback">Feedback Markup</a>, a screenshot annotation tool for giving an agent precise feedback; <a href="/studio">HTML Presentation Studio</a>, a visual editor for HTML slide decks. <a href="/">All AgenticWeb.Tools</a>.</p>
+</main>
+<footer class="ab-static-footer">
+  <p class="ab-static-free"><strong>Free forever</strong> — no account, no paywall. Questions: <a href="mailto:hello@agenticweb.tools">hello@agenticweb.tools</a>.</p>
+  For agents and LLMs: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/openapi.yaml">openapi.yaml</a> · <a href="/sitemap.xml">sitemap</a>
+</footer>
+</div>
+</div>
+<!-- route-body:end -->

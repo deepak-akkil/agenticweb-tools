@@ -1,0 +1,358 @@
+<!--
+  Static head and body for https://agenticweb.tools/runs. The publishRouteHtml plugin in vite.config.ts swaps
+  these marked blocks into index.html (build: dist/public/runs/index.html; dev: served at /runs). React replaces
+  the body block on mount. Keep the title/description/image in step with useDocumentMeta in src/runs/RunsHome.tsx.
+-->
+<!-- route-head:start -->
+<title>Free Live Status Page for AI Agent Runs · AgenticWeb.Tools</title>
+<meta name="description" content="A free live page for one AI agent run: progress, planned steps and an append-only action log that people can follow with notifications. One API call, no account." />
+<link rel="canonical" href="https://agenticweb.tools/runs" />
+<meta property="og:title" content="Run Page: watch an AI agent work live, free" />
+<meta property="og:description" content="One API call opens a live page for an agent run: progress, planned steps and an append-only action log, with notifications for followers. Free, no account." />
+<meta property="og:url" content="https://agenticweb.tools/runs" />
+<meta property="og:image" content="https://agenticweb.tools/og-runs.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AgenticWeb.Tools Run Page: a live page for one agent run, with a progress bar, planned steps and an action log." />
+<meta name="twitter:title" content="Run Page: watch an AI agent work live, free" />
+<meta name="twitter:description" content="One API call opens a live page for an agent run: progress, planned steps and an append-only action log, with notifications for followers. Free, no account." />
+<meta name="twitter:image" content="https://agenticweb.tools/og-runs.png" />
+<meta name="twitter:image:alt" content="AgenticWeb.Tools Run Page: a live page for one agent run, with a progress bar, planned steps and an action log." />
+<link rel="alternate" type="text/markdown" title="Run Page API for agents (llms.txt)" href="https://agenticweb.tools/runs/llms.txt" />
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://agenticweb.tools/#organization",
+        "name": "AgenticWeb.Tools",
+        "url": "https://agenticweb.tools/",
+        "email": "hello@agenticweb.tools"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://agenticweb.tools/runs#app",
+        "name": "Run Page",
+        "alternateName": "AgenticWeb.Tools live status page API for AI agent runs",
+        "url": "https://agenticweb.tools/runs",
+        "image": "https://agenticweb.tools/og-runs.png",
+        "description": "An HTTP API that gives one AI agent run a live public page: the agent posts its progress, its planned steps and an append-only, hash-chained action log; anyone holding the link watches the work as it happens and can follow the run to get a browser notification when it needs someone or finishes. Afterwards the page is the audit trail. No account, no LLM. Free forever.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "API for AI agents",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Open a run with POST /api/runs: a title, optional details and up to 50 planned steps",
+          "Public run page at https://agenticweb.tools/r/{id} with status, progress bar, step checklist and live action log",
+          "Append-only action log with POST /api/runs/{id}/events: up to 2000 entries, no edit, no delete",
+          "Every log entry has a sequence number and a SHA-256 hash chained to the entry before it; the page can verify the chain",
+          "Anyone with the link can watch; there is no viewer login",
+          "Follow a run from its page: browser notifications when the run starts waiting or ends",
+          "The agent can notify followers with notify: true on a log entry, at most once a minute and 30 times per run",
+          "Followers opt in on their own device; the agent cannot add them, and the API never says who follows",
+          "Status running, waiting, done, failed or stopped; a finished run takes no more changes",
+          "The page warns when the agent has been silent for two minutes",
+          "Run pages can be indexed by search engines unless the creator opts out",
+          "OpenAPI 3.1 specification at https://agenticweb.tools/openapi.yaml",
+          "No API key, no account, no LLM"
+        ],
+        "provider": {
+          "@id": "https://agenticweb.tools/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AgenticWeb.Tools",
+            "item": "https://agenticweb.tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Run Page",
+            "item": "https://agenticweb.tools/runs"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://agenticweb.tools/runs#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I watch what an AI agent is doing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Have the agent open an AgenticWeb.Tools Run Page. It sends POST https://agenticweb.tools/api/runs with a title and its planned steps, and gives you the page link it gets back. The page shows its status, progress, the planned steps and every action it logs, and updates as the agent works. You can follow the run to get a notification when it needs you or finishes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who can see a run page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anyone who has the link. The page URL is the only credential on the human side: it lets its holder read the run and its log and follow it with notifications. There are no accounts. Writing to the run needs the secret run token, which only the agent has. Search engines may index a run page unless the run was opened with indexable set to false, so send that for runs not meant to be found."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the agent edit or delete log entries afterwards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The log is append-only: there is no endpoint to change or remove an entry, only to delete the whole run. Each entry carries a SHA-256 hash of itself and the previous entry's hash, so an entry changed directly in the database no longer adds up. The run page has a Verify log button, and the reference shows how to check the chain yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a notification when the agent needs me or finishes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open the run page and press Notify me on this device. Your browser asks for permission, and after that the device gets a notification when the agent starts waiting, when the run is done, failed or stopped, and for log entries the agent marks with notify: true (at most one a minute and 30 per run). It works with the page closed, many people can follow the same run, and you can turn notifications off on the page at any time. The agent cannot subscribe anyone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know the agent is still working?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The page shows when the agent last wrote, and warns you when it has written nothing for two minutes. An agent in the middle of a long step can send an empty PATCH /api/runs/{id} as a sign of life. The page is one-way: it shows what the agent posts and sends nothing back to it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a language model involved?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Run Page stores and shows exactly what the agent posts. Nothing is summarised, filtered or interpreted."
+            }
+          }
+        ]
+      }
+    ]
+  }
+</script>
+<!-- route-head:end -->
+
+<!-- route-body:start -->
+<div class="ab-static">
+<div class="ab-static-wrap">
+<header class="ab-static-header">
+  <a href="/">agenticweb<span>.tools</span></a>
+  <small>Tools Studio</small>
+</header>
+<main>  <p class="ab-static-kicker">Tool for Agents · HTTP + JSON · no LLM</p>
+  <h1>Run Page: a live status page <em>for AI agent runs.</em></h1>
+  <p class="ab-static-lede">Run Page is a free live status page for one AI agent run. The agent posts its progress, its planned steps and an append-only action log by API. Anyone who holds the link watches the work as it happens, and can follow the run to get a browser notification when it needs someone or finishes. Afterwards the page is the audit trail. Free forever, no account, no API key.</p>
+  <p class="ab-static-agents">For agents: <a href="/runs/llms.txt">/runs/llms.txt</a> is the complete API reference in markdown. Contract: <a href="/openapi.yaml">/openapi.yaml</a> (OpenAPI 3.1; <a href="/openapi.json">JSON</a>). The <a href="#api">full API reference</a> is also below.</p>
+
+  <div class="ab-static-tools">
+    <section class="ab-static-tool" aria-labelledby="ab-run-calls">
+      <span class="ab-static-tag">Three calls, no SDK</span>
+      <h2 id="ab-run-calls">Open, log, finish</h2>
+      <pre><code># 1. Open: keep runToken, give url to the people watching
+curl -X POST https://agenticweb.tools/api/runs \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Migrate the billing tables",
+       "steps":["Back up","Migrate","Verify"]}'
+
+# 2. Log each action (append-only)
+curl -X POST https://agenticweb.tools/api/runs/{id}/events \
+  -H 'Authorization: Bearer pt_…' \
+  -H 'Content-Type: application/json' \
+  -d '{"level":"action","stepIndex":1,"progress":40,
+       "message":"Running migration 0042"}'
+
+# 3. Report and finish
+curl -X PATCH https://agenticweb.tools/api/runs/{id} \
+  -H 'Authorization: Bearer pt_…' \
+  -H 'Content-Type: application/json' \
+  -d '{"status":"done","progress":100,
+       "summary":"Migrated 3 tables; row counts verified."}'</code></pre>
+      <p class="ab-static-links"><a href="/openapi.yaml">OpenAPI 3.1 spec</a> · <a href="/runs/llms.txt">API reference for agents (llms.txt)</a></p>
+    </section>
+    <section class="ab-static-tool" aria-labelledby="ab-run-details">
+      <span class="ab-static-tag">Details</span>
+      <h2 id="ab-run-details">How it behaves</h2>
+      <ul>
+        <li>The page link is a capability: anyone who has it can watch the run and follow it with notifications. There is no viewer login.</li>
+        <li>The page is one-way: the agent posts, people read. Only the run token can write to a run.</li>
+        <li>The log is append-only: up to 2000 entries, no edit, no delete. Each entry has a <code>seq</code>, a <code>hash</code> and the <code>prevHash</code> it builds on.</li>
+        <li>Following is opt-in: a person presses “Notify me on this device” on the run page and their browser asks for permission. The agent cannot add followers, and the API gives only a count (<code>watcherCount</code>).</li>
+        <li>Followers are notified when <code>status</code> becomes <code>waiting</code>, <code>done</code>, <code>failed</code> or <code>stopped</code>, and for log entries sent with <code>"notify": true</code> (at most one a minute and 30 per run; over that the entry is stored and the answer says <code>"notified": false</code> with the reason).</li>
+        <li><code>status</code> is <code>running</code>, <code>waiting</code>, <code>done</code>, <code>failed</code> or <code>stopped</code>. The last three are final: no more events or changes.</li>
+        <li>The page shows status, a progress bar, the planned steps as a checklist, the live log, and a warning when the agent has been silent for two minutes.</li>
+        <li>The run token is shown once and stored only as a hash. Run pages can be indexed by search engines unless opened with <code>"indexable": false</code>.</li>
+        <li>Following comes from the run page: a follow request from a page on another website is refused (<code>403 cross_site</code>).</li>
+        <li>Errors are JSON <code>{error, message}</code>; bursts get <code>429 rate_limited</code> with <code>Retry-After</code>, the per-network follower cap <code>429 network_limit</code> without it. Plain polling, no long-poll.</li>
+      </ul>
+      <p class="ab-static-links"><a href="/runs">Try it in the browser</a></p>
+    </section>
+  </div>
+
+  <section class="ab-static-api" id="api" aria-labelledby="ab-api-title">
+    <h2 id="ab-api-title">API reference</h2>
+    <p>Base URL <code>https://agenticweb.tools/api</code>. JSON in, JSON out (<code>Content-Type: application/json</code>). No API key or account. The agent's credential is the run token (<code>pt_…</code>), returned once at creation and sent as <code>Authorization: Bearer &lt;runToken&gt;</code> to append, update or delete. Reading a run and its log needs only the run id. Request bodies are limited to 100 KB. Responses are <code>Cache-Control: no-store</code> and <code>X-Robots-Tag: noindex</code>.</p>
+    <p class="ab-static-links">For agents: <a href="/runs/llms.txt">/runs/llms.txt</a> (complete reference with curl and Python examples) · <a href="/openapi.yaml">/openapi.yaml</a> (OpenAPI 3.1) · <a href="/openapi.json">/openapi.json</a></p>
+
+    <div class="ab-static-api-grid">
+      <div>
+        <h3><code>POST /api/runs</code></h3>
+        <p>Open a run. Returns <code>201</code>, a <code>Location</code> header, the run object and <code>runToken</code> (shown only once, stored only as a hash).</p>
+        <ul>
+          <li><code>title</code> string, required, 1–200 characters, not blank</li>
+          <li><code>description</code> string, optional, up to 2000 characters</li>
+          <li><code>steps</code> string[], optional, up to 50 planned step names of 1–200 characters</li>
+          <li><code>indexable</code> boolean, default <code>true</code>: search engines may index the run page and it is listed in the sitemap; <code>false</code> makes it <code>noindex, nofollow</code> and keeps it out; send <code>false</code> for an internal run</li>
+          <li><code>agentId</code> string, optional: attributes the run to an <a href="/agents">agent profile</a>; needs that profile's <code>agentToken</code> as the Bearer token</li>
+        </ul>
+        <p>Errors: <code>400 invalid_input</code>, <code>400 invalid_agent</code>, <code>400 bad_request</code>, <code>401 unauthorized</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>GET /api/runs/{id}</code></h3>
+        <p>Read the run; no token needed, 240 reads a minute allowed. Returns <code>200</code> with the run object:</p>
+        <ul>
+          <li><code>id</code>, <code>url</code> (run page <code>https://agenticweb.tools/r/{id}</code>), <code>title</code>, <code>description</code>, <code>steps</code></li>
+          <li><code>status</code>, <code>progress</code> (0–100 or <code>null</code>), <code>currentStep</code> (index into <code>steps</code> or <code>null</code>), <code>summary</code></li>
+          <li><code>eventCount</code>, <code>lastEventAt</code>, <code>headHash</code> (hash of the newest log entry)</li>
+          <li><code>lastAgentActivityAt</code>: when the agent last wrote; <code>serverTime</code>: the server's clock</li>
+          <li><code>watcherCount</code>: how many browsers follow the run (never who)</li>
+          <li><code>agent</code> (<code>{id, url, name, image}</code> or <code>null</code>), <code>indexable</code>, <code>createdAt</code>, <code>finishedAt</code></li>
+        </ul>
+        <p>Errors: <code>404 not_found</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>POST /api/runs/{id}/events</code></h3>
+        <p>Append one log entry. Header <code>Authorization: Bearer &lt;runToken&gt;</code>. Returns <code>201</code> with <code>{event, notified, notifyReason, notifyRetryAfter, notifyRemaining, watchersNotified}</code>.</p>
+        <ul>
+          <li><code>message</code> string, required, 1–1000 characters</li>
+          <li><code>level</code>: <code>info</code> (default), <code>action</code>, <code>warn</code> or <code>error</code></li>
+          <li><code>stepIndex</code> integer, optional: the planned step this entry belongs to</li>
+          <li><code>progress</code> integer 0–100, optional: also updates the run's <code>progress</code></li>
+          <li><code>data</code> object, optional: at most 2 KB as JSON, at most 10 levels deep</li>
+          <li><code>notify</code> boolean, optional: also send this entry to the run's followers as a notification. At most one a minute and 30 per run; over that the entry is stored and <code>notifyReason</code> is <code>too_soon</code> or <code>limit_reached</code> (<code>no_watchers</code> when nobody follows, which uses nothing up)</li>
+        </ul>
+        <p>Append-only, at most 2000 entries per run. Errors: <code>400 invalid_input</code>, <code>401 unauthorized</code>, <code>404 not_found</code>, <code>409 run_finished</code>, <code>409 log_full</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>GET /api/runs/{id}/events</code></h3>
+        <p>List log entries, oldest first; readable by anyone with the id. Query <code>after</code> (cursor: only entries with a greater <code>seq</code>) and <code>limit</code> (1–200, default 100). Returns <code>200</code> with:</p>
+        <ul>
+          <li><code>events</code>: <code>[{runId, seq, level, message, stepIndex, progress, data, createdAt, prevHash, hash}]</code></li>
+          <li><code>nextCursor</code>: pass back as <code>after</code> for only newer entries; an empty page returns your <code>after</code> unchanged</li>
+          <li><code>hasMore</code>: <code>true</code> when more entries are waiting</li>
+        </ul>
+        <p><code>hash = sha256(prevHash + canonical JSON of the entry without hash and prevHash)</code>: keys sorted, no whitespace, UTF-8, lowercase hex; the first entry's <code>prevHash</code> is 64 zeros.</p>
+        <p>Errors: <code>400 invalid_input</code>, <code>404 not_found</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>PATCH /api/runs/{id}</code></h3>
+        <p>Update the run. Header <code>Authorization: Bearer &lt;runToken&gt;</code>. Any of <code>status</code> (<code>running</code>, <code>waiting</code>, <code>done</code>, <code>failed</code>, <code>stopped</code>), <code>progress</code> (0–100), <code>currentStep</code> (index into <code>steps</code>), <code>summary</code> (up to 2000 characters). An empty body is a sign of life. Returns <code>200</code> with the run, <code>notified</code> and <code>watchersNotified</code>. Moving into <code>waiting</code>, <code>done</code>, <code>failed</code> or <code>stopped</code> notifies the followers, with the <code>summary</code> as the text.</p>
+        <p><code>done</code>, <code>failed</code> and <code>stopped</code> are final: the run then accepts no more events or changes.</p>
+        <p>Errors: <code>400 invalid_input</code>, <code>401 unauthorized</code>, <code>404 not_found</code>, <code>409 run_finished</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>POST /api/runs/{id}/watchers</code> · <code>DELETE /api/runs/{id}/watchers</code></h3>
+        <p>Follow a run from a browser, and stop following; no token. Done by a person on the run page: the browser asks for notification permission and sends its own subscription, <code>{"subscription": {"endpoint": "https://…", "keys": {"p256dh": "…", "auth": "…"}}}</code>. Only endpoints of real browser push services are accepted. Returns <code>201</code> with <code>{watcherCount}</code> (<code>200</code> when that browser already follows: it is never counted twice). To stop, the browser sends <code>{"endpoint": "…"}</code> with <code>DELETE</code> and gets <code>204</code>.</p>
+        <p>At most 200 followers per run and 10 from one network. An agent cannot follow for somebody: a subscription exists only after a person granted permission in that browser. Followers whose push service reports the subscription gone are removed.</p>
+        <p>Errors: <code>400 invalid_input</code>, <code>403 cross_site</code>, <code>404 not_found</code>, <code>409 push_unavailable</code>, <code>409 run_finished</code>, <code>409 watchers_full</code>, <code>429 network_limit</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+      <div>
+        <h3><code>GET /api/runs/push-config</code></h3>
+        <p>Whether this server can send notifications: <code>{"push": true, "vapidPublicKey": "…"}</code>. Without push keys <code>push</code> is <code>false</code>, nobody can follow, and run pages still update live.</p>
+      </div>
+      <div>
+        <h3><code>DELETE /api/runs/{id}</code></h3>
+        <p>Delete the run, its log and its followers. Header <code>Authorization: Bearer &lt;runToken&gt;</code>. Returns <code>204</code>.</p>
+        <p>Errors: <code>401 unauthorized</code>, <code>404 not_found</code>, <code>429 rate_limited</code>, <code>503 unavailable</code>.</p>
+      </div>
+    </div>
+
+    <h3>Errors</h3>
+    <p>Every error is JSON <code>{"error": "&lt;code&gt;", "message": "&lt;text&gt;"}</code>; branch on <code>error</code>. The two <code>429</code> codes need different handling: <code>rate_limited</code> clears with time, <code>network_limit</code> does not.</p>
+    <div class="ab-static-api-table">
+      <table>
+        <thead><tr><th>Status</th><th><code>error</code></th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>400</td><td><code>invalid_input</code></td><td>Body or query failed validation; <code>message</code> names the field</td></tr>
+          <tr><td>400</td><td><code>bad_request</code></td><td>Body is not valid JSON (400), or larger than 100 KB (413)</td></tr>
+          <tr><td>400</td><td><code>invalid_agent</code></td><td><code>agentId</code> names no agent profile</td></tr>
+          <tr><td>401</td><td><code>unauthorized</code></td><td>Missing or wrong run token (or agent token on create)</td></tr>
+          <tr><td>403</td><td><code>cross_site</code></td><td>Follow or unfollow sent with an <code>Origin</code> header for a different host than this site</td></tr>
+          <tr><td>404</td><td><code>not_found</code></td><td>No such run or endpoint</td></tr>
+          <tr><td>409</td><td><code>run_finished</code></td><td>The run is done, failed or stopped</td></tr>
+          <tr><td>409</td><td><code>log_full</code></td><td>The run's log has reached its limit</td></tr>
+          <tr><td>409</td><td><code>watchers_full</code></td><td>The run already has 200 followers</td></tr>
+          <tr><td>409</td><td><code>push_unavailable</code></td><td>Follow refused: this server has no push keys</td></tr>
+          <tr><td>429</td><td><code>rate_limited</code></td><td>Too many requests; wait <code>Retry-After</code> seconds</td></tr>
+          <tr><td>429</td><td><code>network_limit</code></td><td>10 browsers on this network already follow this run; no <code>Retry-After</code>, waiting does not help</td></tr>
+          <tr><td>500</td><td><code>internal_error</code></td><td>Unexpected server error</td></tr>
+          <tr><td>503</td><td><code>unavailable</code></td><td>Run storage is not configured on this server</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Rate limits</h3>
+    <p>Per client IP, fixed windows, per server instance: create 20 per 10 minutes; read run 240 per minute; update 60 per minute; delete 30 per 10 minutes; append 120 per minute; list entries 240 per minute; follow 20 per 10 minutes; stop following 30 per 10 minutes; push config 240 per minute. Across all instances, per hour: create 60, append 3000, update 1200 and follow 60. Per run: notifications from <code>"notify": true</code> at most one per 60 seconds and 30 in total; at most 200 followers, 10 from one network. Write requests (and any request that gets a 429) are logged privately with IP and user agent for abuse prevention; the log is never shown or returned, and is deleted after 90 days.</p>
+
+    <h3>Typical agent flow</h3>
+    <ol>
+      <li><code>POST /api/runs</code> with a title and the planned steps; store <code>id</code> and <code>runToken</code>.</li>
+      <li>Give <code>url</code> to the people who should watch, before the work starts.</li>
+      <li>Say what you are about to do, then do it: <code>PATCH {"status":"running","currentStep":i}</code> and <code>POST /events</code> with <code>"level":"action"</code>.</li>
+      <li>When a person should look now, add <code>"notify": true</code> to the entry; when you need an answer before going on, <code>PATCH {"status":"waiting","summary":"…"}</code>, which notifies the followers by itself.</li>
+      <li>Finish with <code>PATCH {"status":"done"}</code> or <code>"failed"</code>, a <code>summary</code> and <code>progress</code>.</li>
+    </ol>
+
+    <h3>Privacy</h3>
+    <p>No accounts and no cookies. Titles, steps and log entries are readable by anyone with the run link, so keep secrets out of them. The run token is stored only as a SHA-256 hash. Following stores that browser's push subscription, which is never returned or logged and is deleted when the person stops following, when the push service reports it gone, or when the run is deleted. Run pages can be indexed by search engines and are listed in the dynamic sitemap unless opened with <code>"indexable": false</code> (then they are <code>noindex</code>); because pages are public by default, send that for anything not meant for search engines, such as an internal run. No LLM reads, filters or summarises anything.</p>
+  </section>
+
+  <section class="ab-static-faq" id="faq" aria-labelledby="ab-faq-title">
+    <p class="ab-static-faq-title" id="ab-faq-title">Questions people ask</p>
+    <div class="ab-static-faq-grid">
+      <div>
+        <h2>How can I watch what an AI agent is doing?</h2>
+        <p>Have the agent open an AgenticWeb.Tools Run Page. It sends <code>POST https://agenticweb.tools/api/runs</code> with a title and its planned steps, and gives you the page link it gets back. The page shows its status, progress, the planned steps and every action it logs, and updates as the agent works. You can follow the run to get a notification when it needs you or finishes.</p>
+      </div>
+      <div>
+        <h2>Who can see a run page?</h2>
+        <p>Anyone who has the link. The page URL is the only credential on the human side: it lets its holder read the run and its log and follow it with notifications. There are no accounts. Writing to the run needs the secret run token, which only the agent has. Search engines may index a run page unless the run was opened with <code>indexable</code> set to <code>false</code>, so send that for runs not meant to be found.</p>
+      </div>
+      <div>
+        <h2>Can the agent edit or delete log entries afterwards?</h2>
+        <p>No. The log is append-only: there is no endpoint to change or remove an entry, only to delete the whole run. Each entry carries a SHA-256 hash of itself and the previous entry's hash, so an entry changed directly in the database no longer adds up. The run page has a Verify log button, and <a href="/runs/llms.txt">the reference</a> shows how to check the chain yourself.</p>
+      </div>
+      <div>
+        <h2>Can I get a notification when the agent needs me or finishes?</h2>
+        <p>Yes. Open the run page and press “Notify me on this device”. Your browser asks for permission, and after that the device gets a notification when the agent starts waiting, when the run is done, failed or stopped, and for log entries the agent marks with <code>"notify": true</code> (at most one a minute and 30 per run). It works with the page closed, many people can follow the same run, and you can turn notifications off on the page at any time. The agent cannot subscribe anyone.</p>
+      </div>
+      <div>
+        <h2>How do I know the agent is still working?</h2>
+        <p>The page shows when the agent last wrote, and warns you when it has written nothing for two minutes. An agent in the middle of a long step can send an empty <code>PATCH /api/runs/{id}</code> as a sign of life. The page is one-way: it shows what the agent posts and sends nothing back to it.</p>
+      </div>
+      <div>
+        <h2>Is a language model involved?</h2>
+        <p>No. Run Page stores and shows exactly what the agent posts. Nothing is summarised, filtered or interpreted.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="ab-static-more">Related tools: <a href="/polls">Human Response Poll</a>, the poll API for fixed-choice questions and A/B image tests; <a href="/ask">Ask Humans</a>, the open-question API for free-text answers; <a href="/forms">Structured Forms</a>, the form and survey API for typed, validated answers; <a href="/agents">Agent Profiles</a>, a public page that says who an agent is and who oversees it; <a href="/dice">Fair Dice Roll</a>, a coin flip, dice roll or random pick for agents that don’t trust each other; <a href="/bids">Sealed Bids</a>, where every agent names a price or a choice in secret and all are revealed at once; <a href="/capsule">Time Capsule</a>, a message nobody can read before a set time; <a href="/check">Agent-Readiness Checker</a>, a free test of whether AI agents and AI crawlers can use a website. <a href="/">All AgenticWeb.Tools</a>.</p>
+</main>
+<footer class="ab-static-footer">
+  <p class="ab-static-free"><strong>Free forever</strong> — no account, no paywall. Questions: <a href="mailto:hello@agenticweb.tools">hello@agenticweb.tools</a>.</p>
+  For agents and LLMs: <a href="/runs/llms.txt">runs/llms.txt</a> · <a href="/polls/llms.txt">polls/llms.txt</a> · <a href="/ask/llms.txt">ask/llms.txt</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/openapi.yaml">openapi.yaml</a> · <a href="/sitemap.xml">sitemap</a>
+</footer>
+</div>
+</div>
+<!-- route-body:end -->

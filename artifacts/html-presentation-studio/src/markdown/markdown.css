@@ -1,0 +1,131 @@
+/* Markdown to Word / PDF: the /markdown page. Palette and type follow .tools-home (index.css) and site.css. */
+.md-intro { max-width:760px;margin-bottom:26px; }
+.md-intro p { max-width:640px;margin-bottom:0; }
+
+.md-bench { position:relative;display:grid;gap:14px;padding:18px;border:1px solid #e1d7cd;border-radius:12px;background:#fffdf8;box-shadow:0 18px 50px #392d3d14; }
+.md-bench.is-dropping { border-color:#df6545;box-shadow:0 0 0 3px #df654526,0 18px 50px #392d3d14; }
+.md-drop-hint { position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#fff4ecf2;color:#9e4a33;font-size:15px;font-weight:700;text-align:center;pointer-events:none; }
+
+.md-toolbar { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px; }
+.md-toolbar-group { display:flex;flex-wrap:wrap;align-items:center;gap:8px; }
+.md-tool { display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #e1d1c4;border-radius:6px;background:#fffaf2;color:#302832;font-size:12px;font-weight:700;transition:background .15s,border-color .15s; }
+.md-tool:hover:not(:disabled) { border-color:#d77a5a;background:#fff3e8; }
+.md-tool:focus-visible,.md-message button:focus-visible,.md-images button:focus-visible { outline:3px solid #e98565;outline-offset:2px; }
+.md-tool:disabled,.md-bench .site-button:disabled { opacity:.5;cursor:not-allowed; }
+
+/* Editor and preview side by side, the same height; they stack on narrow screens. */
+.md-panes { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px; }
+.md-pane { min-width:0;display:grid;grid-template-rows:auto 1fr;gap:7px; }
+.md-pane-label,.md-field > span,.md-options legend { display:flex;align-items:baseline;gap:8px;color:#5b4f55;font-size:11px;font-weight:700; }
+.md-pane-label em,.md-field em,.md-options legend em { margin-left:auto;color:#a0939a;font:400 10px 'Space Mono',monospace;font-style:normal;text-align:right; }
+.md-editor,.md-preview { width:100%;height:clamp(340px,62vh,720px);border:1px solid #e1d4c9;border-radius:8px;background:#fff; }
+.md-editor { display:block;padding:14px;resize:vertical;color:#302832;font:13px/1.6 'Space Mono',ui-monospace,Consolas,monospace;tab-size:2;transition:border-color .15s,box-shadow .15s; }
+.md-editor:focus,.md-field input:focus,.md-field select:focus { outline:none;border-color:#d77a5a;box-shadow:0 0 0 3px #df654522; }
+.md-preview { display:block; }
+.md-preview:focus-visible { outline:3px solid #e98565;outline-offset:2px; }
+
+.md-note { display:flex;align-items:flex-start;gap:7px;margin:0;color:#8a7d82;font-size:11px;line-height:1.6; }
+.md-note svg { flex:none;margin-top:3px;color:#b9563c; }
+.md-status { display:grid;gap:8px; }
+.md-status:empty { display:none; }
+.md-message { display:flex;align-items:flex-start;gap:10px;margin:0;padding:10px 12px;border:1px solid #e7d9cd;border-radius:6px;background:#fffaf2;color:#5b4f55;font-size:12px;line-height:1.55; }
+.md-message > span { flex:1;min-width:0; }
+.md-message.error { border-color:#efc2b5;background:#fdf0eb;color:#9b3b24; }
+.md-message.info { border-color:#cfe2d3;background:#eef6f0;color:#3c6b4a; }
+.md-message button { flex:none;width:24px;height:24px;display:grid;place-items:center;margin:-2px -4px 0 auto;border:0;border-radius:4px;background:none;color:inherit;opacity:.75; }
+.md-message button:hover { opacity:1;background:#00000010; }
+.md-message b { color:#302832;overflow-wrap:anywhere; }
+
+.md-images { list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px; }
+.md-images li { max-width:100%;display:flex;align-items:center;gap:9px;padding:6px 6px 6px 8px;border:1px solid #e7d9cd;border-radius:8px;background:#fff; }
+.md-images img { width:34px;height:34px;flex:none;object-fit:contain;border-radius:4px;background:#f7f1ea; }
+.md-images span { min-width:0;display:grid;color:#302832;font-size:11px;font-weight:700;overflow-wrap:anywhere; }
+.md-images small { color:#a0939a;font:400 10px 'Space Mono',monospace; }
+.md-images button { flex:none;width:28px;height:28px;display:grid;place-items:center;border:1px solid #e7d9cd;border-radius:6px;background:#fffaf2;color:#8d6a5e; }
+.md-images button:hover { border-color:#d77a5a;color:#b9563c; }
+
+.md-options { min-width:0;margin:0;padding:16px 0 0;border:0;border-top:1px solid #efe5dc;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px; }
+.md-options legend { float:left;width:100%;grid-column:1 / -1;padding:0;margin-bottom:2px;color:#302832;font-size:12px; }
+.md-field { min-width:0;display:grid;gap:6px; }
+.md-field-wide { grid-column:span 2; }
+.md-field input,.md-field select { width:100%;min-height:40px;padding:0 10px;border:1px solid #e1d4c9;border-radius:6px;background:#fff;color:#302832;font-size:13px;transition:border-color .15s,box-shadow .15s; }
+.md-check { grid-column:1 / -1;display:flex;align-items:flex-start;gap:9px;color:#5b4f55;font-size:12px;line-height:1.55; }
+.md-check input { width:16px;height:16px;flex:none;margin-top:2px;accent-color:#df6545; }
+.md-check code,.md-filename code { padding:1px 4px;border-radius:3px;background:#f2e5da;color:#8d4632;font:11px 'Space Mono',monospace;overflow-wrap:anywhere; }
+.md-filename { grid-column:1 / -1;margin:0;color:#8a7d82;font-size:11px;line-height:1.7; }
+
+/* The frame handed to the print dialog. Kept in the layout (a display:none frame prints blank in some browsers) but out of sight. */
+.md-print-frame { position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none; }
+
+/* Style picker, accent colour */
+.md-style-pick { display:inline-flex;align-items:center;gap:8px;color:#5b4f55;font-size:11px;font-weight:700; }
+.md-style-pick select { min-height:40px;padding:0 8px;border:1px solid #e1d1c4;border-radius:6px;background:#fffaf2;color:#302832;font-size:12px;font-weight:700; }
+.md-style-pick select:focus-visible { outline:3px solid #e98565;outline-offset:2px; }
+.md-tool[aria-pressed="true"] { border-color:#d77a5a;background:#ffe9d9;color:#9e4a33; }
+.md-style-blurb { grid-column:1 / -1;margin:0;color:#766a6d;font-size:12px;line-height:1.6; }
+.md-style-blurb b { color:#302832; }
+.md-accent { display:flex;align-items:center;gap:8px; }
+.md-accent input[type=color] { width:52px;min-height:40px;padding:3px;flex:none;cursor:pointer; }
+/* The wrappers that make the rest of the page inert in full screen must not change its layout. */
+.md-outside { display:contents; }
+
+@media (max-width:900px) {
+  .md-panes { grid-template-columns:1fr; }
+  .md-editor,.md-preview { height:clamp(260px,46vh,520px); }
+  .md-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:650px) {
+  .md-bench { padding:14px; }
+  .md-toolbar-group { width:100%; }
+  .md-export .site-button { flex:1 1 auto; }
+  /* 16px stops phone browsers zooming the page when a field is focused. */
+  .md-editor,.md-field input,.md-field select { font-size:16px; }
+  .md-tool { min-height:44px; }
+  .md-bench .site-button { min-height:44px; }
+  .md-pane-label em,.md-field em,.md-options legend em { display:none; }
+  .md-options { grid-template-columns:1fr; }
+  .md-field-wide { grid-column:auto; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .md-tool,.md-editor,.md-field input,.md-field select { transition:none; }
+}
+
+/* Full-screen mode: a document viewer. The same fixed, full-viewport layout serves the Fullscreen API and the
+   browsers without it. One row of controls, then the preview as a sheet of paper on a neutral desk (the sheet
+   itself is drawn by the preview document, see markdownHtml.ts); the editor opens beside it, the options over it. */
+.md-bench.is-viewer {
+  position:fixed;inset:0;z-index:90;width:100%;height:100%;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+  gap:0;padding:0;border:0;border-radius:0;background:#e4e1dc;box-shadow:none;
+}
+.is-viewer .md-toolbar { grid-row:1;flex-wrap:nowrap;gap:10px;padding:8px 12px;overflow-x:auto;border-bottom:1px solid #d9cfc5;background:#fffdf8; }
+.is-viewer .md-toolbar-group { width:auto;flex:none;flex-wrap:nowrap; }
+.is-viewer .md-export .site-button { flex:none; }
+.is-viewer:not(.editor-open) .md-input-group { display:none; }
+.is-viewer .md-panes { grid-row:2;grid-column:1;min-height:0;grid-template-columns:minmax(0,1fr);gap:0; }
+.is-viewer.editor-open .md-panes { grid-template-columns:minmax(300px,36%) minmax(0,1fr); }
+.is-viewer .md-pane { min-height:0;grid-template-rows:minmax(0,1fr);gap:0; }
+.is-viewer .md-pane-label { position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap; }
+.is-viewer .md-editor-pane { display:none; }
+.is-viewer.editor-open .md-editor-pane { display:grid;border-right:1px solid #d9cfc5; }
+.is-viewer .md-editor,.is-viewer .md-preview { height:100%;border:0;border-radius:0; }
+.is-viewer .md-editor { resize:none; }
+.is-viewer .md-editor:focus { box-shadow:inset 0 0 0 2px #df654566; }
+.is-viewer .md-preview { background:#e4e1dc; }
+.is-viewer .md-note,.is-viewer .md-images { display:none; }
+.is-viewer .md-status { grid-row:2;grid-column:1;z-index:4;align-self:end;justify-self:center;width:min(560px,calc(100% - 24px));margin-bottom:14px;pointer-events:none; }
+.is-viewer .md-message { pointer-events:auto;box-shadow:0 10px 28px #1d152333; }
+.is-viewer .md-options { display:none; }
+.is-viewer.options-open .md-options {
+  grid-row:2;grid-column:1;z-index:5;align-self:start;justify-self:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  width:min(440px,calc(100% - 20px));max-height:calc(100% - 20px);margin:10px;padding:16px;overflow:auto;
+  border:1px solid #e1d7cd;border-radius:10px;background:#fffdf8;box-shadow:0 18px 50px #392d3d33;
+}
+.is-viewer .md-drop-hint { border-radius:0; }
+@media (max-width:900px) {
+  /* No room for two columns: the editor takes the place of the document until it is closed again. */
+  .is-viewer.editor-open .md-panes { grid-template-columns:minmax(0,1fr); }
+  .is-viewer.editor-open .md-preview-pane { display:none; }
+  .is-viewer.editor-open .md-editor-pane { border-right:0; }
+  .is-viewer.options-open .md-options { grid-template-columns:1fr; }
+  .is-viewer.options-open .md-field-wide { grid-column:auto; }
+}

@@ -1,0 +1,101 @@
+/* Shared pieces for the public site pages (catalog, polls, 404). Palette and type follow .tools-home. */
+.site-brand-link { color:inherit; text-decoration:none; }
+/* The AgenticWeb.Tools mark (src/site/LogoMark.tsx), in the site header and the editors' top bars. */
+.site-logo-mark,.brand-logo-mark { display:block; flex:none; border-radius:8px; }
+.site-brand-link:focus-visible { outline:3px solid #e98565; outline-offset:4px; border-radius:6px; }
+.tools-home-content.site-narrow { max-width:820px; }
+.site-title { margin:0;color:#302832;font:400 clamp(40px,5vw,60px)/1 'Instrument Serif',Georgia,serif;letter-spacing:-.05em; }
+.site-title em { color:#cb6246; }
+.site-lede { max-width:520px;margin:16px 0 28px;color:#756b70;font-size:14px;line-height:1.7; }
+.site-button {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 16px;
+  border:1px solid #c95a3e;border-radius:6px;background:#df6545;color:#fffaf2;font-size:12px;font-weight:700;
+  text-decoration:none;box-shadow:inset 0 1px #ffffff40;transition:background .18s,transform .18s;
+}
+.site-button:hover:not(:disabled) { background:#e8714f;transform:translateY(-1px); }
+.site-button:focus-visible { outline:3px solid #e98565;outline-offset:3px; }
+.site-button.secondary { border-color:#e1d1c4;background:#fffaf2;color:#302832;box-shadow:none; }
+.site-button.secondary:hover:not(:disabled) { background:#fff3e8;border-color:#d77a5a; }
+.route-loading { min-height:100dvh;background:#f5f1e9; }
+
+/* Free forever + contact email */
+.site-footer { margin-top:28px; }
+/* Links between the tools, on every public page */
+.site-tools-nav { display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-bottom:14px;font-size:12px;line-height:1.5; }
+.site-tools-nav span { color:#766a6d;font:700 9px 'Space Mono',monospace;letter-spacing:.1em; }
+.site-tools-nav a { color:#9e4a33;font-weight:700;text-decoration:none; }
+.site-tools-nav a:hover { text-decoration:underline; }
+.site-tools-nav a:focus-visible { outline:3px solid #e98565;outline-offset:2px;border-radius:3px; }
+.site-footer .tools-home-footer { margin-top:16px; }
+.site-support {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;
+  border:1px solid #e6d8cc;border-radius:9px;background:#fffaf2;
+}
+.site-support p { margin:0;color:#766a6d;font-size:12px;line-height:1.55; }
+.site-support b { color:#302832; }
+.support-link {
+  flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:99px;
+  font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .18s,border-color .18s,transform .18s;
+}
+.support-link:focus-visible { outline:3px solid #e98565;outline-offset:3px; }
+.support-light { border:1px solid #e9c9b8;background:#fff3e8;color:#9e4a33; }
+.support-light:hover { background:#ffe9d9;border-color:#d77a5a;transform:translateY(-1px); }
+.support-dark { height:34px;min-height:0;border:1px solid #5b5060;background:#37303e;color:#f3e2d8; }
+.support-dark:hover { background:#494050;border-color:#e88368; }
+.support-dark svg { color:#f0aa84; }
+.support-free { color:inherit;opacity:.8;font-weight:600; }
+.support-dot { opacity:.5; }
+@media (max-width:1180px) {
+  .support-dark .support-free,.support-dark .support-dot { display:none; }
+}
+@media (max-width:650px) {
+  .site-support { flex-direction:column;align-items:flex-start; }
+  .support-dark .support-cta { display:none; }
+  .support-dark { padding:0 9px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .support-link { transition:none; }
+}
+
+/* Catalog: several tools per category */
+.tool-link-stack { margin-top:auto;padding-top:14px;display:grid;gap:8px;position:relative;z-index:1; }
+a.human-tool-link { text-decoration:none; }
+/* Doubled class: index.css loads after this file and its .human-tool-link rules would otherwise win. */
+.human-tool-link.agent-tool-link { border-color:#ffffff24;background:#ffffff0d;color:#f7f1e9; }
+.human-tool-link.agent-tool-link:hover { border-color:#e8a582;background:#ffffff17; }
+.human-tool-link.agent-tool-link .human-tool-icon { background:#ffffff14;color:#f0aa84; }
+.human-tool-link.agent-tool-link .human-tool-copy small { color:#cfc4c1; }
+.human-tool-link.agent-tool-link > svg { color:#e8a582; }
+/* Ten tools: the one-line blurbs wrap instead of being cut, and read at a comfortable size on a phone. (Selectors
+   carry .tool-link-stack so they win over the .human-tool-* rules in index.css, which loads later.) */
+.tool-link-stack .human-tool-link { margin-top:0; }
+.tool-link-stack .human-tool-copy strong { display:flex;align-items:center;gap:7px;overflow:visible;white-space:normal;font-size:12px;line-height:1.3; }
+.tool-link-stack .human-tool-copy small { font-size:10.5px;line-height:1.45;overflow-wrap:anywhere; }
+.tool-link-tag { flex:none;padding:1px 5px;border:1px solid #e2c9b9;border-radius:99px;color:#a9533c;font:700 8px 'Space Mono',monospace;font-style:normal;letter-spacing:.06em; }
+.agent-tool-link .tool-link-tag { border-color:#ffffff38;color:#f0aa84; }
+@media (min-width:1100px) {
+  /* Wide screens: two columns of links per card, so ten tools don't push the footer far below the fold. */
+  .tool-link-stack { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tool-link-stack .human-tool-link:last-child:nth-child(odd) { grid-column:1 / -1; }
+}
+@media (max-width:560px) {
+  .tool-link-stack .human-tool-link { min-height:60px;padding:10px 11px; }
+  .tool-link-stack .human-tool-copy strong { font-size:13px; }
+  .tool-link-stack .human-tool-copy small { font-size:12px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-button { transition:none; }
+}
+
+/* Header: the edition label and the Feedback link (an email to the contact address) */
+.site-header-side { display:flex;align-items:center;gap:14px;min-width:0; }
+.site-feedback { flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1px solid #e9c9b8;border-radius:99px;background:#fff3e8;color:#9e4a33;font-size:12px;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s; }
+.site-feedback:hover { background:#ffe9d9;border-color:#d77a5a; }
+.site-feedback:focus-visible { outline:3px solid #e98565;outline-offset:3px; }
+@media (max-width:560px) {
+  .site-header-side { gap:8px; }
+  .site-feedback { min-height:30px;padding:0 10px;font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-feedback { transition:none; }
+}

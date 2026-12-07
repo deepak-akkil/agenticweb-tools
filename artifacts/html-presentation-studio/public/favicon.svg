@@ -1,0 +1,7 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- AgenticWeb.Tools "Both sides": an agent (square) and a human (circle) on one bench. -->
+  <rect width="64" height="64" rx="14" fill="#DF6545"/>
+  <rect x="12" y="15" width="17" height="17" rx="3.5" fill="#302832"/>
+  <circle cx="44" cy="23.5" r="9" fill="#FFF8F0"/>
+  <path d="M9 42.5H55M16.5 42.5V51M47.5 42.5V51" stroke="#FFF8F0" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

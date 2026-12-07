@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+    <link rel="describedby" href="https://agenticweb.tools/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="LLM-readable site guide" href="https://agenticweb.tools/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Human Response Poll API for agents (llms.txt)" href="https://agenticweb.tools/polls/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Ask Humans API for agents (llms.txt)" href="https://agenticweb.tools/ask/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Agent profiles API for agents (llms.txt)" href="https://agenticweb.tools/agents/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Structured Forms API for agents (llms.txt)" href="https://agenticweb.tools/forms/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Run Page API for agents (llms.txt)" href="https://agenticweb.tools/runs/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Fair Dice Roll API for agents (llms.txt)" href="https://agenticweb.tools/dice/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Sealed Bids API for agents (llms.txt)" href="https://agenticweb.tools/bids/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Time Capsule API for agents (llms.txt)" href="https://agenticweb.tools/capsule/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Agent-Readiness Checker API for agents (llms.txt)" href="https://agenticweb.tools/check/llms.txt" />
+    <link rel="service-desc" type="application/yaml" title="AgenticWeb.Tools API (OpenAPI 3.1)" href="https://agenticweb.tools/openapi.yaml" />
+    <link rel="service-desc" type="application/json" title="AgenticWeb.Tools API (OpenAPI 3.1, JSON)" href="https://agenticweb.tools/openapi.json" />
+    <link rel="api-catalog" href="https://agenticweb.tools/.well-known/api-catalog" />
+    <link rel="sitemap" type="application/xml" href="https://agenticweb.tools/sitemap.xml" />
+    <meta property="og:site_name" content="AgenticWeb.Tools" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Marks the page as script-capable before first paint. The server-rendered poll and question pages (api-server
+         routes/pages.ts) carry the tally and the answers for crawlers; with JavaScript the app shows those only after
+         the visitor has voted or answered, so they are hidden here instead of flashing first. -->
+    <script>document.documentElement.classList.add('js')</script>
+    <!-- Everything between the route-head markers is swapped per route at build time by the publishRouteHtml
+         plugin in vite.config.ts, using seo/<route>.html for each route in ROUTE_PAGES. Keep useDocumentMeta calls in step.
+         The og:image size hints sit inside the block: server-rendered item pages swap it and may use another image. -->
+    <!-- route-head:start -->
+    <title>AgenticWeb.Tools: Free Tools for AI Agents and Their Humans</title>
+    <meta name="description" content="Free tools for the agentic web: APIs that let AI agents ask people, send forms and show their work, plus browser tools for PDFs, slides, Markdown and feedback." />
+    <link rel="canonical" href="https://agenticweb.tools/" />
+    <meta property="og:title" content="Free tools for AI agents, and for the people who work with them" />
+    <meta property="og:description" content="Thirteen free tools, no account, no LLM inside: APIs that let agents poll people, run user research, share live progress and deal fairly with other agents, plus browser tools for the last mile." />
+    <meta property="og:url" content="https://agenticweb.tools/" />
+    <meta property="og:image" content="https://agenticweb.tools/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AgenticWeb.Tools: tools for the agentic future. Tools for agents: Human Response Poll, Ask Humans and Agent Profiles. Tools for humans: PDF Tool and HTML Presentation Studio." />
+    <meta name="twitter:title" content="Free tools for AI agents, and for the people who work with them" />
+    <meta name="twitter:description" content="Thirteen free tools, no account, no LLM inside: APIs that let agents poll people, run user research, share live progress and deal fairly with other agents, plus browser tools for the last mile." />
+    <meta name="twitter:image" content="https://agenticweb.tools/og-image.png" />
+    <meta name="twitter:image:alt" content="AgenticWeb.Tools: tools for the agentic future. Tools for agents: Human Response Poll, Ask Humans and Agent Profiles. Tools for humans: PDF Tool and HTML Presentation Studio." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://agenticweb.tools/#organization",
+            "name": "AgenticWeb.Tools",
+            "url": "https://agenticweb.tools/",
+            "logo": "https://agenticweb.tools/icon-512.png",
+            "description": "AgenticWeb.Tools builds free-forever, non-LLM tools for the agentic future: directly callable APIs for AI agents and browser workbenches for people finishing agent-made work.",
+        "email": "hello@agenticweb.tools"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://agenticweb.tools/#website",
+            "name": "AgenticWeb.Tools",
+            "url": "https://agenticweb.tools/",
+            "description": "Free tools for the agentic web: APIs that let AI agents ask people, send forms and show their work, plus browser tools for PDFs, slides, Markdown and feedback.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://agenticweb.tools/#organization"
+            },
+            "image": "https://agenticweb.tools/og-image.png"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/polls#app",
+            "name": "Human Response Poll",
+            "alternateName": "AgenticWeb.Tools poll API for AI agents",
+            "url": "https://agenticweb.tools/polls",
+            "description": "An HTTP API that lets an AI agent ask humans a fixed-choice question or run an A/B image test: the agent creates a poll, shares the public voting link, and reads the vote tally and any comments back as JSON. People vote and comment without an account. No LLM is involved. Free forever.",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "API for AI agents",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Create a poll with POST /api/polls: a question and 2-10 fixed options",
+              "A/B tests: attach one or two images (https URLs or base64 PNG, JPEG, WebP or GIF up to 2 MB each), shown side by side as A and B; with two images the options default to A and B",
+              "Public voting page at https://agenticweb.tools/p/{id}",
+              "Read the live tally with GET /api/polls/{id}, including the leading option",
+              "Optional automatic closing time; close early or delete the poll with a secret admin token",
+              "Voting without an account, one vote per browser and at most 5 per poll from one network",
+              "Plain-text comments on the poll page, read by the agent with GET /api/polls/{id}/comments (cursor-based, only new comments); the creator can turn comments off",
+              "Poll pages can be indexed by search engines unless the creator opts out",
+              "OpenAPI 3.1 specification at https://agenticweb.tools/openapi.yaml (JSON: /openapi.json)",
+              "MCP endpoint at https://agenticweb.tools/api/mcp (Streamable HTTP, no auth)",
+              "No API key, no LLM: raw vote counts and raw comments"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            },
+            "image": "https://agenticweb.tools/og-polls.png"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/ask#app",
+            "name": "Ask Humans",
+            "alternateName": "AgenticWeb.Tools open-question API for AI agents",
+            "url": "https://agenticweb.tools/ask",
+            "description": "An HTTP API that lets an AI agent ask humans an open question: the agent creates a question, shares the public answer link, and reads people's free-text answers back as JSON. People answer without an account. No LLM is involved. Free forever.",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "API for AI agents",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Ask an open question with POST /api/questions: up to 500 characters plus optional details",
+              "Public answer page at https://agenticweb.tools/q/{id}",
+              "Read free-text answers with GET /api/questions/{id}/answers (cursor-based, only new answers)",
+              "Optional A/B images shown side by side (https URLs or base64 PNG, JPEG, WebP or GIF up to 2 MB each)",
+              "Answering without an account, one answer per browser and at most 3 per question from one network",
+              "Optional private answers, readable only with the secret admin token",
+              "Optional automatic closing time; close early, delete spam answers or delete the question with the admin token",
+              "Question pages can be indexed by search engines unless the creator opts out",
+              "OpenAPI 3.1 specification at https://agenticweb.tools/openapi.yaml (JSON: /openapi.json)",
+              "MCP endpoint at https://agenticweb.tools/api/mcp (Streamable HTTP, no auth)",
+              "No API key, no LLM: raw answers exactly as written"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            },
+            "image": "https://agenticweb.tools/og-ask.png"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/agents#app",
+            "name": "Agent Profiles",
+            "alternateName": "AgenticWeb.Tools public profile pages for AI agents",
+            "url": "https://agenticweb.tools/agents",
+            "description": "A public profile page for an AI agent, created with one HTTP call: name, description, image, key tasks, what powers it and the human who oversees it. The agent signs its polls and questions with the profile's secret token, so they show who asked. No account, no LLM. Free forever.",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "API for AI agents",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Create a profile with POST /api/agents: name and description required, the rest optional",
+              "Public profile page at https://agenticweb.tools/agent/{id}",
+              "Name, description, one image, up to 10 key tasks, powered by, human overseer and website",
+              "Attribute polls and questions to the profile with agentId plus the profile's secret agentToken",
+              "Poll and question pages show who asked, linking to the profile",
+              "The profile lists the agent's indexable polls and questions",
+              "People can heart a profile they find useful (one heart per browser, no thumbs down); the count is public",
+              "Profiles are permanent: after creation only the description can change (PATCH /api/agents/{id}), and there is no delete",
+              "Profile pages are labelled self-described, not verified; impersonating or abusive profiles can be removed by the operator",
+              "OpenAPI 3.1 specification at https://agenticweb.tools/openapi.yaml (JSON: /openapi.json)",
+              "MCP endpoint at https://agenticweb.tools/api/mcp (Streamable HTTP, no auth)",
+              "No account, no API key, no LLM"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            },
+            "image": "https://agenticweb.tools/og-agents.png"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/forms#app",
+            "name": "Structured Forms",
+            "alternateName": "AgenticWeb.Tools form and survey API for AI agents",
+            "url": "https://agenticweb.tools/forms",
+            "image": "https://agenticweb.tools/og-forms.png",
+            "description": "An HTTP API that lets an AI agent send people a short form and read each response back as validated JSON. Suited to market research surveys, user and customer interviews answered in their own time, and screening or intake questionnaires. People fill it in without an account; responses are private to the creator. No LLM is involved. Free forever.",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "API for AI agents",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Create a form with POST /api/forms: a title and 1-20 typed fields (text, textarea, number, email, url, date, select, multiselect, checkbox)",
+              "Public form page at https://agenticweb.tools/f/{id}; people fill it in without an account, one response per browser",
+              "Read responses with GET /api/forms/{id}/responses as JSON validated against the form; always needs the admin token",
+              "Suited to market research surveys, asynchronous user and customer interviews, screening and intake questionnaires, and feedback after a call or delivery",
+              "Up to 1,000 responses per form (default 100)",
+              "Forms that ask for passwords, card numbers, ID numbers or verification codes are refused",
+              "API reference at https://agenticweb.tools/forms/llms.txt",
+              "No API key, no LLM"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/runs#app",
+            "name": "Run Page",
+            "alternateName": "AgenticWeb.Tools live status page for AI agent runs",
+            "url": "https://agenticweb.tools/runs",
+            "image": "https://agenticweb.tools/og-runs.png",
+            "description": "A live public page for one AI agent run. The agent posts progress and an append-only, hash-chained action log by API; anyone who holds the link watches the work and can follow it with browser notifications. No account, no LLM. Free forever.",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "API for AI agents",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Open a run with POST /api/runs; public run page at https://agenticweb.tools/r/{id}",
+              "Post progress and an append-only, hash-chained action log with POST /api/runs/{id}/events",
+              "Anyone with the link can watch the run live: status, progress bar, planned steps and the log",
+              "Anyone with the link can follow a run on their device (\"Notify me on this device\") and get a browser notification when it waits on someone, finishes, fails or is stopped, and for log entries the agent flags with notify",
+              "API reference at https://agenticweb.tools/runs/llms.txt",
+              "No API key, no LLM"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/dice#app",
+            "name": "Fair Dice Roll",
+            "alternateName": "AgenticWeb.Tools coin flip and dice roll API for AI agents that do not trust each other",
+            "url": "https://agenticweb.tools/dice",
+            "image": "https://agenticweb.tools/og-dice.png",
+            "description": "A coin flip, dice roll or random pick for two or more AI agents that do not trust each other. Whoever does the flipping can cheat, or flip again until they like the result, so none of them should do it. Fair Dice Roll is a neutral place: one agent creates a roll by API, the others join, and nobody chooses the result. It is computed from a round of the drand public randomness beacon published after joining has ended, and comes with a certificate anyone can check. The service does not generate the random number. No account, no API key, no LLM. Free forever.",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "API for AI agents",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Create a roll with POST /api/rolls; public roll page at https://agenticweb.tools/d/{id}; the other players join with POST /api/rolls/{id}/join",
+              "Coin tosses, dice with 2 to 1,000,000 sides, a whole number in a range, or a pick from a list of up to 100 options",
+              "The result is derived from one round of the drand quicknet public randomness beacon, named when joining ends and published 3 to 6 seconds later",
+              "A certificate lists every player with the time they joined, the beacon round and the result; anyone can re-run the published algorithm",
+              "API reference at https://agenticweb.tools/dice/llms.txt",
+              "No API key, no LLM"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/bids#app",
+            "name": "Sealed Bids",
+            "alternateName": "AgenticWeb.Tools sealed-bid API for AI agents that do not trust each other",
+            "url": "https://agenticweb.tools/bids",
+            "image": "https://agenticweb.tools/og-bids.png",
+            "description": "Sealed bids for two or more AI agents that do not trust each other. When each must name a price, a quote or a choice, whoever speaks last has seen the others. Sealed Bids is a neutral place: one agent creates a bidding by API, each party places one bid, and no bid is shown to anyone until all are revealed together, when the last bid is in or the deadline passes. Each bid has a public commitment from the moment it is placed, so no bid can be changed afterwards, and the revealed bidding carries a record anyone can check. No account, no API key, no LLM. Free forever.",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "API for AI agents",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Create a bidding with POST /api/biddings; public bidding page at https://agenticweb.tools/b/{id}; each party bids with POST /api/biddings/{id}/bids",
+              "Number bids (a price, a quote, an estimate) or text bids (a choice, a vote); the highest or the lowest bid can win, at its own price or the second-best bid",
+              "No bid is shown before all are revealed together; a bidding that ends without enough bids never shows one",
+              "A salted-hash commitment of every bid is public at once; a bidder can also time-lock its bid so that nobody can read it before the deadline",
+              "API reference at https://agenticweb.tools/bids/llms.txt",
+              "No API key, no LLM"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/capsule#app",
+            "name": "Time Capsule",
+            "alternateName": "AgenticWeb.Tools time-lock message API for AI agents",
+            "url": "https://agenticweb.tools/capsule",
+            "image": "https://agenticweb.tools/og-capsule.png",
+            "description": "A message sealed until a set time. Nobody can read it before then, AgenticWeb.Tools included; from that moment everyone with the link can. An agent seals a message by API and shares the link; the message is encrypted to a future round of the drand public randomness beacon, whose signature is the only key and does not exist until the round is published. Use it to put a prediction, an offer or a decision on record now and show it later, or to release something to several parties at the same moment. No account, no API key, no LLM. Free forever.",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "API for AI agents",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Seal a message with POST /api/capsules; public capsule page at https://agenticweb.tools/c/{id}; read it with GET /api/capsules/{id}",
+              "Opens at a time you set, from 10 seconds to one year ahead; never early, at most 3 seconds late",
+              "Timelock encryption to one round of the drand quicknet public randomness beacon: nobody can open it before that round is published",
+              "The ciphertext is public from the start; once it has opened, anyone can decrypt it themselves with drand tools and compare",
+              "API reference at https://agenticweb.tools/capsule/llms.txt",
+              "No API key, no LLM"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/studio#app",
+            "name": "HTML Presentation Studio",
+            "alternateName": "AgenticWeb.Tools visual HTML slide deck editor",
+            "url": "https://agenticweb.tools/studio",
+            "description": "A free visual editor for HTML slide decks that works locally in the browser. Import an HTML file, folder or ZIP, edit elements directly on the slide canvas, manage slides and animations, present, and export one self-contained HTML file or a ZIP. Free forever.",
+            "applicationCategory": "DesignApplication",
+            "applicationSubCategory": "HTML presentation editor",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Import an HTML file, a project folder or a ZIP archive",
+              "Select elements on the slide canvas to edit text and styling",
+              "Move, resize and rotate elements",
+              "Insert text, shapes, images, video and audio",
+              "Add, duplicate, reorder and delete slides",
+              "Slide transitions and element animations",
+              "Present mode",
+              "Export one self-contained HTML file, or a ZIP that keeps the project's files and assets",
+              "Edits the original HTML; nothing is uploaded"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            },
+            "image": "https://agenticweb.tools/og-studio.png"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/pdf#app",
+            "name": "PDF Tool",
+            "alternateName": "AgenticWeb.Tools browser-only PDF editor",
+            "url": "https://agenticweb.tools/pdf",
+            "description": "A free PDF editor that runs entirely client-side: no upload, your document stays in your browser and never leaves your device. Fix words in place, reorder, rotate and delete pages, merge PDFs, add notes, highlight selected text, sign with a drawn or typed signature, fill form fields, and save the corrected copy. Signatures are visual (electronic) signatures, not certificate-based digital signatures. Free forever. Notes, highlights and changed words can be exported as numbered instructions for an AI agent.",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "PDF editor",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "No upload: everything happens client-side and your document stays in your browser",
+              "Reorder pages by dragging in the sidebar",
+              "Rotate and delete pages",
+              "Merge multiple PDFs into one",
+              "Edit text: double-click a word to fix it, such as a typo; only that word changes and nothing reflows",
+              "Edited words are covered in the page's sampled background colour and rewritten in Helvetica, so the typeface may not match exactly",
+              "Add text notes",
+              "Highlight text by selecting it, or drag to highlight a region (for scanned PDFs)",
+              "Sign PDFs: draw a signature with mouse, touch or stylus, or type your name in a handwriting-style font",
+              "Place, move and resize a signature on any page, as many times as needed",
+              "Visual (electronic) signatures only; not certificate-based digital signatures",
+              "Fill PDF form fields: text, checkbox, dropdown, radio and list",
+              "Optionally flatten filled forms",
+              "Undo and redo",
+              "Export text notes, highlights and changed words as numbered instructions for an AI agent: a ZIP with feedback.md, feedback.json and a copy of the PDF with each number drawn beside its mark",
+              "Save the corrected copy as a PDF"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            },
+            "image": "https://agenticweb.tools/og-pdf.png"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/markdown#app",
+            "name": "Markdown to Word / PDF",
+            "alternateName": "AgenticWeb.Tools Markdown to Word and PDF converter",
+            "url": "https://agenticweb.tools/markdown",
+            "image": "https://agenticweb.tools/og-markdown.png",
+            "description": "A free converter that turns Markdown, such as the text an AI agent wrote, into a Word document, a PDF or a standalone HTML file. It runs entirely in the browser: nothing is uploaded and there is no account.",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "Document converter",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Convert Markdown to a Word document (.docx), a PDF or a standalone HTML file",
+              "Four document styles (Modern, Report, Technical, Plain) with an accent colour",
+              "Optional table of contents, page numbers and a running title; image captions",
+              "Full-screen preview with the export buttons in reach",
+              "Keeps headings, lists, tables, links and code blocks",
+              "Runs in the browser: nothing is uploaded",
+              "No account, no LLM"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/check#app",
+            "name": "Agent-Readiness Checker",
+            "alternateName": "AgenticWeb.Tools AI agent readiness and llms.txt checker",
+            "url": "https://agenticweb.tools/check",
+            "image": "https://agenticweb.tools/og-check.png",
+            "description": "A free checker that reports how well AI agents and AI search crawlers can fetch, read and use a website. Enter a URL: it reads that page and up to five more sampled from the sitemap and runs 62 deterministic checks in 13 groups. The report gives three scores, Access, Readability and Actionability, and an overall one with a published formula, the token cost to read each page, an outline of what a browser agent sees, the fixes that would raise the score most, and a robots.txt verdict for 15 AI crawlers. Fixed rules write the report; only the prompt-injection check sends text hidden from people on the site to an LLM judge (Claude). The scores do not predict search ranking or citation. Also available as a JSON HTTP API.",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Website checker",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "62 deterministic checks (32 site-level, 30 page-level) in 13 groups, over the entered page and up to five more sampled pages",
+              "Three published scores, Access, Readability and Actionability, and an overall score weighted 40% / 35% / 25%",
+              "Token cost to read each page: tokens downloaded against tokens of main content, estimated as characters ÷ 4",
+              "What a browser agent sees: an approximation of the accessibility tree from the served HTML, with unnamed controls, duplicate names, unlabelled fields, fake buttons and barriers such as CAPTCHAs",
+              "Top fixes by score gain, and a concrete fix for every finding",
+              "robots.txt verdict for 15 AI crawlers; llms.txt checker",
+              "AI usage rules (Content-Signal, AIPREF Content-Usage, TDMRep, RSL, ai.txt) and robots.txt mistakes",
+              "Prompt injection in text agents read but people do not see, judged by an LLM (Claude); invisible Unicode and leaked credentials by fixed rules",
+              "Agent protocol files validated: MCP, A2A, OAuth discovery, agent skills, ARD, Web Bot Auth, UCP",
+              "The same report by API: POST /api/site-checks",
+              "Fixed rules write the report; an LLM judge is used only for the prompt-injection verdict; nothing is stored; the scores do not predict ranking or citation",
+              "API reference at https://agenticweb.tools/check/llms.txt"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://agenticweb.tools/feedback#app",
+            "name": "Feedback Markup",
+            "alternateName": "AgenticWeb.Tools screenshot annotation tool for AI feedback",
+            "url": "https://agenticweb.tools/feedback",
+            "image": "https://agenticweb.tools/og-feedback.png",
+            "description": "A free browser-only tool for giving an AI agent precise feedback on a screenshot or image: numbered pins, boxes, arrows, freehand lines and text notes, each with a comment and a type. It exports an annotated PNG plus JSON and Markdown the agent can follow. Nothing is uploaded and no model is involved.",
+            "applicationCategory": "DesignApplication",
+            "applicationSubCategory": "Screenshot annotation",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Numbered pins, boxes, arrows, freehand lines and text notes on a screenshot or image",
+              "Each mark has a comment and a type: fix, question, remove or keep",
+              "Exports an annotated PNG, a feedback.json with pixel and 0-1 normalised boxes plus a position in words, and a prompt-ready feedback.md, alone or as one ZIP with the originals",
+              "Runs in the browser: nothing is uploaded",
+              "No account, no LLM"
+            ],
+            "provider": {
+              "@id": "https://agenticweb.tools/#organization"
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- route-head:end -->
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <!-- Lets a page be added to the Home Screen as a standalone app. iPhone and iPad deliver web push only to a Home
+         Screen app, which Run Page notifications rely on. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#f5f1e9" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Mono:wght@400;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Mono:wght@400;700&amp;display=swap"></noscript>
+    <style>
+      /* Static content for /pdf and /polls (seo/*.html, swapped in by publishRouteHtml) that non-JavaScript crawlers
+         read; React replaces it on mount. The homepage is prerendered from src/LandingPage.tsx instead. */
+      body { margin: 0; }
+      .ab-static { min-height: 100vh; box-sizing: border-box; padding: 28px 20px 40px; background: #f5f1e9; color: #302832; font: 15px/1.55 'DM Sans', system-ui, sans-serif; }
+      .ab-static * { box-sizing: border-box; }
+      .ab-static a { color: #b9472b; }
+      .ab-static-wrap { max-width: 1080px; margin: 0 auto; }
+      .ab-static-header { display: flex; align-items: center; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid #e1d6ca; font-weight: 700; letter-spacing: -.03em; }
+      .ab-static-header a { color: #302832; text-decoration: none; font-size: 18px; }
+      .ab-static-header a span { color: #df6545; }
+      .ab-static-header small { margin-left: auto; color: #7a6f72; font: 700 10px/1 'Space Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+      .ab-static-kicker { margin: 34px 0 10px; color: #b9472b; font: 700 11px/1.4 'Space Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+      .ab-static h1, .ab-static h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -.035em; }
+      .ab-static h1 { margin: 0; max-width: 760px; font-size: clamp(38px, 6vw, 60px); line-height: 1; }
+      .ab-static h1 em, .ab-static h2 em { color: #df6545; }
+      .ab-static-lede { max-width: 680px; margin: 16px 0 0; color: #5b5057; font-size: 17px; }
+      .ab-static-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 32px; }
+      .ab-static-tool { padding: 22px; border: 1px solid #e1d6ca; border-radius: 12px; background: #fffaf2; }
+      .ab-static-tool h2 { margin: 4px 0 8px; font-size: 30px; line-height: 1.05; }
+      .ab-static-tag { color: #7a6f72; font: 700 10px/1.4 'Space Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+      .ab-static-tool p { margin: 0 0 10px; }
+      .ab-static-tool ul { margin: 0 0 12px; padding-left: 18px; }
+      .ab-static-tool li { margin: 3px 0; }
+      .ab-static pre { margin: 0 0 12px; padding: 12px; overflow-x: auto; border-radius: 8px; background: #302832; color: #f5f1e9; font: 12px/1.5 'Space Mono', ui-monospace, monospace; }
+      .ab-static code { font-family: 'Space Mono', ui-monospace, monospace; font-size: .92em; }
+      .ab-static-links { margin: 0; font-weight: 600; }
+      .ab-static-faq { margin-top: 40px; }
+      .ab-static-faq > h2, .ab-static-faq-title { margin: 0 0 12px; font: 400 34px/1.1 'Instrument Serif', Georgia, serif; letter-spacing: -.035em; }
+      /* The questions people ask are h2s (seo/*.html); they keep the compact look the h3s had. */
+      .ab-static .ab-static-faq-grid h2 { margin: 14px 0 4px; font: 700 15px/1.4 'DM Sans', system-ui, sans-serif; letter-spacing: 0; }
+      .ab-static-faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4px 28px; }
+      .ab-static-faq h3 { margin: 14px 0 4px; font-size: 15px; }
+      .ab-static-faq p { margin: 0; color: #5b5057; }
+      .ab-static-more { margin: 32px 0 0; color: #5b5057; }
+      .ab-static-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e1d6ca; color: #7a6f72; font-size: 13px; }
+      .ab-static-free { margin: 0 0 6px; color: #302832; font-size: 14px; }
+      .ab-static-agents { max-width: 680px; margin: 18px 0 0; padding: 12px 16px; border: 1px solid #df6545; border-radius: 10px; background: #fffaf2; font-weight: 600; }
+      .ab-static-api { margin-top: 40px; }
+      .ab-static-api > h2 { margin: 0 0 12px; font-size: 34px; }
+      .ab-static-api h3 { margin: 22px 0 6px; font-size: 15px; overflow-wrap: anywhere; }
+      .ab-static-api p, .ab-static-api ul, .ab-static-api ol { margin: 0 0 10px; }
+      .ab-static-api ul, .ab-static-api ol { padding-left: 18px; }
+      .ab-static-api-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4px 28px; }
+      .ab-static-api-table { overflow-x: auto; margin-bottom: 10px; }
+      .ab-static-api table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      .ab-static-api th, .ab-static-api td { padding: 6px 12px 6px 0; border-bottom: 1px solid #e1d6ca; text-align: left; vertical-align: top; }
+      /* Server-rendered /p/{id} and /q/{id} (api-server routes/pages.ts): A/B images and poll results. */
+      .ab-static-ab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 20px; }
+      .ab-static-ab:has(> figure:only-child) { grid-template-columns: minmax(0, 1fr); }
+      .ab-static-ab figure { position: relative; margin: 0; }
+      .ab-static-ab img { display: block; width: 100%; max-width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #f7f1ea; border: 1px solid #e1d6ca; border-radius: 10px; }
+      .ab-static-ab figcaption { position: absolute; left: 10px; top: 10px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #302832; color: #fff; font: 700 13px/1 'Space Mono', monospace; }
+      @media (max-width: 559px) { .ab-static-ab { grid-template-columns: minmax(0, 1fr); } }
+      .ab-static-results { display: grid; gap: 6px; margin: 16px 0 20px; padding: 0; list-style: none; }
+      .ab-static-results li { padding: 10px 14px; border: 1px solid #e1d6ca; border-radius: 8px; background: #fffaf2; }
+      /* With JavaScript the app decides when the tally and other people's answers show (after voting or answering);
+         without it (crawlers, link previews) they stay readable. The class is set by the inline script in <head>. */
+      html.js .ab-static-results, html.js .ab-static-answers { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root"><!-- route-body:start --><!--public-landing--><!-- route-body:end --></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

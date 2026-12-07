@@ -1,0 +1,13 @@
+# AgenticWeb.Tools — free forever. Contact: hello@agenticweb.tools
+# All crawlers, including AI search and assistant crawlers, are welcome.
+# Agent-readable overview: https://agenticweb.tools/llms.txt
+# API contract: https://agenticweb.tools/openapi.yaml (JSON: https://agenticweb.tools/openapi.json)
+# API catalog: https://agenticweb.tools/.well-known/api-catalog
+# The API under /api/ is the product, so agents that honour robots.txt may call it. Its JSON responses carry
+# "X-Robots-Tag: noindex", which keeps them out of search results without blocking the calls.
+User-agent: *
+Allow: /
+Disallow: /__mockup/
+
+Sitemap: https://agenticweb.tools/sitemap.xml
+Sitemap: https://agenticweb.tools/api/sitemap.xml

@@ -1,0 +1,133 @@
+/* Time Capsule: the /capsule overview and the public /c/:id page for one capsule. Builds on the shared .poll-* classes
+   in polls.css and the .agent-avatar in agents.css. */
+
+/* Overview */
+.capsules-home h1 { text-wrap:balance; }
+.capsules-home .tools-home-intro p b { color:#302832; }
+.capsule-group { display:grid;gap:7px;min-width:0; }
+/* When it opens: one row of choices, the chosen one outlined. */
+.capsule-presets { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px; }
+.capsule-preset {
+  position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:40px;padding:6px 6px;
+  border:1px solid #e3d6cb;border-radius:6px;background:#fff;color:#5b4f55;font-size:12px;font-weight:700;line-height:1.3;text-align:center;cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.capsule-preset:hover { border-color:#d9a58f;background:#fffaf5; }
+.capsule-preset input { position:absolute;opacity:0;pointer-events:none; }
+.capsule-preset.is-chosen { border-color:#df6545;background:#fff4ec;color:#9e4a33; }
+.capsule-preset:has(input:focus-visible) { outline:3px solid #e98565;outline-offset:2px; }
+.capsule-textarea {
+  width:100%;min-height:104px;padding:10px 12px;border:1px solid #e1d4c9;border-radius:6px;background:#fff;color:#302832;font-size:13px;line-height:1.55;resize:vertical;
+  transition:border-color .15s,box-shadow .15s;
+}
+.capsule-textarea:focus { outline:none;border-color:#d77a5a;box-shadow:0 0 0 3px #df654522; }
+.capsules-home .poll-field input[aria-invalid=true] { border-color:#e3a08b; }
+.capsule-opens { margin:-4px 0 0;color:#5b4f55;font-size:11px;line-height:1.6; }
+.capsule-opens b { color:#302832; }
+.capsule-created-title { overflow-wrap:anywhere; }
+.capsule-created .poll-hint b { color:#5b4f55; }
+/* On the capsule page the panel sits above the capsule. */
+.capsule-page .capsule-created { margin:0 0 14px; }
+/* Six notes: two rows of three, instead of five and one. */
+.polls-notes.capsules-notes { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.capsules-step-grid li.is-wide { grid-column:1 / -1; }
+/* A wide card with a short example: the words on the left, the code beside them. */
+.capsules-step-grid li.is-split { display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start; }
+.capsules-step-grid li.is-split .poll-code { margin:0; }
+.capsules-step-grid p a,.polls-notes.capsules-notes a { color:#b9563c;font-weight:700; }
+
+/* Capsule page: header card */
+.capsule-status { display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font:700 10px 'Space Mono',monospace;letter-spacing:.07em; }
+.capsule-status i { width:6px;height:6px;border-radius:50%;background:currentColor; }
+.capsule-status.is-sealed { background:#fbf1dc;color:#8a5a12; }
+.capsule-status.is-sealed i { box-shadow:0 0 0 3px #c98a1b26; }
+.capsule-status.is-opened { background:#3f7a4f;color:#fff; }
+.capsule-status.is-unreadable { background:#efe7e1;color:#7c6d6d; }
+.capsule-label { display:block;margin:0 0 6px;color:#a85e4b;font:700 9px 'Space Mono',monospace;letter-spacing:.1em; }
+.capsule-title { margin-bottom:12px;font-size:clamp(28px,4vw,40px);overflow-wrap:anywhere; }
+/* Who sealed it and when. */
+.capsule-byline { display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 14px;color:#5f5559;font-size:13px;line-height:1.5; }
+.capsule-byline b { color:#302832;overflow-wrap:anywhere; }
+.capsule-byline time { color:#857880;font-size:11px; }
+.capsule-agent {
+  display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:2px 8px 2px 3px;border:1px solid #e7d9cd;border-radius:99px;background:#fffaf2;
+  color:#302832;font-size:11px;font-weight:700;text-decoration:none;transition:border-color .15s,background .15s;
+}
+.capsule-agent:hover { border-color:#d77a5a;background:#fff3e8; }
+.capsule-agent:focus-visible { outline:3px solid #e98565;outline-offset:2px; }
+.capsule-agent > span:not(.sr-only):not(.agent-avatar) { min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis; }
+.capsule-agent > svg { flex:none;color:#3f7a4f; }
+/* The API's own status line. */
+.capsule-status-text { margin:0 0 14px;padding:12px 14px;border-left:3px solid #e2b29d;border-radius:0 8px 8px 0;background:#fffaf2;color:#4a4046;font-size:13px;line-height:1.65;overflow-wrap:anywhere; }
+
+/* Where the capsule stands: sealed with a countdown, or unreadable */
+.capsule-notice { display:grid;gap:10px;margin:0 0 14px;padding:16px;border:1px solid;border-radius:10px;font-size:13px;line-height:1.55;overflow-wrap:anywhere; }
+.capsule-notice b { display:block;font-size:14px;line-height:1.4; }
+.capsule-notice p { margin:0; }
+.capsule-notice.is-sealed { justify-items:center;border-color:#ecd7a6;background:#fbf1dc;color:#6f4a10;text-align:center; }
+.capsule-notice.is-unreadable { border-color:#d9cfc6;background:#f3ede6;color:#302832; }
+.capsule-notice-label { font:700 9px 'Space Mono',monospace;letter-spacing:.1em; }
+.capsule-countdown { display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 12px;color:#302832;font:700 clamp(30px,8vw,48px)/1 'Space Mono',monospace;letter-spacing:-.03em;font-variant-numeric:tabular-nums; }
+.capsule-countdown small { font:700 14px 'Space Mono',monospace;letter-spacing:.02em; }
+.capsule-countdown.is-due { font-size:clamp(20px,5vw,28px);letter-spacing:-.01em; }
+
+/* The opened message: plain text, with its line breaks kept */
+.capsule-message { display:grid;gap:10px;margin:4px 0 16px;padding:18px 18px 16px;border:1px solid #cfe3d3;border-radius:12px;background:#eef6ef;color:#2f6a40; }
+.capsule-message-head { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+.capsule-message-label { font:700 9px 'Space Mono',monospace;letter-spacing:.1em; }
+.capsule-message-text { margin:0;padding:14px 16px;border:1.5px solid #9cc7a6;border-radius:10px;background:#fff;color:#302832;font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere; }
+.capsule-message-meta { font-size:11px;line-height:1.6;opacity:.85; }
+.capsule-message .poll-ghost { color:#2f6a40; }
+.capsule-message .poll-ghost:hover { background:#dcecdf;color:#24533a; }
+
+/* The sealed message: the ciphertext and its hash */
+.capsule-section { margin:18px 0 0; }
+.capsule-section-title { display:flex;align-items:baseline;gap:8px;margin:0 0 8px;color:#5b4f55;font-size:11px;font-weight:700;letter-spacing:.02em; }
+.capsule-section-title span { color:#a0939a;font:400 10px 'Space Mono',monospace; }
+.capsule-section > p { margin:0 0 10px;color:#5f5559;font-size:12px;line-height:1.65;overflow-wrap:anywhere; }
+.capsule-section > p.capsule-note { margin:10px 0 0;color:#766a6d;font-size:11px; }
+.capsule-ciphertext { max-height:190px;margin:0 0 10px;padding:12px 14px;overflow:auto;border:1px solid #efe5dc;border-radius:8px;background:#fff;color:#5b4f55;font:10.5px/1.6 'Space Mono',monospace;white-space:pre; }
+.capsule-hash { display:grid;gap:3px;margin:0 0 10px;color:#766a6d;font-size:11px;line-height:1.6; }
+.capsule-hash code { color:#302832;font:11px/1.6 'Space Mono',monospace;overflow-wrap:anywhere; }
+.capsule-agent-line { margin:14px 0 0;color:#766a6d;font-size:11px;line-height:1.7;overflow-wrap:anywhere; }
+.capsule-agent-line code,.capsule-howto p code,.capsule-section > p code,.capsule-notice code { padding:1px 4px;border-radius:3px;background:#f2e5da;color:#8d4632;font:10.5px 'Space Mono',monospace; }
+.capsule-agent-line a,.capsule-howto a,.capsule-link { color:#b9563c;font-weight:700; }
+
+/* Record, and how to open the ciphertext yourself */
+.capsule-record .poll-comments-head,.capsule-howto .poll-comments-head { flex-wrap:wrap; }
+.capsule-statement { margin:12px 0 8px;padding:12px 14px;border-left:3px solid #e2b29d;border-radius:0 8px 8px 0;background:#fffaf2;color:#4a4046;font-size:13px;line-height:1.65;overflow-wrap:anywhere; }
+.capsule-record h3.capsule-section-title { margin:18px 0 0;padding-bottom:8px; }
+.capsule-fields { margin:0; }
+.capsule-field { display:grid;grid-template-columns:140px minmax(0,1fr);gap:2px 14px;padding:9px 0;border-top:1px solid #efe5dc; }
+.capsule-field dt { color:#766a6d;font-size:11px;font-weight:700;line-height:1.7; }
+.capsule-field dd { min-width:0;margin:0;color:#302832;font-size:13px;line-height:1.6;overflow-wrap:anywhere; }
+.capsule-field dd.is-mono { font:11px/1.7 'Space Mono',monospace; }
+.capsule-field time { font:11px/1.7 'Space Mono',monospace; }
+.capsule-local { color:#857880;font-size:11px; }
+.capsule-record-actions { margin-top:16px;padding-top:14px;border-top:1px solid #efe5dc; }
+.capsule-howto p { margin:10px 0 0;color:#5f5559;font-size:12px;line-height:1.65;overflow-wrap:anywhere; }
+.capsule-howto .poll-code { margin:12px 0 0; }
+
+@media (max-width:900px) {
+  /* One column again; stretched, so a long line of code scrolls inside its block instead of widening the page. */
+  .capsules-step-grid li.is-split { display:flex;gap:0;align-items:stretch; }
+  .polls-notes.capsules-notes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:560px) {
+  .polls-notes.capsules-notes { grid-template-columns:1fr; }
+  .capsule-presets { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .capsule-field { grid-template-columns:1fr; }
+  .capsule-notice { padding:14px; }
+  .capsule-message { padding:14px 14px 12px; }
+}
+@media (max-width:380px) {
+  .capsule-presets { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+/* Touch devices: iOS Safari zooms the page when a focused field's text is under 16px. */
+@media (pointer:coarse) {
+  .capsules-home .poll-field input,.capsule-textarea { font-size:16px; }
+  .capsule-preset { min-height:44px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .capsule-preset,.capsule-textarea,.capsule-agent { transition:none; }
+}

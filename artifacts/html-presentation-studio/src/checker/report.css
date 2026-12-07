@@ -1,0 +1,99 @@
+/* Agent-Readiness Checker: the parts of the report added with page sampling, token cost and the agent's view.
+   Shared pieces (status marks, findings, fix-first, tables) are in checker.css. */
+
+/* The three scores */
+.check-scores { list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px; }
+.check-scores a { height:100%;display:grid;gap:6px;align-content:start;padding:16px 18px;border:1px solid #e1d7cd;border-radius:10px;background:#fffdf8;color:#302832;text-decoration:none;transition:border-color .15s; }
+.check-scores a:hover { border-color:#d77a5a; }
+.check-scores a:focus-visible { outline:3px solid #e98565;outline-offset:2px; }
+.check-scores span { display:flex;align-items:baseline;justify-content:space-between;gap:10px;color:#302832;font-size:13px;font-weight:700; }
+.check-scores span i { color:#a0939a;font:400 10px 'Space Mono',monospace;font-style:normal; }
+.check-scores b { font:400 46px/1 'Instrument Serif',Georgia,serif;letter-spacing:-.03em; }
+.check-scores b i { color:#a0939a;font:400 11px 'Space Mono',monospace;font-style:normal;letter-spacing:0; }
+.check-scores p { margin:0;color:#4a4046;font-size:12px;line-height:1.6; }
+.check-scores small { color:#857880;font-size:10px;line-height:1.45; }
+details.check-formula { margin-top:10px; }
+details.check-formula summary { cursor:pointer;color:#766a6d; }
+details.check-formula summary:focus-visible { outline:3px solid #e98565;outline-offset:2px;border-radius:4px; }
+details.check-formula p { margin:8px 0 0; }
+details.check-formula ul { margin:8px 0 0;padding-left:18px;list-style:disc;display:grid;gap:3px; }
+
+/* Dimensions and groups */
+.check-dimension { margin-top:34px;scroll-margin-top:16px; }
+.check-dimension > h3 { display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0;padding-bottom:8px;border-bottom:1px solid #e1d7cd;font:400 32px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:-.035em; }
+.check-dimension > h3 span,.check-group > h4 span { flex:none;color:#857880;font:700 10px 'Space Mono',monospace;letter-spacing:.06em; }
+.check-dimension .check-group { margin-top:18px; }
+.check-group > h4 { display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 0 8px;font-size:15px;letter-spacing:-.02em; }
+.check-pages-chip { flex:none;padding:2px 8px;border:1px solid #e1d1c4;border-radius:99px;background:#fffaf2;color:#5b4f55;font:700 9px 'Space Mono',monospace;letter-spacing:.04em;white-space:nowrap; }
+.check-affected b { display:block;margin-bottom:3px;color:#857880;font:700 9px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase; }
+.check-affected code,.check-bars code,.check-tree summary code,.check-page-table code { margin-right:6px;padding:1px 5px;border-radius:3px;background:#f2e5da;color:#8d4632;font:11px 'Space Mono',monospace;overflow-wrap:anywhere; }
+.check-fixfirst small { text-align:right; }
+
+/* Blocks inside a group: token cost, what a browser agent sees */
+.check-block { margin-top:14px;padding:16px;border:1px solid #e1d7cd;border-radius:9px;background:#fffaf2; }
+.check-block > h4 { margin:0 0 4px;font-size:14px;letter-spacing:-.01em; }
+.check-block-lede { margin:0 0 12px;color:#302832;font-size:13px;line-height:1.6; }
+.check-block-lede span { color:#857880;font-size:11px; }
+
+/* Token bars. Colours are the first five slots of a palette checked for colour-blind separation; the legend names
+   them in bar order, each bar carries its numbers as a label and on hover, and the page table has them as text. */
+.check-legend { list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;color:#5b4f55;font-size:11px; }
+.check-legend li { display:inline-flex;align-items:center;gap:6px; }
+.check-legend i { width:12px;height:12px;border-radius:3px; }
+.check-bars { list-style:none;margin:0;padding:0;display:grid;gap:14px; }
+.check-bars li { min-width:0;display:grid;gap:5px; }
+.check-bars code { justify-self:start;margin-right:0; }
+.check-bars p { margin:0;color:#4a4046;font-size:12px;line-height:1.55; }
+.check-bar { display:flex;gap:2px;height:28px;min-width:0; }
+.check-bar-part { flex:1 1 0;min-width:3px;display:flex;align-items:center;padding-left:6px;overflow:hidden;border-radius:4px;color:#0b0b0b;font:700 10px 'Space Mono',monospace;white-space:nowrap; }
+.check-bar-part.is-main { background:#2a78d6;color:#fff; }
+.check-bar-part.is-boilerplate { background:#eb6834; }
+.check-bar-part.is-markup { background:#1baf7a; }
+.check-bar-part.is-scripts { background:#eda100; }
+.check-bar-part.is-styles { background:#e87ba4; }
+@media (forced-colors:active) {
+  .check-bar-part,.check-legend i { border:1px solid CanvasText;forced-color-adjust:none; }
+}
+
+/* What a browser agent sees */
+.check-tree { margin-top:8px;border:1px solid #e1d7cd;border-radius:8px;background:#fffdf8; }
+.check-tree summary { display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;cursor:pointer;list-style:none;color:#302832;font-size:12px;font-weight:600; }
+.check-tree summary::-webkit-details-marker { display:none; }
+.check-tree summary:focus-visible { outline:3px solid #e98565;outline-offset:2px;border-radius:6px; }
+.check-tree summary span { min-width:0;flex:1; }
+.check-tree[open] .check-chevron { transform:rotate(180deg); }
+.check-tree-body { padding:0 14px 14px;display:grid;gap:10px; }
+.check-tree-counts { margin:0;color:#766a6d;font-size:11px;line-height:1.6; }
+.check-tree-body h5 { margin:6px 0 0;font-size:12px; }
+.check-outline { list-style:none;margin:0;padding:10px 12px;max-height:420px;overflow:auto;border-radius:7px;background:#302832;color:#f3e7df;font:11px/1.75 'Space Mono',monospace; }
+.check-outline li { display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;overflow-wrap:anywhere; }
+.check-outline b { color:#f0aa84;font-weight:700; }
+.check-outline .is-more { color:#b9aeb0;font-style:italic; }
+.check-outline em { display:inline-flex;align-items:center;gap:4px;padding:0 6px;border-radius:99px;background:#fbf0d4;color:#7a4f00;font-style:normal;font-weight:700; }
+.check-offenders { list-style:none;margin:0;padding:0;display:grid;gap:8px; }
+.check-offenders li { display:grid;gap:3px;padding:10px 12px;border-left:3px solid #d6a21e;border-radius:6px;background:#f7f1ea;font-size:12px;line-height:1.55; }
+.check-offenders b { color:#302832; }
+.check-offenders code { color:#8d4632;font:11px 'Space Mono',monospace;overflow-wrap:anywhere; }
+.check-offenders span { color:#4a4046; }
+
+/* Tables that scroll sideways on a phone instead of squeezing */
+.check-table-scroll { overflow-x:auto; }
+.check-page-table { min-width:900px; }
+.check-page-table th[scope=row] { max-width:260px; }
+#check-pages > h3 { display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 0 10px;font:400 26px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:-.03em; }
+#check-pages > h3 span { color:#857880;font:700 10px 'Space Mono',monospace;letter-spacing:.06em;text-align:right; }
+#check-pages .poll-hint { margin-top:8px; }
+
+@media (max-width:820px) {
+  .check-scores { grid-template-columns:1fr; }
+  .check-scores b { font-size:38px; }
+}
+@media (max-width:560px) {
+  .check-dimension > h3 { font-size:26px; }
+  .check-block { padding:12px; }
+  .check-tree summary { flex-wrap:wrap; }
+  .check-pages-chip { order:2; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .check-scores a { transition:none; }
+}

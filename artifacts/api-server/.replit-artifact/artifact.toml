@@ -1,0 +1,37 @@
+kind = "api"
+previewPath = "/api" # TODO - should be excluded from preview in the first place
+title = "API Server"
+version = "1.0.0"
+id = "3B4_FFSkEVBkAeYMFRJ2e"
+
+[[services]]
+localPort = 8080
+name = "API Server"
+# /p, /q and /agent are public poll, question and agent-profile pages, server-rendered so crawlers see their
+# content (routes/pages.ts).
+# /f and /r are form and agent-run pages: the app shell with a noindex head.
+# /d is a roll page (Fair Dice Roll), /b a bidding page (Sealed Bids), /c a capsule page (Time Capsule): server-rendered
+# and always noindex. Paths match by whole segment, so /b does not take /bids, and /c does not take /check or /capsule.
+paths = ["/api", "/p", "/q", "/agent", "/f", "/r", "/d", "/b", "/c"]
+
+[services.development]
+run = "pnpm --filter @workspace/api-server run dev"
+
+[services.production]
+
+[services.production.build]
+args = ["pnpm", "--filter", "@workspace/api-server", "run", "build"]
+
+[services.production.build.env]
+NODE_ENV = "production"
+
+[services.production.run]
+# we don't run through pnpm to make startup faster in production
+args = ["node", "--enable-source-maps", "artifacts/api-server/dist/index.mjs"]
+
+[services.production.run.env]
+PORT = "8080"
+NODE_ENV = "production"
+
+[services.production.health.startup]
+path = "/api/healthz"

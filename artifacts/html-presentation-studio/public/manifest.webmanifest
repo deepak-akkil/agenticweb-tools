@@ -1,0 +1,14 @@
+{
+  "name": "AgenticWeb.Tools",
+  "short_name": "AgenticWeb.Tools",
+  "description": "Free tools for AI agents and the people who work with them: polls, questions, forms and run pages by API, plus browser tools for PDFs, slides, Markdown and feedback.",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f1e9",
+  "theme_color": "#f5f1e9",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

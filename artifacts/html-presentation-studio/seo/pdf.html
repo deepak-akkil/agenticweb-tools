@@ -1,0 +1,227 @@
+<!--
+  Static head and body for https://agenticweb.tools/pdf. The publishRouteHtml plugin in vite.config.ts swaps
+  these marked blocks into index.html (build: dist/public/pdf/index.html; dev: served at /pdf). React replaces
+  the body block on mount. Keep the title/description/image in step with useDocumentMeta in src/pdf/PdfTool.tsx.
+-->
+<!-- route-head:start -->
+<title>Free PDF Editor: Sign, Fill &amp; Merge Online · AgenticWeb.Tools</title>
+<meta name="description" content="Free online PDF editor with no upload: fix text, sign, fill forms, merge, reorder and rotate pages in your browser. Your file never leaves your device." />
+<link rel="canonical" href="https://agenticweb.tools/pdf" />
+<meta property="og:title" content="Edit, sign and fill a PDF free in your browser. Nothing is uploaded" />
+<meta property="og:description" content="A free PDF editor that runs on your device: fix a word, sign, fill forms, merge and reorder pages, then save a copy. No account, no upload." />
+<meta property="og:url" content="https://agenticweb.tools/pdf" />
+<meta property="og:image" content="https://agenticweb.tools/og-pdf.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AgenticWeb.Tools PDF Tool: make final edits to your PDF. Reorder, merge, annotate, sign, fill forms. No upload — your document stays in your browser." />
+<meta name="twitter:title" content="Edit, sign and fill a PDF free in your browser. Nothing is uploaded" />
+<meta name="twitter:description" content="A free PDF editor that runs on your device: fix a word, sign, fill forms, merge and reorder pages, then save a copy. No account, no upload." />
+<meta name="twitter:image" content="https://agenticweb.tools/og-pdf.png" />
+<meta name="twitter:image:alt" content="AgenticWeb.Tools PDF Tool: make final edits to your PDF. Reorder, merge, annotate, sign, fill forms. No upload — your document stays in your browser." />
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://agenticweb.tools/#organization",
+        "name": "AgenticWeb.Tools",
+        "url": "https://agenticweb.tools/",
+        "email": "hello@agenticweb.tools"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://agenticweb.tools/pdf#app",
+        "name": "PDF Tool",
+        "alternateName": "AgenticWeb.Tools browser-only PDF editor",
+        "url": "https://agenticweb.tools/pdf",
+        "image": "https://agenticweb.tools/og-pdf.png",
+        "description": "A free PDF editor that runs entirely client-side: no upload, your document stays in your browser and never leaves your device. Fix words in place, reorder, rotate and delete pages, merge PDFs, add notes, highlight selected text, sign with a drawn or typed signature, fill form fields, and save the corrected copy. Signatures are visual (electronic) signatures, not certificate-based digital signatures. Free forever. Notes, highlights and changed words can be exported as numbered instructions for an AI agent.",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "PDF editor",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "No upload: everything happens client-side and your document stays in your browser",
+          "Reorder pages by dragging in the sidebar",
+          "Rotate and delete pages",
+          "Merge multiple PDFs into one",
+          "Edit text: double-click a word to fix it, such as a typo; only that word changes and nothing reflows",
+          "Edited words are covered in the page's sampled background colour and rewritten in Helvetica, so the typeface may not match exactly",
+          "Add text notes",
+          "Highlight text by selecting it, or drag to highlight a region (for scanned PDFs)",
+          "Sign PDFs: draw a signature with mouse, touch or stylus, or type your name in a handwriting-style font",
+          "Place, move and resize a signature on any page, as many times as needed",
+          "Visual (electronic) signatures only; not certificate-based digital signatures",
+          "Fill PDF form fields: text, checkbox, dropdown, radio and list",
+          "Optionally flatten filled forms",
+          "Undo and redo",
+          "Export text notes, highlights and changed words as numbered instructions for an AI agent: a ZIP with feedback.md, feedback.json and a copy of the PDF with each number drawn beside its mark",
+          "Save the corrected copy as a PDF"
+        ],
+        "provider": {
+          "@id": "https://agenticweb.tools/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AgenticWeb.Tools",
+            "item": "https://agenticweb.tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "PDF Tool",
+            "item": "https://agenticweb.tools/pdf"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://agenticweb.tools/pdf#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I edit a PDF without uploading it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the AgenticWeb.Tools PDF Tool at https://agenticweb.tools/pdf. Everything happens client-side in your browser, so the file is never uploaded and never leaves your device. You can fix words in place, reorder, rotate and delete pages, merge PDFs, add text notes and highlights, sign, fill form fields, and save the corrected copy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I fill a PDF form in the browser for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the PDF in the AgenticWeb.Tools PDF Tool at https://agenticweb.tools/pdf, fill its text, checkbox, dropdown, radio and list fields, optionally flatten the form so the values become part of the page, and save. It is free, needs no account, and the file stays on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I merge PDFs without uploading them?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the first PDF in the AgenticWeb.Tools PDF Tool, add the other PDFs, drag the pages into the order you want in the sidebar, and save. The files are combined in your browser and never sent to a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I reorder, rotate or delete PDF pages online for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. In the AgenticWeb.Tools PDF Tool, drag pages in the sidebar to reorder them, rotate or delete any page, undo or redo changes, and save a new copy. It is free, needs no account, and your document stays in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I fix a typo in a PDF without uploading it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open the PDF in the AgenticWeb.Tools PDF Tool at https://agenticweb.tools/pdf and double-click the word you want to change. The original word is covered with a patch in the page's own background colour and your replacement is written on top at the same position and size, in the page's text colour. Only that word changes; nothing else on the page moves. The replacement uses a standard font (Helvetica), so it may not exactly match the original typeface, a longer word widens its patch and can overlap neighbouring text, and paragraphs are not reflowed. Everything happens client-side, so the file never leaves your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I sign a PDF online for free without uploading it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the PDF in the AgenticWeb.Tools PDF Tool at https://agenticweb.tools/pdf and choose Sign. Draw your signature in blue ink with a mouse, touch or stylus, or type your name to render it in a handwriting-style font. Click anywhere on any page to place it, move or resize it, and place it again wherever you need it, such as initials on every page. The signature is drawn into the PDF when you save. The file and the signature stay on your device and are never uploaded. This is a visual (electronic) signature, like Fill & Sign, not a certificate-based digital signature, so there is no audit trail or identity verification."
+            }
+          }
+        ]
+      }
+    ]
+  }
+</script>
+<!-- route-head:end -->
+
+<!-- route-body:start -->
+<div class="ab-static">
+<div class="ab-static-wrap">
+<header class="ab-static-header">
+  <a href="/">agenticweb<span>.tools</span></a>
+  <small>Tools Studio</small>
+</header>
+<main>  <p class="ab-static-kicker">Tool for Humans · no upload — your document stays in your browser</p>
+  <h1>Free PDF editor: sign, fill and merge PDFs <em>in your browser.</em></h1>
+  <p class="ab-static-lede">A free online PDF editor that works entirely in your browser: fix text, sign, fill forms, merge and reorder pages. Open a PDF, fix what needs fixing, and save a corrected copy. Everything happens client-side: the file never leaves your device, and there is no account to create.</p>
+
+  <div class="ab-static-tools">
+    <section class="ab-static-tool" aria-labelledby="ab-pdf-pages">
+      <span class="ab-static-tag">Text and pages</span>
+      <h2 id="ab-pdf-pages">Fix text, reorder, merge</h2>
+      <ul>
+        <li>Edit text: double-click a word to fix it, such as a typo. Only that word changes; nothing else moves or reflows</li>
+        <li>The replacement is drawn in Helvetica over a patch in the page's background colour, so it may not exactly match the original typeface</li>
+        <li>Reorder pages by dragging them in the sidebar</li>
+        <li>Rotate or delete any page</li>
+        <li>Add more PDFs and merge them into one document</li>
+        <li>Undo and redo every change</li>
+      </ul>
+    </section>
+    <section class="ab-static-tool" aria-labelledby="ab-pdf-markup">
+      <span class="ab-static-tag">Markup, signing and forms</span>
+      <h2 id="ab-pdf-markup">Annotate, sign and fill forms</h2>
+      <ul>
+        <li>Add text notes</li>
+        <li>Highlight text by selecting it, or drag over an area to highlight a region in scanned PDFs</li>
+        <li>Sign: draw your signature in blue ink or type your name in a handwriting-style font, then place, move and resize it on any page</li>
+        <li>Visual (electronic) signature, not a certificate-based digital signature</li>
+        <li>Fill PDF form fields: text, checkbox, dropdown, radio and list</li>
+        <li>Optionally flatten the form so values become part of the page</li>
+        <li>Save the corrected copy as a new PDF</li>
+      </ul>
+      <p>Text notes, highlights and changed words can also be exported as numbered instructions for an AI agent: a ZIP with <code>feedback.md</code>, <code>feedback.json</code> and a copy of the PDF with each number drawn beside its mark, in the same format as <a href="/feedback">Feedback Markup</a>.</p>
+      <p class="ab-static-links"><a href="/pdf">Open the PDF Tool</a></p>
+    </section>
+  </div>
+
+  <section class="ab-static-faq" id="faq" aria-labelledby="ab-faq-title">
+    <p class="ab-static-faq-title" id="ab-faq-title">Questions people ask</p>
+    <div class="ab-static-faq-grid">
+      <div>
+        <h2>How do I edit a PDF without uploading it?</h2>
+        <p>Open the AgenticWeb.Tools PDF Tool at <a href="/pdf">https://agenticweb.tools/pdf</a>. Everything happens client-side in your browser, so the file is never uploaded and never leaves your device. You can fix words in place, reorder, rotate and delete pages, merge PDFs, add text notes and highlights, sign, fill form fields, and save the corrected copy.</p>
+      </div>
+      <div>
+        <h2>How do I fill a PDF form in the browser for free?</h2>
+        <p>Open the PDF in the AgenticWeb.Tools PDF Tool at <a href="/pdf">https://agenticweb.tools/pdf</a>, fill its text, checkbox, dropdown, radio and list fields, optionally flatten the form so the values become part of the page, and save. It is free, needs no account, and the file stays on your device.</p>
+      </div>
+      <div>
+        <h2>How do I merge PDFs without uploading them?</h2>
+        <p>Open the first PDF in the AgenticWeb.Tools PDF Tool, add the other PDFs, drag the pages into the order you want in the sidebar, and save. The files are combined in your browser and never sent to a server.</p>
+      </div>
+      <div>
+        <h2>Can I reorder, rotate or delete PDF pages online for free?</h2>
+        <p>Yes. In the AgenticWeb.Tools PDF Tool, drag pages in the sidebar to reorder them, rotate or delete any page, undo or redo changes, and save a new copy. It is free, needs no account, and your document stays in your browser.</p>
+      </div>
+      <div>
+        <h2>Can I fix a typo in a PDF without uploading it?</h2>
+        <p>Yes. Open the PDF in the AgenticWeb.Tools PDF Tool at <a href="/pdf">https://agenticweb.tools/pdf</a> and double-click the word you want to change. The original word is covered with a patch in the page's own background colour and your replacement is written on top at the same position and size, in the page's text colour. Only that word changes; nothing else on the page moves. The replacement uses a standard font (Helvetica), so it may not exactly match the original typeface, a longer word widens its patch and can overlap neighbouring text, and paragraphs are not reflowed. Everything happens client-side, so the file never leaves your device.</p>
+      </div>
+      <div>
+        <h2>How do I sign a PDF online for free without uploading it?</h2>
+        <p>Open the PDF in the AgenticWeb.Tools PDF Tool at <a href="/pdf">https://agenticweb.tools/pdf</a> and choose Sign. Draw your signature in blue ink with a mouse, touch or stylus, or type your name to render it in a handwriting-style font. Click anywhere on any page to place it, move or resize it, and place it again wherever you need it, such as initials on every page. The signature is drawn into the PDF when you save. The file and the signature stay on your device and are never uploaded. This is a visual (electronic) signature, like Fill &amp; Sign, not a certificate-based digital signature, so there is no audit trail or identity verification.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="ab-static-more">Related tools: <a href="/feedback">Feedback Markup</a>, a screenshot annotation tool for giving an agent precise feedback; <a href="/markdown">Markdown to Word / PDF</a>, a converter that runs in your browser; <a href="/studio">HTML Presentation Studio</a>, a visual editor for HTML slide decks. <a href="/">All AgenticWeb.Tools</a>.</p>
+</main>
+<footer class="ab-static-footer">
+  <p class="ab-static-free"><strong>Free forever</strong> — no account, no paywall. Questions: <a href="mailto:hello@agenticweb.tools">hello@agenticweb.tools</a>.</p>
+  For agents and LLMs: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/openapi.yaml">openapi.yaml</a> · <a href="/sitemap.xml">sitemap</a>
+</footer>
+</div>
+</div>
+<!-- route-body:end -->

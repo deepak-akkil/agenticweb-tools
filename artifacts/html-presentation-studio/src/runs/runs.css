@@ -1,0 +1,149 @@
+/* Run Page: the /runs overview and the public /r/:id page for one agent run. Builds on the shared .poll-* classes in
+   polls.css and the .agent-byline chip in agents.css. */
+
+/* Overview */
+.runs-home h1 { text-wrap:balance; }
+.run-textarea {
+  width:100%;min-height:64px;padding:10px 12px;border:1px solid #e1d4c9;border-radius:6px;background:#fff;color:#302832;
+  font-size:13px;line-height:1.55;resize:vertical;transition:border-color .15s,box-shadow .15s;
+}
+.run-textarea:focus { outline:none;border-color:#d77a5a;box-shadow:0 0 0 3px #df654522; }
+.run-textarea[aria-invalid=true] { border-color:#e3a08b; }
+.run-created-title { overflow-wrap:anywhere; }
+.runs-home .poll-created .poll-hint b { color:#5b4f55; }
+.run-sim-status { display:flex;align-items:center;gap:8px;margin:0;padding:10px 12px;border:1px solid #e1d7cd;border-radius:6px;background:#fffaf2;color:#4a4046;font-size:12px;line-height:1.5;overflow-wrap:anywhere; }
+.run-sim-status i { flex:none;width:7px;height:7px;border-radius:50%;background:#4f9a64; }
+.run-sim-status.is-running i { box-shadow:0 0 0 3px #4f9a6426;animation:run-blink 1.4s infinite ease-in-out; }
+/* The Python loop is the widest example, so it gets the full row. */
+.runs-step-grid li.is-wide { grid-column:1 / -1; }
+/* A wide card with a short example: the words on the left, the code beside them. */
+.runs-step-grid li.is-split { display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start; }
+.runs-step-grid li.is-split .poll-code { margin:0; }
+
+/* Run page: header card */
+.run-status { display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font:700 10px 'Space Mono',monospace;letter-spacing:.07em; }
+.run-status i { width:6px;height:6px;border-radius:50%;background:currentColor; }
+.run-status.is-running { background:#e6f1e8;color:#3f7a4f; }
+.run-status.is-running i { box-shadow:0 0 0 3px #4f9a6426;animation:run-blink 1.4s infinite ease-in-out; }
+.run-status.is-waiting { background:#fbf1dc;color:#8a5a12; }
+.run-status.is-done { background:#3f7a4f;color:#fff; }
+.run-status.is-failed { background:#a8321f;color:#fff; }
+.run-status.is-stopped { background:#302832;color:#fffaf2; }
+@keyframes run-blink { 50% { opacity:.35; } }
+.run-title { margin-bottom:14px;font-size:clamp(28px,4vw,40px);overflow-wrap:anywhere; }
+.run-title + .run-byline { margin:-4px 0 14px; }
+.run-description { margin:0 0 18px;color:#5f5559;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere; }
+.run-progress { display:flex;align-items:center;gap:12px;margin:0 0 12px; }
+.run-progress-track { flex:1;height:10px;overflow:hidden;border-radius:99px;background:#efe5dc; }
+.run-progress-bar { height:100%;border-radius:99px;background:#df6545;transition:width .5s cubic-bezier(.2,.7,.2,1); }
+.run-progress-bar.is-done { background:#4f9a64; }
+.run-progress-bar.is-waiting { background:#c98a1b; }
+.run-progress-bar.is-failed { background:#a8321f; }
+.run-progress-bar.is-stopped { background:#7c6d6d; }
+.run-progress b { flex:none;min-width:42px;text-align:right;color:#302832;font:700 13px 'Space Mono',monospace; }
+.run-pulse { display:flex;align-items:center;gap:8px;margin:0 0 12px;color:#857880;font-size:12px; }
+.run-pulse i { flex:none;width:6px;height:6px;border-radius:50%;background:#4f9a64; }
+.run-pulse.is-stale { color:#8a5a12; }
+.run-pulse.is-stale i { background:#c98a1b; }
+.run-summary { margin:0 0 14px;color:#4a4046;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere; }
+
+/* Notices: a stale agent and the verify result (is-stop: the chain is broken) */
+.run-banner { display:flex;align-items:flex-start;gap:9px;margin:0 0 12px;padding:12px 14px;border:1px solid;border-radius:8px;font-size:13px;line-height:1.55;overflow-wrap:anywhere; }
+.run-banner > svg { flex:none;margin-top:2px; }
+.run-banner > span { min-width:0; }
+.run-banner.is-stale { border-color:#ecd7a6;background:#fbf1dc;color:#6f4a10; }
+.run-banner.is-stop { border-color:#efc2b5;background:#fdf0eb;color:#8d3a25; }
+.run-banner.is-ok { border-color:#cfe3d3;background:#eef6ef;color:#2f6a40; }
+.run-banner code { font:11px 'Space Mono',monospace; }
+
+/* The end of a run */
+.run-final { display:grid;gap:6px;margin:4px 0 14px;padding:16px 18px;border:1px solid;border-radius:10px;overflow-wrap:anywhere; }
+.run-final b { font:400 24px/1.15 'Instrument Serif',Georgia,serif;letter-spacing:-.02em; }
+.run-final p { margin:0;font-size:14px;line-height:1.6;white-space:pre-wrap; }
+.run-final span { font-size:11px;line-height:1.6;opacity:.85; }
+.run-final.is-done { border-color:#cfe3d3;background:#eef6ef;color:#2f6a40; }
+.run-final.is-failed { border-color:#efc2b5;background:#fdf0eb;color:#8d3a25; }
+.run-final.is-stopped { border-color:#d9cfc6;background:#f3ede6;color:#302832; }
+
+/* Planned steps */
+.run-section { margin:18px 0 0; }
+.run-section-title { display:flex;align-items:baseline;gap:8px;margin:0 0 8px;color:#5b4f55;font-size:11px;font-weight:700;letter-spacing:.02em; }
+.run-section-title span { color:#a0939a;font:400 10px 'Space Mono',monospace; }
+.run-steps { list-style:none;margin:0;padding:0;display:grid;gap:6px; }
+.run-step { display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1px solid #efe5dc;border-radius:8px;background:#fff;color:#857880;font-size:13px;line-height:1.5; }
+.run-step-mark { flex:none;width:20px;height:20px;display:grid;place-items:center;border:1.5px solid #d9c9bd;border-radius:50%;font:700 9px 'Space Mono',monospace; }
+.run-step-name { min-width:0;overflow-wrap:anywhere; }
+.run-step.is-done { color:#4a4046; }
+.run-step.is-done .run-step-mark { border-color:#4f9a64;background:#4f9a64;color:#fff; }
+.run-step.is-current { border-color:#e2b29d;background:#fff4ec;color:#302832;font-weight:600; }
+.run-step.is-current .run-step-mark { border-color:#df6545;color:#b9563c; }
+.run-step.is-failed { border-color:#efc2b5;background:#fdf0eb;color:#8d3a25; }
+.run-step.is-failed .run-step-mark { border-color:#a8321f;background:#a8321f;color:#fff; }
+.run-step.is-stopped { border-color:#d9cfc6;background:#f3ede6;color:#302832; }
+.run-step.is-stopped .run-step-mark { border-color:#302832;background:#302832;color:#fffaf2; }
+
+/* Action log */
+.run-log .poll-comments-head { flex-wrap:wrap; }
+.run-verify { margin-left:auto; }
+.run-verify:disabled { opacity:.55; }
+.run-log .run-banner { margin:0 0 14px; }
+
+/* Timeline: one rail, one avatar per entry */
+.run-events { position:relative;list-style:none;margin:14px 0 0;padding:0; }
+.run-events::before { content:'';position:absolute;top:6px;bottom:6px;left:14px;width:2px;border-radius:2px;background:#efe5dc; }
+.run-event { position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:0 0 18px; }
+.run-event:last-child { padding-bottom:0; }
+.run-event-avatar {
+  position:relative;width:30px;height:30px;display:grid;place-items:center;overflow:hidden;
+  border:2px solid #d9c9bd;border-radius:50%;background:#fff;color:#6f6266;box-shadow:0 0 0 4px #fffdf8;
+}
+.run-event-avatar .agent-avatar { border:0; }
+.run-event.is-action .run-event-avatar { border-color:#df6545;color:#b9563c; }
+.run-event.is-warn .run-event-avatar { border-color:#c98a1b;color:#8a5a12; }
+.run-event.is-error .run-event-avatar { border-color:#a8321f;color:#a8321f; }
+.run-event-body { min-width:0;padding-top:4px; }
+.run-event-meta { display:flex;align-items:baseline;gap:8px;min-width:0;margin-bottom:3px;font-size:11px; }
+.run-event-who { flex:none;color:#302832;font-size:12px; }
+.run-level { flex:none;padding:1px 7px;border-radius:99px;font:700 9px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase; }
+.is-action .run-level { background:#f6dccf;color:#9e4a33; }
+.is-warn .run-level { background:#fbf1dc;color:#8a5a12; }
+.is-error .run-level { background:#a8321f;color:#fff; }
+.run-event-step { min-width:0;overflow:hidden;color:#a0939a;text-overflow:ellipsis;white-space:nowrap; }
+.run-event-meta time { flex:none;margin-left:auto;color:#a0939a;white-space:nowrap;cursor:help; }
+.run-event-message { margin:0;color:#4a4046;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere; }
+.run-event.is-error .run-event-message { color:#8d3a25; }
+.run-event-details { margin-top:4px; }
+.run-event-details summary { width:max-content;color:#a0939a;font-size:11px;cursor:pointer; }
+.run-event-details summary:hover { color:#5b4f55; }
+.run-event-data { margin:6px 0 0;padding:9px 11px;max-height:220px;overflow:auto;border-radius:6px;background:#302832;color:#f3e7df;font:11px/1.6 'Space Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere; }
+
+@media (max-width:900px) {
+  .runs-step-grid li.is-split { display:flex;gap:0; }
+}
+@media (max-width:560px) {
+  .run-event-step { display:none; }
+  .run-verify { margin-left:0; }
+}
+/* Touch devices: iOS Safari zooms the page when a focused field's text is under 16px. */
+@media (pointer:coarse) {
+  .runs-home .poll-field input,.run-textarea { font-size:16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .run-progress-bar,.run-textarea { transition:none; }
+  .run-status.is-running i,.run-sim-status.is-running i { animation:none; }
+}
+
+/* Follow banner: notifications on this device */
+.run-follow { display:grid;gap:8px;margin:0 0 14px;padding:14px 16px;border:1px solid #e6d8cc;border-radius:10px;background:#fffaf2;overflow-wrap:anywhere; }
+.run-follow p { margin:0;color:#5b4f55;font-size:12px;line-height:1.6; }
+.run-follow .run-follow-title { display:flex;align-items:flex-start;gap:8px;color:#302832;font-size:14px;font-weight:700;line-height:1.4; }
+.run-follow-title svg { flex:none;margin-top:2px;color:#b9563c; }
+.run-follow.is-on { border-color:#cfe3d4;background:#eef6f0; }
+.run-follow.is-on .run-follow-title { color:#2f6a40; }
+.run-follow.is-on .run-follow-title svg { color:#3f7a4f; }
+p.run-follow.is-off { display:flex;align-items:flex-start;gap:9px;color:#5b4f55;font-size:12px;line-height:1.6; }
+p.run-follow.is-off svg { flex:none;margin-top:3px;color:#8a7d82; }
+.run-follow .site-button { min-height:44px; }
+@media (max-width:560px) {
+  .run-follow .poll-actions > .site-button { flex:1 1 100%; }
+}

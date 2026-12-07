@@ -1,0 +1,219 @@
+/* Feedback Markup (/feedback). A site page like /polls: the shared .tools-home shell, with the tool in a card.
+   Everything here is prefixed fb- so it can't collide with the studio or the PDF Tool. */
+.fb-sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+/* The explanation stays short and compact so the image being marked up starts high on the screen. */
+.feedback-home .tools-home-content { padding-top:34px; }
+.fb-intro { max-width:none; }
+.fb-intro .tools-home-kicker { margin-bottom:12px; }
+.tools-home-intro.fb-intro h1 { font-size:clamp(32px,3.6vw,46px);line-height:1.02; }
+.tools-home-intro.fb-intro p { max-width:760px;margin:12px 0 20px; }
+.feedback-home kbd { padding:1px 5px;border:1px solid #dccfc3;border-bottom-width:2px;border-radius:4px;background:#fffaf2;color:#4a4046;font:11px 'Space Mono',monospace; }
+.fb-tool a:not([class]),.fb-docs a { color:#b9563c;font-weight:700; }
+
+/* The tool card */
+.fb-tool { position:relative;padding:14px;border:1px solid #e1d7cd;border-radius:12px;background:#fffdf8;box-shadow:0 18px 50px #392d3d14; }
+.fb-tool.is-dropping { border-color:#df6545; }
+.fb-workspace { display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start; }
+/* Single-column grids name their column minmax(0,1fr): an implicit auto column would grow to the widest child
+   (a long comment on one line, a code sample) and push the page wider than a phone. */
+.fb-main { min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px; }
+
+/* Empty state */
+.fb-empty { display:flex;flex-direction:column;align-items:center;gap:12px;padding:44px 20px 36px;border:2px dashed #e1d1c4;border-radius:10px;text-align:center; }
+.fb-empty-icon { width:46px;height:46px;display:grid;place-items:center;border-radius:10px;background:#f7e1d7;color:#bd4c31; }
+.fb-empty h2 { margin:0;font:400 30px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:-.035em; }
+.fb-empty p { max-width:520px;margin:0;color:#756b70;font-size:13px;line-height:1.7; }
+.fb-empty-actions { display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0; }
+.fb-empty .fb-private { display:flex;align-items:center;gap:6px;color:#766a6d;font-size:12px; }
+.fb-empty .fb-private svg { flex:none;color:#4f9a64; }
+.fb-link-button { display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border:0;border-radius:5px;background:none;color:#8d4632;font-size:12px;font-weight:700; }
+.fb-link-button:hover { background:#f5e8dd; }
+
+/* Buttons */
+.fb-toolbar { display:flex;flex-wrap:wrap;align-items:center;gap:5px; }
+.fb-tool-button { position:relative;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 11px;border:1px solid #e1d4c9;border-radius:7px;background:#fffaf2;color:#4a4046;font-size:12px;font-weight:700;white-space:nowrap; }
+.fb-tool-button.icon-only { width:36px;justify-content:center;padding:0; }
+.fb-tool-button:hover:not(:disabled) { border-color:#d77a5a; }
+/* The chosen tool is filled and underlined, not just tinted. */
+.fb-tool-button.is-active { border-color:#302832;background:#302832;color:#fffaf2;box-shadow:inset 0 -3px #ee967f; }
+.fb-tool-button:disabled,.fb-small-button:disabled,.fb-icon-button:disabled { opacity:.4;cursor:default; }
+.fb-rule { width:1px;height:22px;margin:0 4px;background:#e1d4c9; }
+.fb-small-button { display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid #e1d4c9;border-radius:6px;background:#fffaf2;color:#4a4046;font-size:12px;font-weight:700; }
+.fb-small-button:hover:not(:disabled) { border-color:#d77a5a;color:#8d4632; }
+.fb-icon-button { flex:none;width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:#6f6369; }
+.fb-icon-button:hover:not(:disabled) { background:#f2e5da;color:#8d4632; }
+.fb-tool :is(button,textarea,[tabindex]):focus-visible,.fb-dialog :is(button,textarea):focus-visible,.fb-toast button:focus-visible,.fb-code:focus-visible { outline:3px solid #e98565;outline-offset:2px; }
+
+/* Stage: a scrolling viewport around the page. Pan is the viewport's own scrolling. */
+.fb-stage { position:relative;min-width:0; }
+.fb-viewport {
+  height:clamp(340px,66dvh,780px);display:flex;padding:16px;overflow:auto;border:1px solid #ded6cc;border-radius:8px;
+  background-color:#eeeae2;background-image:radial-gradient(#d5cdc3 .8px,transparent .8px);background-size:18px 18px;
+}
+.fb-page { position:relative;flex:none;margin:auto;background:#fff;box-shadow:0 3px 6px #2c222a14,0 14px 36px #2c222a26;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none; }
+.fb-viewport.tool-draw .fb-page { cursor:crosshair; }
+.fb-viewport.is-pan .fb-page { cursor:grabbing; }
+/* Only while a mark is being drawn or dragged does the page claim the touch. At any other time a finger on the
+   image scrolls as usual (FeedbackStage also cancels touchmove for the gesture that is already under way). */
+.fb-viewport.is-mark .fb-page { touch-action:none; }
+.fb-canvas-host,.fb-canvas { position:absolute;inset:0;display:block;width:100%;height:100%; }
+.fb-page-status { position:absolute;inset:0;display:grid;place-items:center;padding:12px;color:#756b70;font-size:12px;text-align:center; }
+/* The overlay takes no pointer events: marks are hit-tested by geometry. Its groups are focus targets only. */
+.fb-marks { position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none; }
+.fb-marks text { user-select:none;-webkit-user-select:none; }
+.fb-marks g:focus { outline:none; }
+.fb-selection rect { fill:none;vector-effect:non-scaling-stroke; }
+.fb-selection-under { stroke:#fff;stroke-width:4px; }
+.fb-selection-box { stroke:#1f1a24;stroke-width:1.5px;stroke-dasharray:5 4; }
+.fb-selection .fb-handle { fill:#fff;stroke:#1f1a24;stroke-width:1.5px; }
+.fb-zoom { position:absolute;right:22px;bottom:22px;display:flex;align-items:center;padding:3px;border-radius:8px;background:#302832;color:#f5eee9;box-shadow:0 6px 18px #1d152340; }
+.fb-zoom button { min-width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:5px;background:none;color:inherit;font:700 11px 'Space Mono',monospace; }
+.fb-zoom button:hover:not(:disabled) { background:#463944; }
+.fb-zoom button:disabled { opacity:.4; }
+.fb-zoom-label { min-width:48px !important;padding:0 6px; }
+.fb-hint { margin:0;min-height:36px;display:flex;align-items:center;flex-wrap:wrap;color:#756b70;font-size:12px;line-height:1.5; }
+.fb-hint-touch { display:none; }
+.fb-selected-bar { display:flex;align-items:center;gap:8px;min-height:36px;padding:3px 4px 3px 8px;border:1px solid #302832;border-radius:8px;background:#fffaf2; }
+.fb-selected-text { flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#756b70;font-size:12px; }
+.fb-selected-text b { margin-right:6px;color:#302832; }
+.fb-glyph { flex:none;display:block; }
+
+/* Pages */
+.fb-pages { display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-top:10px;border-top:1px solid #efe5dc; }
+.fb-page-nav { display:flex;align-items:center;gap:4px;min-width:0; }
+.fb-page-count { color:#302832;font:700 11px 'Space Mono',monospace;white-space:nowrap; }
+.fb-page-name { margin-left:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#756b70;font-size:12px; }
+.fb-page-actions { display:flex;flex-wrap:wrap;gap:6px; }
+.fb-strip { display:flex;gap:8px;margin:0;padding:4px 2px 8px;overflow-x:auto;list-style:none; }
+.fb-strip-page { position:relative;display:grid;place-items:center;width:84px;height:66px;padding:4px;border:1px solid #e1d4c9;border-radius:7px;background:#f7f1ea; }
+.fb-strip-page.is-active { border:2px solid #302832;padding:3px; }
+.fb-thumb { display:block;max-width:100%;max-height:100%;background:#fff;box-shadow:0 1px 3px #2c222a33;overflow:hidden; }
+.fb-thumb canvas { display:block;width:100%;height:100%; }
+.fb-strip-number { position:absolute;left:4px;top:4px;min-width:18px;padding:1px 4px;border-radius:4px;background:#302832;color:#fffaf2;font:700 10px/1.4 'Space Mono',monospace;text-align:center; }
+.fb-strip-count { position:absolute;right:4px;bottom:4px;min-width:18px;padding:1px 4px;border-radius:99px;background:#c8321c;color:#fff;font:700 10px/1.4 'Space Mono',monospace;text-align:center; }
+
+/* Side panel: general comment, the list of marks, export */
+.fb-side { position:sticky;top:12px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;max-height:calc(100dvh - 24px);min-width:0;overflow:auto;overscroll-behavior:contain; }
+.fb-panel { display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:14px;border:1px solid #e7d9cd;border-radius:10px;background:#fffaf2; }
+.fb-panel-head { display:flex;align-items:baseline;justify-content:space-between;gap:10px; }
+.fb-panel h2 { margin:0;font:400 23px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:-.03em; }
+.fb-count { color:#8d4632;font:700 11px 'Space Mono',monospace; }
+.fb-label { display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;color:#4a4046;font-size:12px;font-weight:700; }
+.fb-label em { color:#766a6d;font:400 10px 'Space Mono',monospace;font-style:normal; }
+.fb-textarea {
+  display:block;width:100%;min-height:58px;max-height:260px;padding:9px 11px;border:1px solid #e1d4c9;border-radius:7px;background:#fff;color:#302832;
+  font-size:14px;line-height:1.5;resize:vertical;overflow-wrap:anywhere;field-sizing:content;transition:border-color .15s,box-shadow .15s;
+}
+.fb-textarea:focus { outline:none;border-color:#d77a5a;box-shadow:0 0 0 3px #df654533; }
+.fb-muted { margin:0;color:#766a6d;font-size:12px;line-height:1.6; }
+.fb-mark-list { display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:0;list-style:none; }
+.fb-mark { position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:9px 10px 10px;border:1px solid #e7d9cd;border-left-width:4px;border-radius:8px;background:#fff; }
+/* Selected: a dark frame and a thicker left edge, so it reads without colour. */
+.fb-mark.is-selected { border-color:#302832;box-shadow:0 0 0 1px #302832; }
+.fb-mark.is-dragging { opacity:.45; }
+.fb-mark.drop-before::before,.fb-mark.drop-after::after { content:"";position:absolute;left:0;right:0;height:3px;border-radius:3px;background:#df6545;pointer-events:none; }
+.fb-mark.drop-before::before { top:-6px; }
+.fb-mark.drop-after::after { bottom:-6px; }
+.fb-mark-head { display:flex;align-items:center;gap:6px;min-width:0; }
+.fb-grip { flex:none;display:grid;place-items:center;width:18px;height:30px;color:#a8989a;cursor:grab; }
+.fb-mark-number { flex:none;padding:0;border:0;border-radius:50%;background:none; }
+.fb-mark-meta { flex:1;min-width:0;color:#5b4f55;font-size:12px;font-weight:600;line-height:1.35;overflow-wrap:anywhere; }
+.fb-mark-actions { flex:none;display:flex; }
+.fb-types { display:flex;flex-wrap:wrap;gap:4px; }
+.fb-type { position:relative;display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 8px 0 5px;border:1px solid #e1d4c9;border-radius:99px;background:#fffaf2;color:#4a4046;font-size:11.5px;cursor:pointer; }
+.fb-type input { position:absolute;opacity:0;pointer-events:none; }
+/* The chosen type is filled and bold; the glyphs carry a white edge so they show on the dark fill. */
+.fb-type.is-on { border-color:#302832;background:#302832;color:#fffaf2;font-weight:700; }
+.fb-type:has(input:focus-visible) { outline:3px solid #e98565;outline-offset:2px; }
+
+/* Export */
+.fb-export-main { display:grid;grid-template-columns:minmax(0,1fr);gap:7px; }
+.fb-export-main .site-button { width:100%; }
+.fb-export-more { display:flex;flex-wrap:wrap;gap:6px; }
+.fb-check { display:flex;align-items:flex-start;gap:8px;color:#4a4046;font-size:12px;line-height:1.45;cursor:pointer; }
+.fb-check input { flex:none;width:16px;height:16px;margin-top:1px;accent-color:#df6545; }
+.fb-export [aria-disabled="true"] { opacity:.55;cursor:default; }
+
+/* Overlays */
+.fb-drop { position:absolute;inset:0;z-index:5;display:grid;place-items:center;border-radius:12px;background:#241e2bcc;pointer-events:none; }
+.fb-drop div { display:flex;flex-direction:column;align-items:center;gap:7px;padding:26px 38px;border:2px dashed #ee967f;border-radius:14px;background:#302a38;color:#f5eee9; }
+.fb-drop span { color:#cdbfcb;font-size:12px; }
+.fb-toast { position:fixed;left:50%;bottom:22px;z-index:35;transform:translateX(-50%);width:max-content;max-width:min(580px,calc(100vw - 32px));display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border:1px solid #e1d7cd;border-radius:8px;background:#fffcf6;color:#2f2933;font-size:13px;line-height:1.5;box-shadow:0 12px 32px #1d15233d; }
+.fb-toast.is-busy { border-color:#302a38;background:#302a38;color:#f5eee9; }
+.fb-toast.is-error { border-color:#efc2b5;background:#fdf0eb;color:#8f3320; }
+.fb-toast a { color:inherit;font-weight:700;text-decoration:underline;white-space:nowrap; }
+.fb-spinner { flex:none;width:14px;height:14px;border:2px solid #ffffff40;border-top-color:#ee967f;border-radius:50%;animation:fb-spin .8s linear infinite; }
+@keyframes fb-spin { to { transform:rotate(360deg); } }
+.fb-dialog { max-height:calc(100dvh - 40px);overflow:auto; }
+.fb-dialog.is-wide { width:min(100%,640px); }
+.fb-dialog .dialog-head { gap:12px; }
+.fb-dialog p { margin:12px 0 16px;font-size:13px; }
+.fb-dialog-actions { display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:16px; }
+.fb-copy-text { max-height:46dvh;font:12px/1.6 'Space Mono',monospace;white-space:pre-wrap;field-sizing:fixed; }
+.fb-copy-image { max-height:50dvh;overflow:auto;border:1px solid #e1d4c9;border-radius:8px;background:#eeeae2; }
+.fb-copy-image img { display:block;max-width:100%;height:auto;margin:0 auto;-webkit-touch-callout:default;user-select:auto; }
+
+/* Reference under the tool */
+.fb-docs { display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:46px; }
+.fb-docs-head { display:flex;flex-direction:column;gap:6px;margin-bottom:16px; }
+.fb-docs-head .category-eyebrow { color:#ad7361;font-size:9px; }
+.fb-docs-head h2 { margin:0;font:400 32px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:-.035em; }
+.fb-steps { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none; }
+.fb-steps li { padding:20px;border:1px solid #e1d7cd;border-radius:9px;background:#fffaf2; }
+.fb-steps li > span { color:#c05c42;font:700 10px 'Space Mono',monospace;letter-spacing:.08em; }
+.fb-steps h3,.fb-format-grid h3 { margin:10px 0 6px;font-size:15px;letter-spacing:-.02em; }
+.fb-steps p,.fb-format-grid p { margin:0;color:#766a6d;font-size:13px;line-height:1.65; }
+.fb-type-legend { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none; }
+.fb-type-legend li { display:flex;gap:10px;padding:14px;border:1px solid #e1d7cd;border-radius:9px;background:#fffaf2; }
+.fb-type-legend b { display:block;margin-bottom:3px;font-size:13px; }
+.fb-type-legend span { display:block;color:#766a6d;font-size:12px;line-height:1.55; }
+.fb-docs code { padding:1px 4px;border-radius:3px;background:#f2e5da;color:#8d4632;font:11px 'Space Mono',monospace; }
+.fb-format-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start; }
+.fb-format-grid > div { min-width:0; }
+.fb-format-grid h3:first-child { margin-top:0; }
+.fb-format-grid h3 { margin-top:22px; }
+.fb-code { margin:12px 0 0;padding:14px;overflow-x:auto;border-radius:7px;background:#302832;color:#f3e7df;font:11px/1.65 'Space Mono',monospace;white-space:pre; }
+.fb-code code { padding:0;background:none;color:inherit;font:inherit; }
+.fb-field-list { display:grid;gap:8px;margin:14px 0 0;padding:0 0 0 18px;list-style:disc;color:#766a6d;font-size:13px;line-height:1.6; }
+
+@media (max-width:1080px) {
+  .fb-workspace { grid-template-columns:minmax(0,1fr) 310px; }
+  .fb-type-legend { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+/* Narrow screens: the list and export go under the image, and scroll with the page. */
+@media (max-width:900px) {
+  .fb-workspace { grid-template-columns:minmax(0,1fr); }
+  .fb-side { position:static;max-height:none;overflow:visible; }
+  .fb-viewport { height:clamp(300px,58dvh,640px); }
+  .fb-steps,.fb-format-grid { grid-template-columns:minmax(0,1fr); }
+  .fb-textarea { font-size:16px; }
+}
+@media (max-width:560px) {
+  .fb-tool { padding:10px;margin:0 -8px; }
+  .fb-viewport { padding:10px; }
+  .fb-zoom { right:14px;bottom:14px; }
+  .fb-type-legend { grid-template-columns:minmax(0,1fr); }
+  .fb-page-name { display:none; }
+  .fb-empty { padding:32px 14px 26px; }
+  /* Tool names move out of sight but stay as the buttons' accessible names. */
+  .fb-toolbar { gap:4px; }
+  .fb-toolbar .fb-tool-button { width:38px;justify-content:center;padding:0; }
+  .fb-tool-button span { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap; }
+  .fb-rule { display:none; }
+}
+/* Touch devices: larger targets, and 16px text in fields so iOS Safari doesn't zoom the page on focus. */
+@media (pointer:coarse) {
+  .fb-textarea { font-size:16px; }
+  .fb-tool-button { min-height:42px; }
+  .fb-tool-button.icon-only { width:42px; }
+  .fb-small-button { min-height:40px; }
+  .fb-icon-button { width:40px;height:40px; }
+  .fb-zoom button { min-width:40px;height:40px; }
+  .fb-type { min-height:38px;padding:0 12px 0 9px;font-size:13px; }
+  .fb-grip { display:none; }
+  .fb-hint-touch { display:inline; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .fb-spinner { animation:none; }
+  .fb-textarea { transition:none; }
+}

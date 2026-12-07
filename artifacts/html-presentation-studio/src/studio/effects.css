@@ -1,0 +1,14 @@
+.effects-controls .fx-caption {
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 8px;
+  border: 1px solid #d8cbc2;
+  border-radius: 4px;
+  background: #fff;
+  color: #352f35;
+  font: inherit;
+}
+.effects-controls .fx-caption:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}

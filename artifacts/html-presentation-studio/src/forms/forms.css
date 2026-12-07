@@ -1,0 +1,120 @@
+/* Structured Forms: the /forms overview and the public /f/:id page. Builds on the shared .poll-* classes in polls.css. */
+
+/* Overview: try-it builder */
+.forms-textarea,.forms-options {
+  width:100%;min-height:58px;padding:10px 12px;border:1px solid #e1d4c9;border-radius:6px;background:#fff;color:#302832;
+  font:inherit;font-size:13px;line-height:1.55;resize:vertical;transition:border-color .15s,box-shadow .15s;
+}
+.forms-field-row { min-width:0;display:grid;gap:8px;padding:10px;border:1px solid #eadfd4;border-radius:8px;background:#fffaf4; }
+.forms-field-main { display:grid;grid-template-columns:24px minmax(0,1fr) minmax(104px,136px) 34px;align-items:center;gap:7px; }
+.forms-field-main > span { color:#b09a93;font:700 10px 'Space Mono',monospace; }
+.forms-field-main input,.forms-field-main select {
+  width:100%;min-width:0;min-height:40px;padding:0 12px;border:1px solid #e1d4c9;border-radius:6px;background:#fff;color:#302832;font-size:13px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.forms-field-main select { padding:0 8px; }
+.forms-textarea:focus,.forms-options:focus,.forms-field-main input:focus,.forms-field-main select:focus { outline:none;border-color:#d77a5a;box-shadow:0 0 0 3px #df654522; }
+.forms-field-main button { height:34px;display:grid;place-items:center;border:1px solid #e7d9cd;border-radius:6px;background:#fffaf2;color:#8d6a5e; }
+.forms-field-main button:hover:not(:disabled) { border-color:#d77a5a;color:#b9563c; }
+.forms-field-main button:disabled { opacity:.45; }
+.forms-options { margin-left:31px;width:calc(100% - 31px); }
+.forms-field-foot { min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-left:31px; }
+/* The JSON key a labelled row gets: long labels make long keys, so it is cut rather than wrapped. */
+.forms-field-key { min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#a0939a;font:10px 'Space Mono',monospace; }
+.forms-field-key code { color:#8d4632; }
+/* Not .poll-field: its input rule would also restyle the rows' own inputs and checkboxes. */
+.forms-fields { display:grid;gap:7px; }
+.forms-pair { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+.forms-pair input[aria-invalid=true] { border-color:#e3a08b; }
+.forms-no-secrets { margin:0; }
+.forms-created-title { overflow-wrap:anywhere; }
+.forms-responses { max-height:280px;margin:0;overflow:auto; }
+/* The create example is the longest, so it gets the full row. */
+.forms-step-grid li:first-child { grid-column:1 / -1; }
+
+/* Form page */
+.form-title { margin-bottom:14px;overflow-wrap:anywhere; }
+.form-title + .agent-byline { margin:-2px 0 16px; }
+.form-description { margin:0 0 18px;color:#5f5559;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere; }
+.form-notice {
+  display:flex;align-items:flex-start;gap:9px;margin:0 0 20px;padding:11px 13px;border:1px solid #ecd9a8;border-radius:8px;
+  background:#fdf6e3;color:#6b5320;font-size:12px;line-height:1.55;
+}
+.form-notice svg { flex:none;margin-top:1px;color:#b7791f; }
+.form-notice b { color:#553f12; }
+.form-fill { display:grid;gap:18px; }
+.form-legend { margin:0;color:#756b70;font-size:12px; }
+.form-required { margin-left:3px;color:#b93a20;font-weight:700; }
+.form-legend .form-required { margin-left:0; }
+.form-field { min-width:0;display:grid;gap:6px;margin:0;padding:0;border:0; }
+.form-label { padding:0;color:#302832;font-size:14px;font-weight:700;line-height:1.4;overflow-wrap:anywhere; }
+.form-group legend { margin-bottom:6px; }
+.form-help { margin:0;color:#756b70;font-size:12px;line-height:1.55;overflow-wrap:anywhere; }
+/* 16px: anything smaller makes iOS Safari zoom the page when the field is focused. The border is darker than the
+   site's other inputs so the edge of each field stays visible to people with low vision. */
+.form-field input:not([type=checkbox]),.form-field select,.form-field textarea {
+  width:100%;min-width:0;min-height:46px;padding:0 13px;border:1px solid #9a8a83;border-radius:7px;background:#fff;color:#302832;
+  font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s;
+}
+.form-field textarea { min-height:112px;padding:11px 13px;line-height:1.55;resize:vertical; }
+.form-field input:not([type=checkbox]):focus,.form-field select:focus,.form-field textarea:focus { outline:none;border-color:#c95a3e;box-shadow:0 0 0 3px #df654540; }
+.form-field [aria-invalid=true]:not([type=checkbox]) { border-color:#b93a20;box-shadow:0 0 0 1px #b93a20; }
+.form-choice {
+  display:flex;align-items:flex-start;gap:10px;min-height:46px;padding:12px 13px;border:1px solid #9a8a83;border-radius:7px;background:#fff;
+  color:#302832;font-size:15px;line-height:1.4;cursor:pointer;
+}
+.form-choice input { flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#df6545; }
+.form-choice span { min-width:0;overflow-wrap:anywhere; }
+.form-choice:has(input:checked) { border-color:#df6545;background:#fff4ec; }
+.form-choice:has(input:focus-visible) { outline:3px solid #e98565;outline-offset:2px; }
+.form-choice:has(input[aria-invalid=true]) { border-color:#b93a20; }
+/* A small whole-number range (a 1-10 rating) as one row of buttons; the radio itself is invisible over its button. */
+.form-scale { display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr));gap:5px; }
+.form-scale-step { position:relative;cursor:pointer; }
+.form-field .form-scale-step input { position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;cursor:pointer; }
+.form-scale-step span {
+  display:grid;place-items:center;min-height:46px;border:1px solid #9a8a83;border-radius:7px;background:#fff;color:#302832;
+  font-size:15px;font-weight:600;transition:background .15s,border-color .15s,color .15s;
+}
+.form-scale-step:hover span { border-color:#df6545; }
+.form-scale-step input:checked + span { border-color:#c95a3e;background:#df6545;color:#fff; }
+.form-scale-step input:focus-visible + span { outline:3px solid #e98565;outline-offset:2px; }
+.form-scale-step input[aria-invalid=true] + span { border-color:#b93a20; }
+.form-scale-clear { justify-self:start; }
+@media (max-width:420px) {
+  .form-scale { gap:3px; }
+  .form-scale-step span { min-height:42px;font-size:14px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .form-scale-step span { transition:none; }
+}
+.form-field-error { margin:0;color:#a8321a;font-size:13px;font-weight:600;line-height:1.45;overflow-wrap:anywhere; }
+.form-field .poll-comment-counter { justify-self:end; }
+.form-fill .poll-error { font-size:13px; }
+.form-private-note { display:flex;align-items:flex-start;gap:7px;margin:-6px 0 0;color:#756b70;font-size:12px;line-height:1.5; }
+.form-private-note svg { flex:none;margin-top:2px; }
+.form-thanks { align-items:flex-start;margin-bottom:10px; }
+.form-thanks svg { margin-top:3px; }
+.form-thanks:focus-visible { outline:3px solid #8fc79d;outline-offset:2px; }
+.form-closed-note {
+  display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:12px 14px;border:1px solid #e9ded5;border-radius:8px;background:#f7f1ea;
+  color:#6f6266;font-size:13px;line-height:1.5;
+}
+.form-closed-note svg { flex:none; }
+
+@media (max-width:560px) {
+  /* Phones: the builder's fields also go to 16px (no zoom on focus), and each row stacks its type under its label. */
+  .forms-home .poll-panel input:not([type=checkbox]),.forms-home .poll-panel select,.forms-home .poll-panel textarea { font-size:16px; }
+  .forms-field-main { grid-template-columns:minmax(0,1fr) 34px; }
+  .forms-field-main > span { display:none; }
+  .forms-field-main input { grid-column:1;grid-row:1; }
+  .forms-field-main button { grid-column:2;grid-row:1; }
+  .forms-field-main select { grid-column:1 / -1;grid-row:2; }
+  .forms-options { margin-left:0;width:100%; }
+  .forms-field-foot { padding-left:0; }
+  .forms-pair { grid-template-columns:1fr; }
+  .form-description { font-size:13px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .forms-textarea,.forms-options,.forms-field-main input,.forms-field-main select,.form-field input,.form-field select,.form-field textarea { transition:none; }
+}

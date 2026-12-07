@@ -1,0 +1,18 @@
+/* FAQ at the bottom of every tool page (src/site/ToolFaq.tsx): questions shut, answers open in place. */
+.tool-faq { margin-top:40px; }
+.tool-faq > h2 { margin:0 0 12px;color:#302832;font:400 34px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:-.035em; }
+.tool-faq-list { display:grid;gap:6px; }
+.tool-faq-item { border:1px solid #e1d7cd;border-radius:9px;background:#fffdf8; }
+.tool-faq-item summary { display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 16px;cursor:pointer;list-style:none; }
+.tool-faq-item summary::-webkit-details-marker { display:none; }
+.tool-faq-item summary:hover { background:#fff8f1;border-radius:9px; }
+.tool-faq-item summary:focus-visible { outline:3px solid #e98565;outline-offset:2px;border-radius:8px; }
+.tool-faq-item h3 { flex:1;min-width:0;margin:0;color:#302832;font:700 14px/1.45 'DM Sans',system-ui,sans-serif;letter-spacing:0;overflow-wrap:anywhere; }
+.tool-faq-chevron { flex:none;color:#b09a93;transition:transform .15s; }
+.tool-faq-item[open] .tool-faq-chevron { transform:rotate(180deg); }
+.tool-faq-answer { padding:0 16px 14px;color:#5b5057;font-size:13px;line-height:1.7;overflow-wrap:anywhere; }
+.tool-faq-answer p { margin:0; }
+.tool-faq-answer code { font-size:12px; }
+@media (prefers-reduced-motion:reduce) {
+  .tool-faq-chevron { transition:none; }
+}

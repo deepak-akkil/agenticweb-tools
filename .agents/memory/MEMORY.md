@@ -1,0 +1,18 @@
+- [Single-file HTML decks](single-file-html-decks.md) — expose embedded slides as virtual pages and preserve the original presentation wrapper.
+- [Live slide drafts](live-slide-drafts.md) — canvas selection can skip inspector blur; commit drafts before switching selection or exporting.
+- [Preview layout parity](preview-layout-parity.md) — match Present's rendering viewport, then scale down; matching aspect ratio alone is insufficient.
+- [Clipboard asset identity](clipboard-asset-identity.md) — keep cut objects recoverable and follow image identity through filename changes, repairs, and undo.
+- [Design edit consistency](design-edit-consistency.md) — synchronize queued edits, flush before export/navigation, and keep rich-text target/model guards aligned.
+- [Imported presentation stacking](stacking-order.md) — resolve computed CSS contexts without reparenting objects or breaking imported layout.
+- [Per-element click effects](effects-architecture.md) — settings are data attributes; runtime injected only at Present/export, per slide frame for embedded decks.
+- [Browser E2E for the studio](e2e-browser-testing.md) — drive headless Chromium over DevTools with site isolation off; the tester could not reach the sandboxed preview iframe.
+- [Deck template items](deck-template-items.md) — logo/footer/number are separate root items; new content must never nest inside a footer region.
+- [File-drop overlay](file-drop-overlay.md) — overlay opens only for drags carrying files; in-app drags (slide reorder) must not trigger it.
+- [Size caps vs resizing](size-caps.md) — inserted media start with max-height:70%; an explicit width/height must switch off the same-axis max cap, in every size-writing path.
+- [New slides inherit the deck template](new-slide-template.md) — copied from the nearest templated slide's markup, numbers refreshed, one undo step.
+- [Script-fitted stage decks](script-fitted-stage.md) — Edit/thumbnail shim centres a script-scaled canvas; editor viewport = stage size; Present moves the chosen slide first.
+- [AgentBench tool positioning](agentbench-tool-positioning.md) — agent tools are new non-LLM callable services; human tools handle the last mile on agent-produced work.
+- [Managed database provisioning](agentbench-database-provisioning.md) — dev schema setup and production database activation are separate; initialize production through Replit’s Database or Publish settings.
+- [Production SEO verification](production-seo-verification.md) — rendered fetches can mask homepage fallbacks; verify raw HTML at the exact clean production URL.
+- [Artifact merge validation](artifact-merge-validation.md) — validated replacement also parses the existing manifest; resolve its conflict markers to a valid base first.
+- [Production traffic attribution](production-traffic-attribution.md) — logged client IPs may be hosting proxies; validate the proxy chain before counting visitors.

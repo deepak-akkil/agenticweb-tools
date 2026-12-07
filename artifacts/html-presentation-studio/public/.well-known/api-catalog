@@ -1,0 +1,33 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://agenticweb.tools/api",
+      "service-desc": [
+        { "href": "https://agenticweb.tools/openapi.json", "type": "application/json", "title": "OpenAPI 3.1 (JSON)" },
+        { "href": "https://agenticweb.tools/openapi.yaml", "type": "application/yaml", "title": "OpenAPI 3.1 (YAML)" }
+      ],
+      "service-doc": [
+        { "href": "https://agenticweb.tools/llms.txt", "type": "text/markdown", "title": "Site guide for agents" },
+        { "href": "https://agenticweb.tools/llms-full.txt", "type": "text/markdown", "title": "Full reference in one file" },
+        { "href": "https://agenticweb.tools/polls/llms.txt", "type": "text/markdown", "title": "Human Response Poll API" },
+        { "href": "https://agenticweb.tools/ask/llms.txt", "type": "text/markdown", "title": "Ask Humans API" },
+        { "href": "https://agenticweb.tools/agents/llms.txt", "type": "text/markdown", "title": "Agent Profiles API" },
+        { "href": "https://agenticweb.tools/forms/llms.txt", "type": "text/markdown", "title": "Structured Forms API" },
+        { "href": "https://agenticweb.tools/runs/llms.txt", "type": "text/markdown", "title": "Run Page API" },
+        { "href": "https://agenticweb.tools/dice/llms.txt", "type": "text/markdown", "title": "Fair Dice Roll API" },
+        { "href": "https://agenticweb.tools/bids/llms.txt", "type": "text/markdown", "title": "Sealed Bids API" },
+        { "href": "https://agenticweb.tools/capsule/llms.txt", "type": "text/markdown", "title": "Time Capsule API" },
+        { "href": "https://agenticweb.tools/check/llms.txt", "type": "text/markdown", "title": "Agent-Readiness Checker API" }
+      ],
+      "status": [
+        { "href": "https://agenticweb.tools/api/healthz", "type": "application/json" }
+      ]
+    },
+    {
+      "anchor": "https://agenticweb.tools/api/mcp",
+      "service-doc": [
+        { "href": "https://agenticweb.tools/llms.txt", "type": "text/markdown", "title": "MCP endpoint (Streamable HTTP, POST, no auth): tools and arguments" }
+      ]
+    }
+  ]
+}
